@@ -1,0 +1,68 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #fff;
+  --color-brand: #1e3a8a;
+  --color-brand-hover: #1e40af;
+  --color-brand-dark: #172554;
+  --color-accent: #38bdf8;
+  --color-surface: #f5f8fc;
+  --color-ink: #0f172a;
+  --color-ink-soft: #526077;
+  --color-line: #e2e8f0;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5a;
+  --font-sans: "Plus Jakarta Sans Variable", Inter, system-ui, sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--color-canvas);
+  background: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

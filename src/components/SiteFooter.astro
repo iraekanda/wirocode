@@ -1,0 +1,30 @@
+---
+import { site } from "../lib/site";
+import { ui } from "../i18n/ui";
+import Container from "./Container.astro";
+---
+
+<footer class="bg-brand-dark py-10 text-canvas" id="kontak">
+  <Container>
+    <div class="grid gap-5 border-b border-canvas/15 pb-8 sm:grid-cols-2 sm:items-center lg:grid-cols-3">
+      <a
+        class="inline-flex min-h-11 w-fit items-center gap-3 text-lg font-bold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        href="#beranda"
+        aria-label={`${site.name}, kembali ke atas`}
+      >
+        <span
+          class="grid size-9 place-items-center rounded-lg border border-canvas/15 bg-brand text-base font-extrabold text-canvas"
+          aria-hidden="true"
+        >W</span>
+        <span>{site.name}<span class="text-accent">.</span></span>
+      </a>
+      <p class="m-0 max-w-sm text-sm leading-relaxed text-canvas/75">{ui.footer}</p>
+      <span class="text-sm leading-relaxed text-canvas/75 lg:text-right">
+        Informasi kontak akan ditampilkan setelah dikonfirmasi.
+      </span>
+    </div>
+    <div class="pt-5 text-sm text-canvas/65">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+    </div>
+  </Container>
+</footer>

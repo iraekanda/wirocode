@@ -1,0 +1,53 @@
+---
+import Container from "./Container.astro";
+import WhatsAppLink from "./WhatsAppLink.astro";
+import { site } from "../lib/site";
+import { ui } from "../i18n/ui";
+---
+
+<header class="absolute inset-x-0 top-0 z-10 border-b border-canvas/10 text-canvas">
+  <Container className="flex min-h-[72px] items-center justify-between gap-4 sm:min-h-20">
+    <a class="inline-flex shrink-0 items-center gap-3" href="#beranda" aria-label={`${site.name}, beranda`}>
+      <span class="grid size-9 place-items-center rounded-lg border border-canvas/15 bg-brand text-base font-extrabold text-canvas">
+        W
+      </span>
+      <span class="text-xl font-bold tracking-tight">
+        {site.name}<span class="text-accent">.</span>
+      </span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-7 text-sm font-medium text-canvas/75 md:flex lg:gap-9">
+      <a class="transition-colors hover:text-canvas" href="#layanan">{ui.nav.services}</a>
+      <a class="transition-colors hover:text-canvas" href="#portofolio">{ui.nav.portfolio}</a>
+      <a class="transition-colors hover:text-canvas" href="#tentang">{ui.nav.about}</a>
+      <a class="transition-colors hover:text-canvas" href="#kontak">{ui.nav.contact}</a>
+    </nav>
+
+    <div class="hidden items-center md:flex">
+      <WhatsAppLink context={ui.hero.whatsappContext} className="px-4">
+        {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
+      </WhatsAppLink>
+    </div>
+
+    <details class="relative md:hidden">
+      <summary
+        aria-label={`${ui.nav.menu} navigasi`}
+        class="flex min-h-11 cursor-pointer list-none items-center justify-center rounded-lg border border-canvas/20 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {ui.nav.menu}
+      </summary>
+      <nav
+        aria-label="Navigasi utama"
+        class="absolute right-0 top-[calc(100%+0.75rem)] z-20 flex min-w-48 flex-col gap-1 rounded-xl border border-canvas/15 bg-brand-dark p-2 text-sm font-medium shadow-lg"
+      >
+        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#layanan">{ui.nav.services}</a>
+        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#portofolio">{ui.nav.portfolio}</a>
+        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#tentang">{ui.nav.about}</a>
+        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#kontak">{ui.nav.contact}</a>
+        <WhatsAppLink context={ui.hero.whatsappContext} className="mt-1 px-4">
+          {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
+        </WhatsAppLink>
+      </nav>
+    </details>
+  </Container>
+</header>

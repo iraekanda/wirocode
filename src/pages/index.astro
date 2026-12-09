@@ -1,0 +1,344 @@
+---
+import { Image } from "astro:assets";
+import BackToTop from "../components/BackToTop.astro";
+import Button from "../components/Button.astro";
+import Container from "../components/Container.astro";
+import HeroPreview from "../components/HeroPreview.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import Section from "../components/Section.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import WhatsAppLink from "../components/WhatsAppLink.astro";
+import Base from "../layouts/Base.astro";
+import { getActivePortfolio, getActiveServices, getActiveTestimonials } from "../lib/content";
+import { site } from "../lib/site";
+import { ui } from "../i18n/ui";
+
+const [services, projects, testimonials] = await Promise.all([
+  getActiveServices(),
+  getActivePortfolio(),
+  getActiveTestimonials(),
+]);
+---
+
+<Base title={`${site.name} — Layanan IT untuk kebutuhan bisnis`}>
+  <SiteHeader />
+  <BackToTop />
+  <main>
+    <Section
+      id="beranda"
+      className="relative overflow-hidden bg-brand-dark pb-16 pt-28 text-canvas sm:pt-32 lg:pb-20 lg:pt-40"
+    >
+      <div
+        class="pointer-events-none absolute -right-36 -top-20 size-[26rem] rounded-full bg-accent/10 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <Container className="relative">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-6">
+            <h1 class="max-w-[40rem] text-balance text-4xl font-bold leading-[1.12] tracking-[-0.02em] text-canvas sm:text-5xl lg:text-[3.45rem]">
+              {ui.hero.title}
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-canvas/75 sm:text-lg">
+              {ui.hero.description}
+            </p>
+            <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              <Button href="#layanan" variant="light">
+                {ui.actions.exploreServices}<span aria-hidden="true">→</span>
+              </Button>
+              <Button href="#tentang" variant="outline">
+                {ui.actions.aboutWirocode}<span aria-hidden="true">↗</span>
+              </Button>
+              <WhatsAppLink context={ui.hero.whatsappContext}>
+                {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
+              </WhatsAppLink>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <HeroPreview />
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section id="layanan" className="bg-canvas py-16 lg:py-24">
+      <Container>
+        <div class="mb-9 grid gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6">
+          <div class="lg:col-span-7">
+            <h2 class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+              {ui.sections.servicesTitle}
+            </h2>
+          </div>
+          <p class="max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base lg:col-span-5 lg:justify-self-end">
+            {ui.sections.servicesDescription}
+          </p>
+        </div>
+        {services.length > 0 ? (
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+            {services.map((service) => (
+              <ServiceCard
+                name={service.data.name}
+                summary={service.data.summary}
+                icon={service.data.icon}
+                startingPrice={service.data.startingPrice}
+              />
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-xl border border-dashed border-line bg-surface px-6 py-10 sm:px-8 sm:py-12">
+            <p class="max-w-prose text-sm leading-relaxed text-ink-soft">
+              {ui.sections.servicesEmpty}
+            </p>
+          </div>
+        )}
+      </Container>
+    </Section>
+
+    <Section id="keunggulan" className="bg-surface py-16 lg:py-24">
+      <Container>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl lg:col-span-6">
+            {ui.sections.advantagesTitle}
+          </h2>
+          <div class="rounded-xl border border-dashed border-line bg-canvas px-6 py-8 lg:col-span-6">
+            <p class="max-w-prose text-sm leading-relaxed text-ink-soft sm:text-base">
+              {ui.sections.advantagesEmpty}
+            </p>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <Section id="portofolio" labelledBy="portfolio-title" className="bg-surface py-16 lg:py-24">
+      <Container>
+        <div class="mb-9 grid gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6">
+          <h2 id="portfolio-title" class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl lg:col-span-7">
+            {ui.sections.portfolioTitle}
+          </h2>
+          <p class="max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base lg:col-span-5 lg:justify-self-end">
+            {ui.sections.portfolioDescription}
+          </p>
+        </div>
+        {projects.length > 0 ? (
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {projects.map((project) => (
+              <article class="overflow-hidden rounded-xl border border-line bg-canvas">
+                {project.data.image ? (
+                  <Image
+                    class="block aspect-[1.65] w-full object-cover"
+                    src={project.data.image}
+                    alt={project.data.imageAlt ?? ""}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="grid aspect-[1.65] place-items-center bg-gradient-to-br from-brand-dark to-brand text-canvas" aria-hidden="true">
+                    <span class="rounded-full border border-canvas/30 px-3 py-1.5 text-sm">{project.data.category}</span>
+                  </div>
+                )}
+                <div class="p-5 sm:p-6">
+                  <span class="text-sm font-semibold text-brand">{project.data.category}</span>
+                  <h3 class="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">{project.data.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-soft">{project.data.description}</p>
+                  {project.data.demoUrl ? (
+                    <a class="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:text-brand-hover" href={project.data.demoUrl} target="_blank" rel="noopener noreferrer">
+                      {ui.actions.viewProject}<span aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-xl border border-dashed border-line bg-canvas px-6 py-10 sm:px-8 sm:py-12">
+            <p class="max-w-prose text-sm leading-relaxed text-ink-soft">
+              {ui.sections.portfolioEmpty}
+            </p>
+          </div>
+        )}
+      </Container>
+    </Section>
+
+    <Section id="tentang" labelledBy="about-title" className="bg-canvas py-16 lg:py-24">
+      <Container>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <h2 id="about-title" class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl lg:col-span-5">
+            {ui.sections.aboutTitle}
+          </h2>
+          <div class="rounded-xl border border-dashed border-line bg-surface px-6 py-8 lg:col-span-7">
+            <p class="max-w-prose text-sm leading-relaxed text-ink-soft sm:text-base">
+              {ui.sections.aboutEmpty}
+            </p>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    {testimonials.length > 0 ? (
+      <section class="testimonials section-pad" aria-labelledby="testimonials-title">
+        <div class="container">
+          <p class="section-eyebrow">Cerita klien</p>
+          <h2 id="testimonials-title">Dipercaya lewat pengalaman nyata</h2>
+          <div class="testimonial-grid">
+            {testimonials.map((testimonial) => (
+              <blockquote>
+                <p>“{testimonial.data.content}”</p>
+                <footer>{testimonial.data.name} · {testimonial.data.company}</footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+    ) : null}
+
+    <Section id="cta" labelledBy="contact-title" className="bg-brand-dark py-16 text-canvas lg:py-24">
+      <Container>
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 id="contact-title" class="!text-canvas text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+            {ui.sections.contactTitle}
+          </h2>
+          <p class="mx-auto mt-5 max-w-prose text-sm leading-relaxed text-canvas/75 sm:text-base">
+            {ui.sections.contactDescription}
+          </p>
+          <div class="mt-7 flex justify-center">
+            <WhatsAppLink context={ui.hero.whatsappContext}>
+              {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
+            </WhatsAppLink>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  </main>
+  <SiteFooter />
+</Base>
+
+<style>
+  .container {
+    width: min(100% - 48px, 1200px);
+    margin-inline: auto;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 21px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .section-pad {
+    padding-block: 96px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 38px;
+  }
+
+  .section-eyebrow {
+    margin-bottom: 13px;
+    color: #1687c5;
+    font-size: 10px;
+  }
+
+  h2 {
+    margin: 0;
+    color: #101f43;
+    font-size: clamp(28px, 3vw, 39px);
+    font-weight: 720;
+    letter-spacing: -0.055em;
+    line-height: 1.2;
+  }
+
+  .section-intro {
+    max-width: 345px;
+    margin: 0 0 3px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .testimonials {
+    background: #f5f8fc;
+  }
+
+  .testimonials h2 {
+    margin-bottom: 34px;
+  }
+
+  blockquote {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  blockquote p {
+    margin: 0 0 20px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  blockquote footer {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  @media (max-width: 960px) {
+    .about-grid {
+      gap: 55px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .section-pad {
+      padding-block: 68px;
+    }
+
+    .section-heading {
+      display: block;
+      margin-bottom: 26px;
+    }
+
+    .section-intro {
+      margin-top: 14px;
+    }
+
+    .testimonial-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .about-visual {
+      min-height: 290px;
+    }
+
+    .visual-card {
+      width: min(82%, 360px);
+    }
+
+    .visual-mark {
+      font-size: 84px;
+    }
+  }
+
+</style>

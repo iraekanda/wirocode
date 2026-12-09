@@ -1,0 +1,37 @@
+<a
+  class="pointer-events-none fixed bottom-4 right-4 z-40 grid size-11 place-items-center rounded-full bg-brand text-xl font-bold text-canvas opacity-0 shadow-lg transition-opacity duration-200 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+  href="#beranda"
+  aria-label="Kembali ke atas"
+  aria-hidden="true"
+  tabindex="-1"
+  data-back-to-top
+>
+  <span class="text-canvas" aria-hidden="true">↑</span>
+</a>
+
+<script>
+  const backToTop = document.querySelector<HTMLAnchorElement>("[data-back-to-top]");
+
+  if (backToTop) {
+    const updateVisibility = () => {
+      const isAtTop = window.scrollY <= 0 && document.activeElement !== backToTop;
+      backToTop.classList.toggle("opacity-0", isAtTop);
+      backToTop.classList.toggle("pointer-events-none", isAtTop);
+      backToTop.setAttribute("aria-hidden", String(isAtTop));
+
+      if (isAtTop) {
+        backToTop.tabIndex = -1;
+      } else {
+        backToTop.removeAttribute("tabindex");
+      }
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    backToTop.addEventListener("blur", updateVisibility);
+    backToTop.addEventListener("click", () => {
+      const homeLink = document.querySelector<HTMLAnchorElement>('header a[href="#beranda"]');
+      window.setTimeout(() => homeLink?.focus({ preventScroll: true }), 0);
+    });
+  }
+</script>

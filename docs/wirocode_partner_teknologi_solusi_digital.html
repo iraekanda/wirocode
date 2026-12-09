@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wirocode. — Partner Teknologi & Web Development Komersial</title>
+  <meta name="description" content="Wirocode membangun website Company Profile, Portal Profil Desa, Cafe & UMKM, hingga Travel & Tour dengan desain elegan, cepat, dan siap konversi." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display/Heading) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#06101F',
+              900: '#0A192F',
+              800: '#0E2242',
+              700: '#16315B',
+            },
+            accent: {
+              DEFAULT: '#3B82F6',
+              light: '#60A5FA',
+              soft: '#EFF6FF',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card-subtle': '0 1px 2px rgba(10, 25, 47, 0.04), 0 8px 24px -12px rgba(10, 25, 47, 0.08)',
+            'card-hover': '0 14px 36px -12px rgba(10, 25, 47, 0.14)',
+            'mockup': '0 18px 40px -15px rgba(10, 25, 47, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Typography & Smoothing */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle Hero Grid Pattern */
+    .hero-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism Header on Scroll */
+    .navbar-scrolled {
+      background-color: rgba(10, 25, 47, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px -10px rgba(6, 16, 31, 0.45);
+    }
+
+    /* Hover Auto-Scroll Effect for Browser Mockup */
+    .scroll-viewport {
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-content {
+      transform: translateY(0);
+      transition: transform 4.6s cubic-bezier(0.37, 0, 0.63, 1);
+      will-change: transform;
+    }
+    .portfolio-card:hover .scroll-content {
+      transform: translateY(calc(-100% + 220px));
+    }
+    .portfolio-card:hover .scroll-hint {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    .scroll-hint {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Filter Tab Active State */
+    .filter-tab.active {
+      background-color: #0A192F;
+      color: #FFFFFF;
+      border-color: #0A192F;
+      box-shadow: 0 4px 12px -4px rgba(10, 25, 47, 0.25);
+    }
+
+    /* Portfolio Card Filtering Transition */
+    .portfolio-card {
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .portfolio-card.is-hidden {
+      display: none;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Live Preview Viewport Switcher */
+    .preview-frame-wrap {
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body id="top" class="selection:bg-accent/20 selection:text-navy-900">
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-navy-700 border border-white/15 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <span class="font-display font-extrabold text-white text-base tracking-tight">W</span>
+          </span>
+          <span class="font-display font-bold text-white text-xl tracking-tight">
+            Wirocode<span class="text-accent-light">.</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-9" aria-label="Navigasi Utama">
+          <a href="#layanan" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Layanan</a>
+          <a href="#portofolio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Portofolio</a>
+          <a href="#tentang" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Tentang</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center">
+          <button
+            type="button"
+            data-open-contact
+            class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-navy-900 font-semibold text-sm hover:bg-slate-100 transition-all shadow-sm"
+          >
+            <span>Konsultasi Gratis</span>
+            <svg class="w-4 h-4 text-navy-900 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          <svg id="icon-menu" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="md:hidden hidden bg-navy-900/95 backdrop-blur-xl border-b border-white/10">
+      <div class="px-4 pt-2 pb-6 space-y-2">
+        <a href="#layanan" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/5 transition-colors">Layanan</a>
+        <a href="#portofolio" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/5 transition-colors">Portofolio</a>
+        <a href="#tentang" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:text-white hover:bg-white/5 transition-colors">Tentang</a>
+        <div class="pt-3">
+          <button
+            type="button"
+            data-open-contact
+            class="mobile-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white text-navy-900 font-semibold text-sm hover:bg-slate-100 transition-colors"
+          >
+            <span>Konsultasi Gratis</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION (Deep Navy + Glassmorphism Performance UI)
+    ========================================================== -->
+    <section class="relative bg-navy-900 text-white pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
+      <!-- Subtle Grid & Radial Glow -->
+      <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+      <div class="absolute -top-32 -left-24 w-[500px] h-[500px] rounded-full bg-accent/15 blur-[130px] pointer-events-none"></div>
+      <div class="absolute top-1/4 -right-24 w-[460px] h-[460px] rounded-full bg-accent-light/10 blur-[130px] pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Commercial Copywriting & Dual CTAs -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10">
+              <span class="w-2 h-2 rounded-full bg-accent-light animate-pulse"></span>
+              <span class="text-xs font-semibold tracking-[0.14em] uppercase text-accent-light">
+                Partner Teknologi & Web Development
+              </span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.45rem] leading-[1.12] tracking-[-0.02em] text-white">
+              Teknologi yang bekerja untuk <span class="text-accent-light">bisnis Anda.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              Kami membangun website <strong class="text-white font-medium">Company Profile</strong>, <strong class="text-white font-medium">Portal Profil Desa</strong>, <strong class="text-white font-medium">Cafe & UMKM</strong>, hingga <strong class="text-white font-medium">Travel</strong> dengan desain elegan, cepat diakses di ponsel, dan dirancang untuk meningkatkan kepercayaan pelanggan.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a
+                href="#portofolio"
+                class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-navy-900 font-semibold text-sm hover:bg-slate-100 transition-all shadow-sm"
+              >
+                <span>Lihat Portofolio</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-open-contact
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-white font-medium text-sm hover:bg-white/[0.1] hover:border-white/25 transition-all"
+              >
+                <span>Jadwalkan Konsultasi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Glassmorphism Web Performance & Responsive Preview Widget -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-xl rounded-2xl bg-navy-800/75 backdrop-blur-xl border border-white/12 shadow-2xl overflow-hidden">
+              <!-- Top Bar -->
+              <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.02]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                  <span class="ml-2 text-xs font-medium text-slate-400">wirocode.studio / quality-check</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span class="text-[11px] font-medium text-emerald-300">Production Ready</span>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="p-5 sm:p-6 space-y-5">
+                <!-- Performance & Uptime Metrics -->
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="rounded-xl bg-navy-900/75 border border-white/8 p-3.5 text-center">
+                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Performance</p>
+                    <p class="mt-1 font-display font-bold text-2xl text-emerald-400">99</p>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Fast Load</p>
+                  </div>
+                  <div class="rounded-xl bg-navy-900/75 border border-white/8 p-3.5 text-center">
+                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">SEO Score</p>
+                    <p class="mt-1 font-display font-bold text-2xl text-accent-light">100</p>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Terindeks</p>
+                  </div>
+                  <div class="rounded-xl bg-navy-900/75 border border-white/8 p-3.5 text-center">
+                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Uptime</p>
+                    <p class="mt-1 font-display font-bold text-2xl text-white">99.9%</p>
+                    <p class="text-[10px] text-slate-400 mt-0.5">SSL Aktif</p>
+                  </div>
+                </div>
+
+                <!-- Responsive Viewport Indicators -->
+                <div class="rounded-xl bg-navy-900/75 border border-white/8 p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-white">Adaptif di Semua Perangkat</span>
+                    <span class="text-[11px] text-accent-light font-medium">Desktop • Tablet • Mobile</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-2.5 items-end pt-1">
+                    <!-- Mini Desktop Bar -->
+                    <div class="col-span-7 rounded-lg bg-white/[0.05] border border-white/10 p-2.5 space-y-2">
+                      <div class="flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                        <span class="h-1.5 w-14 rounded bg-white/10 ml-1"></span>
+                      </div>
+                      <div class="h-8 rounded bg-gradient-to-r from-accent/30 to-accent-light/10 border border-accent/20"></div>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        <div class="h-4 rounded bg-white/10"></div>
+                        <div class="h-4 rounded bg-white/10"></div>
+                      </div>
+                    </div>
+                    <!-- Mini Tablet Bar -->
+                    <div class="col-span-3 rounded-lg bg-white/[0.05] border border-white/10 p-2 space-y-1.5">
+                      <div class="h-6 rounded bg-accent/25 border border-accent/20"></div>
+                      <div class="h-3 rounded bg-white/10"></div>
+                      <div class="h-3 rounded bg-white/10"></div>
+                    </div>
+                    <!-- Mini Mobile Bar -->
+                    <div class="col-span-2 rounded-lg bg-white/[0.07] border border-accent-light/30 p-1.5 space-y-1.5">
+                      <div class="h-4 rounded bg-accent-light/30"></div>
+                      <div class="h-2.5 rounded bg-white/15"></div>
+                      <div class="h-2.5 rounded bg-white/15"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Status -->
+                <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-xs text-slate-200 font-medium">Siap integrasi WhatsApp, Maps & Formulir</span>
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-400">v2.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Trust & Capabilities Strip -->
+        <div class="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 shrink-0">
+            Teknologi & Standar Produksi
+          </span>
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-slate-300">
+            <span class="inline-flex items-center gap-2 text-sm font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Mobile-First
+            </span>
+            <span class="inline-flex items-center gap-2 text-sm font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>SEO Optimized
+            </span>
+            <span class="inline-flex items-center gap-2 text-sm font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Fast Loading
+            </span>
+            <span class="inline-flex items-center gap-2 text-sm font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Custom UI/UX
+            </span>
+            <span class="inline-flex items-center gap-2 text-sm font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent-light"></span>Maintenance
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SERVICES SECTION (4-Card Bento Grid on #FFFFFF)
+    ========================================================== -->
+    <section id="layanan" class="bg-white py-20 lg:py-28 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 reveal">
+          <div class="lg:col-span-7">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent mb-3">
+              Yang Bisa Kami Bantu
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 tracking-[-0.02em] leading-tight">
+              Layanan untuk kebutuhan digital
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Setiap website dirancang khusus menyesuaikan karakter industri Anda—bukan sekadar tampil rapi, tapi mudah digunakan pengunjung dan mendorong aksi nyata.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Service 1: Company Profile -->
+          <article class="reveal group rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-card-subtle hover:border-accent-light hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-navy-900 group-hover:bg-accent-soft group-hover:border-accent-light/40 group-hover:text-accent transition-colors">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                  </svg>
+                </div>
+                <span class="text-xs font-mono text-slate-400">01</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                Website Company Profile
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-6">
+                Meningkatkan kredibilitas perusahaan korporat, kontraktor, agensi, dan bisnis B2B dengan katalog layanan terstruktur, portofolio proyek, serta formulir permintaan penawaran.
+              </p>
+            </div>
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Korporat • Kontraktor • Agensi B2B</span>
+              <button type="button" data-open-contact data-preset-category="Company Profile" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 group-hover:text-accent transition-colors">
+                <span>Konsultasi</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 2: Portal Profil Desa -->
+          <article class="reveal reveal-delay-1 group rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-card-subtle hover:border-accent-light hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-navy-900 group-hover:bg-accent-soft group-hover:border-accent-light/40 group-hover:text-accent transition-colors">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-mono text-slate-400">02</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                Portal Profil Desa & Instansi
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-6">
+                Mendukung transparansi informasi publik, struktur pemerintahan, berita kegiatan, peta potensi desa, hingga panduan layanan administrasi warga yang mudah diakses.
+              </p>
+            </div>
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Transparansi • Potensi Desa • Layanan Publik</span>
+              <button type="button" data-open-contact data-preset-category="Profil Desa" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 group-hover:text-accent transition-colors">
+                <span>Konsultasi</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 3: Cafe, Resto & UMKM -->
+          <article class="reveal reveal-delay-2 group rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-card-subtle hover:border-accent-light hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-navy-900 group-hover:bg-accent-soft group-hover:border-accent-light/40 group-hover:text-accent transition-colors">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-mono text-slate-400">03</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                Website Cafe, Resto & UMKM
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-6">
+                Tampilkan suasana dan menu unggulan dengan visual menggugah, dilengkapi menu digital ramah ponsel, tombol reservasi meja via WhatsApp, dan integrasi Google Maps.
+              </p>
+            </div>
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Menu Digital • Reservasi WA • Google Maps</span>
+              <button type="button" data-open-contact data-preset-category="Cafe & F&B" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 group-hover:text-accent transition-colors">
+                <span>Konsultasi</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 4: Travel & Tour -->
+          <article class="reveal reveal-delay-3 group rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-card-subtle hover:border-accent-light hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-navy-900 group-hover:bg-accent-soft group-hover:border-accent-light/40 group-hover:text-accent transition-colors">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.115 5.19l.319 1.913A6 6 0 008.11 10.36L9.75 12l-.387.775c-.217.433-.132.956.21 1.298l1.348 1.348c.21.21.329.497.329.795v1.089c0 .426.24.815.622 1.006l.153.076c.433.217.956.132 1.298-.21l.723-.723a8.7 8.7 0 002.288-4.042 1.087 1.087 0 00-.358-1.099l-1.33-1.108c-.251-.21-.582-.299-.905-.245l-1.17.195a1.125 1.125 0 01-.98-.314l-.295-.295a1.125 1.125 0 010-1.591l.13-.132a1.125 1.125 0 011.3-.21l.603.302a.809.809 0 001.086-1.086L14.25 7.5l1.256-.837a4.5 4.5 0 001.528-1.732l.146-.292M6.115 5.19A9 9 0 1017.18 4.64M6.115 5.19A8.965 8.965 0 0112 3c1.929 0 3.716.607 5.18 1.64" />
+                  </svg>
+                </div>
+                <span class="text-xs font-mono text-slate-400">04</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-navy-900 mb-3">
+                Website Travel & Tour
+              </h3>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-6">
+                Memudahkan wisatawan memilih paket liburan melalui katalog destinasi rapi, rincian itinerary per hari, transparansi harga, dan tombol booking cepat langsung ke tim admin.
+              </p>
+            </div>
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500">Katalog Paket • Itinerary • Booking Cepat</span>
+              <button type="button" data-open-contact data-preset-category="Travel" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 group-hover:text-accent transition-colors">
+                <span>Konsultasi</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. UPGRADED PORTFOLIO SECTION (Filterable 2-Column Showcase)
+    ========================================================== -->
+    <section id="portofolio" class="bg-[#F8FAFC] py-20 lg:py-28 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 reveal">
+          <div class="lg:col-span-7">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent mb-3">
+              Pilihan Karya
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 tracking-[-0.02em] leading-tight">
+              Portofolio Website Komersial
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Setiap showcase dirancang responsif di desktop maupun ponsel, dengan struktur konten yang fokus pada kemudahan navigasi dan konversi calon pelanggan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-10 reveal" role="tablist" aria-label="Filter kategori portofolio">
+          <button type="button" data-filter="all" class="filter-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy-900 hover:text-navy-900 transition-all">
+            Semua
+          </button>
+          <button type="button" data-filter="company-profile" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy-900 hover:text-navy-900 transition-all">
+            Company Profile
+          </button>
+          <button type="button" data-filter="profil-desa" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy-900 hover:text-navy-900 transition-all">
+            Profil Desa
+          </button>
+          <button type="button" data-filter="cafe-fnb" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy-900 hover:text-navy-900 transition-all">
+            Cafe & F&B
+          </button>
+          <button type="button" data-filter="travel" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy-900 hover:text-navy-900 transition-all">
+            Travel
+          </button>
+        </div>
+
+        <!-- 2-Column Showcase Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- =================================================
+               PROJECT 1: COMPANY PROFILE (Dark Slate & Amber)
+          ================================================== -->
+          <article data-category="company-profile" class="portfolio-card reveal group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-card-subtle hover:border-accent-light hover:shadow-card-hover flex flex-col">
+            <!-- Color Isolation Frame (#EEF2F6) -->
+            <div class="relative bg-[#EEF2F6] p-5 sm:p-7 pb-8 border-b border-slate-200/80">
+              <!-- Top Status & Hover Hint -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-semibold text-navy-900 shadow-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Live Demo
+                </span>
+                <span class="scroll-hint hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200/80">
+                  <span>Hover untuk scroll</span>
+                  <span>↕</span>
+                </span>
+              </div>
+
+              <!-- Desktop Browser + Overlapping Mobile Mockup -->
+              <div class="relative pr-6 sm:pr-10">
+                <!-- Desktop Browser Frame -->
+                <div class="rounded-xl bg-white border border-slate-300/80 shadow-mockup overflow-hidden">
+                  <!-- Browser Chrome -->
+                  <div class="h-7 bg-slate-100 border-b border-slate-200 px-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded bg-white border border-slate-200 text-[9px] text-slate-400 font-mono">
+                      nusantarakonstruksi.co.id
+                    </div>
+                    <div class="w-6"></div>
+                  </div>
+
+                  <!-- Scrollable Mini-Webpage Viewport (220px height) -->
+                  <div class="scroll-viewport h-[220px] bg-slate-900">
+                    <div id="mini-site-0" class="scroll-content text-left">
+                      <!-- Mini Navbar -->
+                      <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950 border-b border-slate-800">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-3.5 h-3.5 rounded bg-amber-500 inline-block"></span>
+                          <span class="text-[10px] font-bold text-white tracking-tight">NUSANTARA KONSTRUKSI</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[8px] text-slate-400">
+                          <span>Layanan</span><span>Proyek</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-semibold">Penawaran</span>
+                        </div>
+                      </div>
+                      <!-- Mini Hero -->
+                      <div class="px-5 py-6 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 border-b border-slate-800">
+                        <span class="inline-block text-[8px] font-semibold uppercase tracking-widest text-amber-400 mb-1.5">Kontraktor Sipil & Baja</span>
+                        <h4 class="font-display font-bold text-base text-white leading-snug max-w-[230px]">Membangun Infrastruktur Industri Berstandar Tinggi.</h4>
+                        <p class="text-[9px] text-slate-300 mt-1.5 max-w-[240px] leading-relaxed">Berpengalaman lebih dari 12 tahun menangani proyek gedung komersial, gudang logistik, dan konstruksi sipil.</p>
+                        <div class="mt-3 flex gap-2">
+                          <span class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 text-[8px] font-bold">Minta Penawaran</span>
+                          <span class="px-2.5 py-1 rounded border border-slate-700 text-white text-[8px]">Unduh Profil</span>
+                        </div>
+                      </div>
+                      <!-- Mini Stats -->
+                      <div class="grid grid-cols-3 divide-x divide-slate-800 bg-slate-950 py-3 px-4 text-center">
+                        <div><div class="text-xs font-bold text-amber-400">120+</div><div class="text-[7px] text-slate-400">Proyek Selesai</div></div>
+                        <div><div class="text-xs font-bold text-white">ISO 9001</div><div class="text-[7px] text-slate-400">Sertifikasi Mutu</div></div>
+                        <div><div class="text-xs font-bold text-white">12 Thn</div><div class="text-[7px] text-slate-400">Pengalaman</div></div>
+                      </div>
+                      <!-- Mini Feature Cards -->
+                      <div class="p-4 bg-white">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-amber-600 mb-2">Layanan Utama</p>
+                        <div class="grid grid-cols-3 gap-2">
+                          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                            <div class="w-4 h-4 rounded bg-amber-100 text-amber-700 text-[8px] font-bold flex items-center justify-center mb-1.5">01</div>
+                            <div class="text-[9px] font-bold text-slate-900">Konstruksi Gedung</div>
+                            <div class="text-[7px] text-slate-500 mt-0.5">Kantor, ruko & fasilitas komersial.</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                            <div class="w-4 h-4 rounded bg-amber-100 text-amber-700 text-[8px] font-bold flex items-center justify-center mb-1.5">02</div>
+                            <div class="text-[9px] font-bold text-slate-900">Struktur Baja</div>
+                            <div class="text-[7px] text-slate-500 mt-0.5">Gudang industri & pabrik skala besar.</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                            <div class="w-4 h-4 rounded bg-amber-100 text-amber-700 text-[8px] font-bold flex items-center justify-center mb-1.5">03</div>
+                            <div class="text-[9px] font-bold text-slate-900">Renovasi & MEP</div>
+                            <div class="text-[7px] text-slate-500 mt-0.5">Instalasi mekanikal & elektrikal.</div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Mini Project Gallery -->
+                      <div class="px-4 pb-4 bg-white">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-slate-500 mb-2">Katalog Proyek Terbaru</p>
+                        <div class="grid grid-cols-2 gap-2">
+                          <div class="rounded-lg bg-slate-800 p-2.5 text-white">
+                            <span class="text-[7px] text-amber-400">Balikpapan</span>
+                            <div class="text-[9px] font-semibold mt-0.5">Gudang Logistik 4.500m²</div>
+                          </div>
+                          <div class="rounded-lg bg-slate-800 p-2.5 text-white">
+                            <span class="text-[7px] text-amber-400">Samarinda</span>
+                            <div class="text-[9px] font-semibold mt-0.5">Gedung Perkantoran 5 Lt</div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Mini Footer -->
+                      <div class="px-4 py-3 bg-slate-950 text-[8px] text-slate-400 flex items-center justify-between">
+                        <span>© PT Nusantara Konstruksi</span>
+                        <span class="text-amber-400">Hubungi Tender →</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlapping Mobile Phone Mockup -->
+                <div class="absolute -bottom-3 right-0 w-[86px] sm:w-[98px] rounded-[16px] bg-slate-950 p-1.5 shadow-2xl border border-slate-700">
+                  <div class="w-8 h-1 bg-slate-800 rounded-full mx-auto mb-1"></div>
+                  <div class="rounded-[10px] overflow-hidden bg-slate-900 h-[132px] sm:h-[146px] flex flex-col">
+                    <div class="px-2 py-1.5 bg-slate-950 flex items-center justify-between">
+                      <span class="w-2 h-2 rounded bg-amber-500"></span>
+                      <span class="w-3 h-0.5 bg-slate-600 rounded"></span>
+                    </div>
+                    <div class="p-2 space-y-1.5 flex-1">
+                      <div class="text-[6px] uppercase text-amber-400 font-bold">Konstruksi</div>
+                      <div class="text-[8px] font-bold text-white leading-tight">Solusi Proyek Industri</div>
+                      <div class="w-12 h-3 rounded bg-amber-500"></div>
+                      <div class="pt-1.5 space-y-1">
+                        <div class="h-5 rounded bg-slate-800 border border-slate-700"></div>
+                        <div class="h-5 rounded bg-slate-800 border border-slate-700"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">Company Profile</span>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900 leading-snug">
+                  PT Nusantara Konstruksi — Company Profile & Katalog Proyek
+                </h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Tampilan korporat yang tegas untuk memperkuat kepercayaan klien tender, dilengkapi katalog proyek dan formulir permintaan penawaran.
+                </p>
+                <!-- 3 Feature Chips -->
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Katalog Layanan</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Form Penawaran</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">SEO Ready</span>
+                </div>
+              </div>
+
+              <!-- Dual CTA Buttons -->
+              <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-open-demo="0"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-navy-900 text-white text-xs sm:text-sm font-semibold hover:bg-navy-800 transition-colors"
+                >
+                  <span>Lihat Live Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button
+                  type="button"
+                  data-open-detail="0"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-navy-900 text-xs sm:text-sm font-semibold hover:border-navy-900 hover:bg-slate-50 transition-colors"
+                >
+                  <span>Detail Fitur</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================
+               PROJECT 2: PROFIL DESA (Fresh Emerald & White)
+          ================================================== -->
+          <article data-category="profil-desa" class="portfolio-card reveal reveal-delay-1 group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-card-subtle hover:border-accent-light hover:shadow-card-hover flex flex-col">
+            <!-- Color Isolation Frame (#EEF2F6) -->
+            <div class="relative bg-[#EEF2F6] p-5 sm:p-7 pb-8 border-b border-slate-200/80">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-semibold text-navy-900 shadow-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  Showcase
+                </span>
+                <span class="scroll-hint hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200/80">
+                  <span>Hover untuk scroll</span>
+                  <span>↕</span>
+                </span>
+              </div>
+
+              <div class="relative pr-6 sm:pr-10">
+                <!-- Desktop Browser Frame -->
+                <div class="rounded-xl bg-white border border-slate-300/80 shadow-mockup overflow-hidden">
+                  <div class="h-7 bg-slate-100 border-b border-slate-200 px-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded bg-white border border-slate-200 text-[9px] text-slate-400 font-mono">
+                      desasebidai.desa.id
+                    </div>
+                    <div class="w-6"></div>
+                  </div>
+
+                  <!-- Scrollable Mini-Webpage Viewport -->
+                  <div class="scroll-viewport h-[220px] bg-white">
+                    <div id="mini-site-1" class="scroll-content text-left">
+                      <!-- Mini Navbar -->
+                      <div class="flex items-center justify-between px-4 py-2.5 bg-white border-b border-emerald-100">
+                        <div class="flex items-center gap-1.5">
+                          <span class="w-3.5 h-3.5 rounded-full bg-emerald-600 inline-block"></span>
+                          <span class="text-[10px] font-bold text-emerald-950">Desa Sebidai Mandiri</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-[8px] text-slate-500">
+                          <span>Profil</span><span>Potensi</span><span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">Layanan</span>
+                        </div>
+                      </div>
+                      <!-- Mini Hero -->
+                      <div class="px-5 py-6 bg-gradient-to-br from-emerald-800 to-emerald-950 text-white">
+                        <span class="inline-block text-[8px] font-semibold uppercase tracking-widest text-emerald-300 mb-1.5">Portal Resmi Pemerintahan Desa</span>
+                        <h4 class="font-display font-bold text-base leading-snug max-w-[240px]">Transparansi Informasi & Kemajuan Potensi Desa.</h4>
+                        <p class="text-[9px] text-emerald-100/90 mt-1.5 max-w-[240px] leading-relaxed">Akses berita desa, data kependudukan, produk UMKM warga, dan panduan administrasi publik secara terbuka.</p>
+                        <div class="mt-3 flex gap-2">
+                          <span class="px-2.5 py-1 rounded bg-white text-emerald-900 text-[8px] font-bold">Layanan Warga</span>
+                          <span class="px-2.5 py-1 rounded border border-emerald-500/50 text-white text-[8px]">Peta Potensi</span>
+                        </div>
+                      </div>
+                      <!-- Mini Public Info Cards -->
+                      <div class="p-4 bg-emerald-50/60">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-emerald-700 mb-2">Statistik & Transparansi</p>
+                        <div class="grid grid-cols-3 gap-2">
+                          <div class="p-2 rounded-lg bg-white border border-emerald-100 text-center">
+                            <div class="text-xs font-bold text-emerald-800">3.420</div>
+                            <div class="text-[7px] text-slate-500">Total Penduduk</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-white border border-emerald-100 text-center">
+                            <div class="text-xs font-bold text-emerald-800">48</div>
+                            <div class="text-[7px] text-slate-500">UMKM Binaan</div>
+                          </div>
+                          <div class="p-2 rounded-lg bg-white border border-emerald-100 text-center">
+                            <div class="text-xs font-bold text-emerald-800">100%</div>
+                            <div class="text-[7px] text-slate-500">APBDes Terbuka</div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Mini Berita & Potensi -->
+                      <div class="p-4 bg-white">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-slate-500 mb-2">Berita & Pengumuman Terbaru</p>
+                        <div class="space-y-2">
+                          <div class="p-2 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-between">
+                            <div>
+                              <div class="text-[9px] font-bold text-slate-900">Musyawarah Perencanaan Pembangunan 2026</div>
+                              <div class="text-[7px] text-slate-500">08 Des 2026 • Pemerintahan</div>
+                            </div>
+                            <span class="text-[8px] text-emerald-700 font-semibold">Baca →</span>
+                          </div>
+                          <div class="p-2 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-between">
+                            <div>
+                              <div class="text-[9px] font-bold text-slate-900">Pengembangan Ekowisata Sungai & Kebun</div>
+                              <div class="text-[7px] text-slate-500">02 Des 2026 • Potensi Desa</div>
+                            </div>
+                            <span class="text-[8px] text-emerald-700 font-semibold">Baca →</span>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Mini Footer -->
+                      <div class="px-4 py-3 bg-emerald-950 text-[8px] text-emerald-200 flex items-center justify-between">
+                        <span>Pemerintah Desa Sebidai Mandiri</span>
+                        <span>Kontak Balai Desa</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlapping Mobile Phone Mockup -->
+                <div class="absolute -bottom-3 right-0 w-[86px] sm:w-[98px] rounded-[16px] bg-slate-950 p-1.5 shadow-2xl border border-slate-700">
+                  <div class="w-8 h-1 bg-slate-800 rounded-full mx-auto mb-1"></div>
+                  <div class="rounded-[10px] overflow-hidden bg-white h-[132px] sm:h-[146px] flex flex-col">
+                    <div class="px-2 py-1.5 bg-emerald-800 text-white flex items-center justify-between">
+                      <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                      <span class="w-3 h-0.5 bg-white/60 rounded"></span>
+                    </div>
+                    <div class="p-2 bg-emerald-800 text-white space-y-1">
+                      <div class="text-[7px] font-bold leading-tight">Portal Desa Sebidai</div>
+                      <div class="w-10 h-2.5 rounded bg-white"></div>
+                    </div>
+                    <div class="p-2 space-y-1.5 flex-1 bg-emerald-50/50">
+                      <div class="h-5 rounded bg-white border border-emerald-100"></div>
+                      <div class="h-5 rounded bg-white border border-emerald-100"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">Profil Desa</span>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900 leading-snug">
+                  Portal Desa Sebidai Mandiri — Informasi Publik & Potensi Desa
+                </h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Portal resmi desa yang rapi dan mudah dikelola perangkat desa untuk menyajikan profil, transparansi anggaran, berita, dan potensi unggulan.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Profil & Struktur</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Peta Potensi</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Berita & Pengumuman</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-open-demo="1"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-navy-900 text-white text-xs sm:text-sm font-semibold hover:bg-navy-800 transition-colors"
+                >
+                  <span>Lihat Live Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button
+                  type="button"
+                  data-open-detail="1"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-navy-900 text-xs sm:text-sm font-semibold hover:border-navy-900 hover:bg-slate-50 transition-colors"
+                >
+                  <span>Detail Fitur</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================
+               PROJECT 3: CAFE & F&B (Warm Espresso & Cream)
+          ================================================== -->
+          <article data-category="cafe-fnb" class="portfolio-card reveal group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-card-subtle hover:border-accent-light hover:shadow-card-hover flex flex-col">
+            <!-- Color Isolation Frame (#EEF2F6) -->
+            <div class="relative bg-[#EEF2F6] p-5 sm:p-7 pb-8 border-b border-slate-200/80">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-semibold text-navy-900 shadow-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Live Demo
+                </span>
+                <span class="scroll-hint hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200/80">
+                  <span>Hover untuk scroll</span>
+                  <span>↕</span>
+                </span>
+              </div>
+
+              <div class="relative pr-6 sm:pr-10">
+                <!-- Desktop Browser Frame -->
+                <div class="rounded-xl bg-white border border-slate-300/80 shadow-mockup overflow-hidden">
+                  <div class="h-7 bg-slate-100 border-b border-slate-200 px-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded bg-white border border-slate-200 text-[9px] text-slate-400 font-mono">
+                      kopisenja.id
+                    </div>
+                    <div class="w-6"></div>
+                  </div>
+
+                  <!-- Scrollable Mini-Webpage Viewport -->
+                  <div class="scroll-viewport h-[220px] bg-[#FAF6F0]">
+                    <div id="mini-site-2" class="scroll-content text-left">
+                      <!-- Mini Navbar -->
+                      <div class="flex items-center justify-between px-4 py-2.5 bg-[#231812] text-[#F5EBE0]">
+                        <span class="text-[10px] font-bold tracking-wide">KOPI SENJA.</span>
+                        <div class="flex items-center gap-2.5 text-[8px] text-[#D6C3B0]">
+                          <span>Menu</span><span>Lokasi</span><span class="px-2 py-0.5 rounded bg-[#C88A4B] text-[#1C120D] font-bold">Reservasi</span>
+                        </div>
+                      </div>
+                      <!-- Mini Hero -->
+                      <div class="px-5 py-6 bg-gradient-to-br from-[#2C1E16] to-[#1A110C] text-[#FAF6F0]">
+                        <span class="inline-block text-[8px] uppercase tracking-widest text-[#D99B5E] mb-1.5">Artisan Coffee & Slow Bar</span>
+                        <h4 class="font-display font-bold text-base leading-snug max-w-[230px]">Seduhan Hangat dari Biji Pilihan Nusantara.</h4>
+                        <p class="text-[9px] text-[#D6C3B0] mt-1.5 max-w-[235px] leading-relaxed">Nikmati ruang kerja nyaman, pastry segar setiap pagi, dan reservasi meja cepat tanpa antre.</p>
+                        <div class="mt-3 flex gap-2">
+                          <span class="px-2.5 py-1 rounded bg-[#C88A4B] text-[#1C120D] text-[8px] font-bold">Lihat Menu Digital</span>
+                          <span class="px-2.5 py-1 rounded border border-[#5A4234] text-[#FAF6F0] text-[8px]">Pesan Meja WA</span>
+                        </div>
+                      </div>
+                      <!-- Mini Signature Menu -->
+                      <div class="p-4 bg-[#FAF6F0]">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-[#8C5A2B] mb-2">Menu Unggulan</p>
+                        <div class="grid grid-cols-2 gap-2">
+                          <div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]">
+                            <div class="flex items-center justify-between">
+                              <span class="text-[9px] font-bold text-[#231812]">Senja Aren Latte</span>
+                              <span class="text-[8px] font-bold text-[#8C5A2B]">Rp 28k</span>
+                            </div>
+                            <p class="text-[7px] text-[#7A6658] mt-0.5">Espresso house blend & gula aren organik.</p>
+                          </div>
+                          <div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]">
+                            <div class="flex items-center justify-between">
+                              <span class="text-[9px] font-bold text-[#231812]">Manual Brew V60</span>
+                              <span class="text-[8px] font-bold text-[#8C5A2B]">Rp 32k</span>
+                            </div>
+                            <p class="text-[7px] text-[#7A6658] mt-0.5">Single origin Gayo & Toraja pilihan.</p>
+                          </div>
+                          <div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]">
+                            <div class="flex items-center justify-between">
+                              <span class="text-[9px] font-bold text-[#231812]">Butter Croissant</span>
+                              <span class="text-[8px] font-bold text-[#8C5A2B]">Rp 26k</span>
+                            </div>
+                            <p class="text-[7px] text-[#7A6658] mt-0.5">Dipanggang hangat setiap pagi.</p>
+                          </div>
+                          <div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]">
+                            <div class="flex items-center justify-between">
+                              <span class="text-[9px] font-bold text-[#231812]">Matcha Oat</span>
+                              <span class="text-[8px] font-bold text-[#8C5A2B]">Rp 34k</span>
+                            </div>
+                            <p class="text-[7px] text-[#7A6658] mt-0.5">Ceremonial matcha & susu oat creamy.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Mini Hours & Location -->
+                      <div class="px-4 pb-4 bg-[#FAF6F0]">
+                        <div class="p-3 rounded-lg bg-[#231812] text-[#FAF6F0] flex items-center justify-between">
+                          <div>
+                            <div class="text-[8px] font-bold">Buka Setiap Hari • 08.00 – 22.00</div>
+                            <div class="text-[7px] text-[#D6C3B0]">Jl. Jenderal Sudirman No. 48 • Google Maps Ready</div>
+                          </div>
+                          <span class="px-2 py-1 rounded bg-[#C88A4B] text-[#1C120D] text-[7px] font-bold">Rute →</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlapping Mobile Phone Mockup -->
+                <div class="absolute -bottom-3 right-0 w-[86px] sm:w-[98px] rounded-[16px] bg-slate-950 p-1.5 shadow-2xl border border-slate-700">
+                  <div class="w-8 h-1 bg-slate-800 rounded-full mx-auto mb-1"></div>
+                  <div class="rounded-[10px] overflow-hidden bg-[#FAF6F0] h-[132px] sm:h-[146px] flex flex-col">
+                    <div class="p-2 bg-[#231812] text-[#FAF6F0] space-y-1">
+                      <div class="text-[6px] text-[#D99B5E] font-bold">KOPI SENJA.</div>
+                      <div class="text-[7px] font-bold leading-tight">Menu Digital & Reservasi</div>
+                    </div>
+                    <div class="p-2 space-y-1.5 flex-1">
+                      <div class="h-5 rounded bg-white border border-[#E8DDD0]"></div>
+                      <div class="h-5 rounded bg-white border border-[#E8DDD0]"></div>
+                      <div class="h-4 rounded bg-[#C88A4B] mt-1"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">Cafe & F&B</span>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900 leading-snug">
+                  Kopi Senja Roastery — Menu Digital & Reservasi Meja
+                </h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Website bernuansa hangat untuk kedai kopi dan restoran, memudahkan pelanggan melihat harga menu, lokasi cabang, hingga reservasi via WhatsApp.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Menu Digital</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Reservasi WhatsApp</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Integrasi Maps</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-open-demo="2"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-navy-900 text-white text-xs sm:text-sm font-semibold hover:bg-navy-800 transition-colors"
+                >
+                  <span>Lihat Live Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button
+                  type="button"
+                  data-open-detail="2"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-navy-900 text-xs sm:text-sm font-semibold hover:border-navy-900 hover:bg-slate-50 transition-colors"
+                >
+                  <span>Detail Fitur</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================
+               PROJECT 4: TRAVEL (Ocean Teal & Sunlit Tropical)
+          ================================================== -->
+          <article data-category="travel" class="portfolio-card reveal reveal-delay-1 group rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-card-subtle hover:border-accent-light hover:shadow-card-hover flex flex-col">
+            <!-- Color Isolation Frame (#EEF2F6) -->
+            <div class="relative bg-[#EEF2F6] p-5 sm:p-7 pb-8 border-b border-slate-200/80">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] font-semibold text-navy-900 shadow-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  Showcase
+                </span>
+                <span class="scroll-hint hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200/80">
+                  <span>Hover untuk scroll</span>
+                  <span>↕</span>
+                </span>
+              </div>
+
+              <div class="relative pr-6 sm:pr-10">
+                <!-- Desktop Browser Frame -->
+                <div class="rounded-xl bg-white border border-slate-300/80 shadow-mockup overflow-hidden">
+                  <div class="h-7 bg-slate-100 border-b border-slate-200 px-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded bg-white border border-slate-200 text-[9px] text-slate-400 font-mono">
+                      borneoexplore.travel
+                    </div>
+                    <div class="w-6"></div>
+                  </div>
+
+                  <!-- Scrollable Mini-Webpage Viewport -->
+                  <div class="scroll-viewport h-[220px] bg-white">
+                    <div id="mini-site-3" class="scroll-content text-left">
+                      <!-- Mini Navbar -->
+                      <div class="flex items-center justify-between px-4 py-2.5 bg-teal-950 text-white">
+                        <span class="text-[10px] font-bold tracking-tight">BORNEO<span class="text-amber-300">EXPLORE</span></span>
+                        <div class="flex items-center gap-2.5 text-[8px] text-teal-200">
+                          <span>Paket Trip</span><span>Itinerary</span><span class="px-2 py-0.5 rounded bg-amber-400 text-teal-950 font-bold">Booking</span>
+                        </div>
+                      </div>
+                      <!-- Mini Hero -->
+                      <div class="px-5 py-6 bg-gradient-to-br from-teal-700 via-teal-800 to-cyan-950 text-white">
+                        <span class="inline-block text-[8px] uppercase tracking-widest text-amber-300 mb-1.5">Open Trip & Private Tour</span>
+                        <h4 class="font-display font-bold text-base leading-snug max-w-[240px]">Jelajahi Surga Bahari Derawan & Labuan Cermin.</h4>
+                        <p class="text-[9px] text-teal-100 mt-1.5 max-w-[240px] leading-relaxed">Paket wisata lengkap dengan itinerary terstruktur, dokumentasi drone, dan pemandu lokal berpengalaman.</p>
+                        <div class="mt-3 flex gap-2">
+                          <span class="px-2.5 py-1 rounded bg-amber-400 text-teal-950 text-[8px] font-bold">Pilih Paket Trip</span>
+                          <span class="px-2.5 py-1 rounded border border-teal-400/40 text-white text-[8px]">Tanya Admin</span>
+                        </div>
+                      </div>
+                      <!-- Mini Package Catalog -->
+                      <div class="p-4 bg-slate-50">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-teal-700 mb-2">Paket Wisata Populer</p>
+                        <div class="grid grid-cols-2 gap-2">
+                          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[7px] font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">3H 2M</span>
+                            <div class="text-[9px] font-bold text-slate-900 mt-1">Derawan – Maratua</div>
+                            <div class="text-[8px] font-bold text-amber-600 mt-1">Mulai Rp 2.450.000</div>
+                          </div>
+                          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                            <span class="text-[7px] font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">4H 3M</span>
+                            <div class="text-[9px] font-bold text-slate-900 mt-1">Labuan Cermin Explore</div>
+                            <div class="text-[8px] font-bold text-amber-600 mt-1">Mulai Rp 3.150.000</div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Mini Itinerary Preview -->
+                      <div class="p-4 bg-white">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-slate-500 mb-2">Cuplikan Itinerary</p>
+                        <div class="space-y-1.5 text-[8px] text-slate-700">
+                          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-teal-100 text-teal-800 font-bold flex items-center justify-center text-[7px]">H1</span> Penjemputan bandara & speedboat menuju Pulau Derawan</div>
+                          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-teal-100 text-teal-800 font-bold flex items-center justify-center text-[7px]">H2</span> Snorkeling Sangalaki, Kakaban & Laguna Kehe Daing</div>
+                        </div>
+                      </div>
+                      <!-- Mini Footer -->
+                      <div class="px-4 py-3 bg-teal-950 text-[8px] text-teal-200 flex items-center justify-between">
+                        <span>© Borneo Explore Travel</span>
+                        <span class="text-amber-300">Booking WhatsApp →</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlapping Mobile Phone Mockup -->
+                <div class="absolute -bottom-3 right-0 w-[86px] sm:w-[98px] rounded-[16px] bg-slate-950 p-1.5 shadow-2xl border border-slate-700">
+                  <div class="w-8 h-1 bg-slate-800 rounded-full mx-auto mb-1"></div>
+                  <div class="rounded-[10px] overflow-hidden bg-white h-[132px] sm:h-[146px] flex flex-col">
+                    <div class="p-2 bg-teal-800 text-white space-y-1">
+                      <div class="text-[6px] text-amber-300 font-bold">BORNEO EXPLORE</div>
+                      <div class="text-[7px] font-bold leading-tight">Paket Wisata Derawan</div>
+                    </div>
+                    <div class="p-2 space-y-1.5 flex-1 bg-slate-50">
+                      <div class="h-6 rounded bg-white border border-slate-200"></div>
+                      <div class="h-6 rounded bg-white border border-slate-200"></div>
+                      <div class="h-4 rounded bg-amber-400"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">Travel</span>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900 leading-snug">
+                  Borneo Explore — Katalog Paket Wisata & Booking Itinerary
+                </h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Katalog agen wisata modern dengan tampilan destinasi segar, rincian itinerary per hari, dan tombol pemesanan cepat untuk meningkatkan konversi trip.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Katalog Paket</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Detail Itinerary</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">Booking Cepat</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-open-demo="3"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-navy-900 text-white text-xs sm:text-sm font-semibold hover:bg-navy-800 transition-colors"
+                >
+                  <span>Lihat Live Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button
+                  type="button"
+                  data-open-detail="3"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-navy-900 text-xs sm:text-sm font-semibold hover:border-navy-900 hover:bg-slate-50 transition-colors"
+                >
+                  <span>Detail Fitur</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ABOUT SECTION (Iconic Stacked W. Card on #FFFFFF)
+    ========================================================== -->
+    <section id="tentang" class="bg-white py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+
+          <!-- Left Column: Iconic Stacked Deep Navy "W." Card + Soft Ambient Glow -->
+          <div class="lg:col-span-6 reveal">
+            <div class="relative max-w-md mx-auto">
+              <!-- Soft Ambient Radial Glow -->
+              <div class="absolute -inset-6 rounded-full bg-accent/15 blur-3xl pointer-events-none"></div>
+
+              <!-- Back Stacked Card -->
+              <div class="absolute inset-0 translate-x-4 -translate-y-4 rotate-2 rounded-3xl bg-slate-100 border border-slate-200/90 shadow-sm"></div>
+
+              <!-- Front Iconic Deep Navy Card -->
+              <div class="relative rounded-3xl bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 sm:p-10 aspect-[4/3] flex flex-col justify-between overflow-hidden shadow-2xl border border-white/10">
+                <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full border-[18px] border-white/[0.04] pointer-events-none"></div>
+                <div class="absolute -bottom-36 -right-36 w-96 h-96 rounded-full border-[18px] border-white/[0.03] pointer-events-none"></div>
+
+                <div class="relative flex items-center justify-between">
+                  <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-light">
+                    WIROCODE / DIGITAL
+                  </span>
+                  <span class="w-2 h-2 rounded-full bg-accent-light/80"></span>
+                </div>
+
+                <div class="relative my-auto py-4">
+                  <span class="font-display font-extrabold text-6xl sm:text-7xl tracking-tight text-white">
+                    W<span class="text-accent-light">.</span>
+                  </span>
+                </div>
+
+                <div class="relative flex items-center justify-between pt-4 border-t border-white/10">
+                  <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-slate-400">
+                    WEB STUDIO
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">
+                    01 — 04
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Design-First Workflow & 3 Key Pillars -->
+          <div class="lg:col-span-6 space-y-6 reveal reveal-delay-1">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              Tentang Wirocode
+            </p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy-900 tracking-[-0.02em] leading-tight">
+              Teknologi yang berangkat dari kebutuhan bisnis.
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Kami percaya website yang baik bukan hanya soal tampilan menarik, melainkan kemudahan pengunjung memahami nilai bisnis Anda. Melalui alur kerja <strong class="font-semibold text-navy-900">design-first</strong>, kode yang bersih, dan jadwal pengerjaan yang transparan, kami memastikan setiap proyek siap tayang tanpa kendala teknis.
+            </p>
+
+            <!-- 3 Compact Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+                <div class="font-display font-bold text-lg text-navy-900">Design-First</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Tata letak rapi & proporsional sesuai karakter brand Anda.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+                <div class="font-display font-bold text-lg text-navy-900">Clean Code</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Ringan, cepat diakses di ponsel, dan ramah mesin pencari.</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+                <div class="font-display font-bold text-lg text-navy-900">Transparan</div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Estimasi biaya & timeline jelas sejak awal konsultasi.</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                data-open-contact
+                class="group inline-flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-accent transition-colors"
+              >
+                <span>Diskusikan kebutuhan website Anda</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PRE-FOOTER CTA BANNER (Deep Navy Rounded Card)
+    ========================================================== -->
+    <section class="bg-white pb-20 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative rounded-3xl bg-navy-900 px-6 py-14 sm:px-12 sm:py-16 lg:px-16 overflow-hidden border border-white/10 shadow-2xl">
+          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-accent/20 blur-[100px] pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-accent-light/10 blur-[90px] pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div class="max-w-2xl">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-light mb-3">
+                Mulai Proyek Anda
+              </p>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-[-0.02em] leading-tight">
+                Siap membangun website profesional untuk bisnis atau instansi Anda?
+              </h2>
+              <p class="mt-3.5 text-slate-300 text-sm sm:text-base leading-relaxed">
+                Konsultasikan kebutuhan Company Profile, Profil Desa, Cafe, atau Travel Anda secara gratis. Kami bantu siapkan rekomendasi struktur dan estimasi pengerjaan.
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <button
+                type="button"
+                data-open-contact
+                class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white text-navy-900 font-semibold text-sm hover:bg-slate-100 transition-all shadow-sm"
+              >
+                <span>Konsultasi via WhatsApp / Form</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. COMMERCIAL 4-COLUMN FOOTER (Deep Navy)
+  ========================================================== -->
+  <footer class="bg-navy-900 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Col 1: Brand -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#top" class="inline-flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-navy-700 border border-white/15 flex items-center justify-center">
+              <span class="font-display font-extrabold text-white text-base">W</span>
+            </span>
+            <span class="font-display font-bold text-white text-xl tracking-tight">
+              Wirocode<span class="text-accent-light">.</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+            Studio pengembangan website komersial untuk perusahaan, instansi desa, bisnis F&B, dan agen wisata di Indonesia.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigasi -->
+        <div class="lg:col-span-2 space-y-3.5">
+          <h3 class="font-display font-semibold text-xs uppercase tracking-[0.14em] text-white">Navigasi</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#layanan" class="text-slate-400 hover:text-white transition-colors">Layanan</a></li>
+            <li><a href="#portofolio" class="text-slate-400 hover:text-white transition-colors">Portofolio</a></li>
+            <li><a href="#tentang" class="text-slate-400 hover:text-white transition-colors">Tentang</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Solusi Website -->
+        <div class="lg:col-span-3 space-y-3.5">
+          <h3 class="font-display font-semibold text-xs uppercase tracking-[0.14em] text-white">Solusi Website</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#portofolio" class="text-slate-400 hover:text-white transition-colors">Company Profile</a></li>
+            <li><a href="#portofolio" class="text-slate-400 hover:text-white transition-colors">Portal Profil Desa</a></li>
+            <li><a href="#portofolio" class="text-slate-400 hover:text-white transition-colors">Website Cafe & F&B</a></li>
+            <li><a href="#portofolio" class="text-slate-400 hover:text-white transition-colors">Website Travel & Tour</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Kontak -->
+        <div class="lg:col-span-3 space-y-3.5">
+          <h3 class="font-display font-semibold text-xs uppercase tracking-[0.14em] text-white">Kontak</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="mailto:halo@wirocode.id" class="hover:text-white transition-colors">halo@wirocode.id</a></li>
+            <li><button type="button" data-open-contact class="hover:text-white transition-colors">WhatsApp Business</button></li>
+            <li class="text-slate-500">Operasional: Indonesia</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Wirocode. Hak cipta dilindungi.</p>
+        <a href="#top" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors font-medium">
+          <span>Kembali ke atas</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8A. MODAL LIVE DEMO PREVIEW (Desktop / Mobile Switcher)
+  ========================================================== -->
+  <div
+    id="demo-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-modal-title"
+  >
+    <div class="modal-panel relative w-full max-w-4xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Top Control Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div class="min-w-0">
+          <span id="demo-modal-category" class="text-[10px] font-semibold uppercase tracking-wider text-accent">Kategori</span>
+          <h3 id="demo-modal-title" class="font-display font-bold text-base sm:text-lg text-navy-900 truncate">
+            Live Preview
+          </h3>
+        </div>
+
+        <!-- Desktop / Mobile Toggle -->
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-lg bg-slate-200/80 p-1">
+            <button type="button" id="btn-view-desktop" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-navy-900 shadow-sm transition-all">
+              Desktop
+            </button>
+            <button type="button" id="btn-view-mobile" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-navy-900 transition-all">
+              Mobile
+            </button>
+          </div>
+          <button
+            type="button"
+            data-close-modal
+            class="p-2 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-200/70 transition-colors"
+            aria-label="Tutup preview"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Preview Stage -->
+      <div class="p-4 sm:p-6 bg-[#EEF2F6] overflow-y-auto flex-1 flex justify-center">
+        <div id="demo-frame-wrap" class="preview-frame-wrap w-full max-w-3xl rounded-xl bg-white border border-slate-300 shadow-xl overflow-hidden">
+          <div class="h-8 bg-slate-100 border-b border-slate-200 px-3 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            </div>
+            <span id="demo-modal-url" class="text-[10px] font-mono text-slate-500 bg-white px-3 py-0.5 rounded border border-slate-200">
+              domain.id
+            </span>
+            <div class="w-8"></div>
+          </div>
+          <div id="demo-modal-canvas" class="max-h-[55vh] overflow-y-auto">
+            <!-- Cloned rich mini-site content injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-5 py-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-xs text-slate-500">Tampilan dapat disesuaikan penuh dengan warna, logo, dan konten bisnis Anda.</span>
+        <button
+          type="button"
+          id="demo-order-btn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors"
+        >
+          <span>Pesan Website Serupa</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       8B. MODAL DETAIL FITUR & SPESIFIKASI
+  ========================================================== -->
+  <div
+    id="detail-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-modal-title"
+  >
+    <div class="modal-panel relative w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-100">
+        <div>
+          <span id="detail-modal-category" class="inline-block text-[11px] font-semibold uppercase tracking-wider text-accent bg-accent-soft px-2.5 py-1 rounded-md mb-2">
+            Kategori
+          </span>
+          <h3 id="detail-modal-title" class="font-display font-bold text-xl sm:text-2xl text-navy-900">
+            Judul Proyek
+          </h3>
+        </div>
+        <button
+          type="button"
+          data-close-modal
+          class="p-2 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100 transition-colors"
+          aria-label="Tutup modal"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 space-y-5 overflow-y-auto">
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+          <h4 class="font-display font-semibold text-xs uppercase tracking-wider text-slate-500 mb-1.5">Tujuan Bisnis</h4>
+          <p id="detail-modal-goal" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+          <h4 class="font-display font-semibold text-xs uppercase tracking-wider text-slate-500 mb-2">Fitur Utama</h4>
+          <ul id="detail-modal-features" class="space-y-2 text-sm text-slate-700"></ul>
+        </div>
+
+        <div class="rounded-xl bg-accent-soft/70 border border-accent-light/30 p-4 flex items-center justify-between">
+          <div>
+            <h4 class="font-display font-semibold text-xs uppercase tracking-wider text-accent">Estimasi Pengerjaan</h4>
+            <p id="detail-modal-timeline" class="text-sm font-semibold text-navy-900 mt-0.5"></p>
+          </div>
+          <span class="text-xs font-medium text-accent bg-white px-3 py-1 rounded-full border border-accent-light/30">Termasuk Setup & Training</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="text-xs text-slate-500">Siap disesuaikan dengan identitas bisnis Anda.</span>
+        <button
+          type="button"
+          id="detail-order-btn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors"
+        >
+          <span>Pesan Website Serupa</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       8C. MODAL KONSULTASI (Pre-Selectable Website Category)
+  ========================================================== -->
+  <div
+    id="contact-modal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-title"
+  >
+    <div class="modal-panel relative w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-100">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent mb-1">Konsultasi Gratis</p>
+          <h3 id="contact-modal-title" class="font-display font-bold text-xl text-navy-900">
+            Mulai Diskusi Proyek Anda
+          </h3>
+        </div>
+        <button
+          type="button"
+          data-close-modal
+          class="p-2 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100 transition-colors"
+          aria-label="Tutup modal"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <div class="p-6 overflow-y-auto">
+        <form id="consultation-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+              <input
+                id="input-name"
+                name="name"
+                type="text"
+                required
+                placeholder="Contoh: Andi Pratama"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
+              />
+            </div>
+            <div>
+              <label for="input-business" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Bisnis / Instansi</label>
+              <input
+                id="input-business"
+                name="business"
+                type="text"
+                required
+                placeholder="PT / Desa / Nama Usaha"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-category" class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori Website</label>
+              <select
+                id="input-category"
+                name="category"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-navy-900 bg-white focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
+              >
+                <option value="Company Profile">Website Company Profile</option>
+                <option value="Profil Desa">Portal Profil Desa & Instansi</option>
+                <option value="Cafe & F&B">Website Cafe, Resto & UMKM</option>
+                <option value="Travel">Website Travel & Tour</option>
+                <option value="Lainnya">Custom / Kebutuhan Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-contact" class="block text-xs font-semibold text-slate-700 mb-1.5">WhatsApp atau Email</label>
+              <input
+                id="input-contact"
+                name="contact"
+                type="text"
+                required
+                placeholder="0812xxxx / email@anda.id"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-brief" class="block text-xs font-semibold text-slate-700 mb-1.5">Ringkasan Kebutuhan</label>
+            <textarea
+              id="input-brief"
+              name="brief"
+              rows="3"
+              required
+              placeholder="Ceritakan singkat fitur yang diinginkan atau target waktu peluncuran website Anda..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all resize-none"
+            ></textarea>
+          </div>
+
+          <p id="form-error" class="hidden text-xs font-medium text-red-600">
+            Mohon lengkapi seluruh kolom yang wajib diisi sebelum mengirim.
+          </p>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-5 rounded-xl bg-navy-900 text-white font-semibold text-sm hover:bg-navy-800 transition-colors shadow-sm"
+          >
+            Kirim Permintaan Konsultasi
+          </button>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="consultation-success" class="hidden py-6 text-center space-y-4">
+          <div class="w-12 h-12 mx-auto rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-lg text-navy-900">Permintaan Konsultasi Diterima</h4>
+            <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+              Terima kasih! Tim Wirocode akan segera menghubungi Anda melalui WhatsApp atau Email dalam 1 hari kerja.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-close-modal
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-slate-100 text-navy-900 font-semibold text-sm hover:bg-slate-200 transition-colors"
+          >
+            Kembali ke Halaman
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT: Navbar, Filter Tabs, Modals & Form
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------------------------------------------
+      // 1. Sticky Navbar Glassmorphism on Scroll
+      // -------------------------------------------------------
+      const navbar = document.getElementById('navbar');
+      const handleScroll = () => {
+        navbar.classList.toggle('navbar-scrolled', window.scrollY > 24);
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // -------------------------------------------------------
+      // 2. Mobile Menu Toggle
+      // -------------------------------------------------------
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isHidden;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        iconMenu.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        mobileBtn.setAttribute('aria-expanded', String(shouldOpen));
+      };
+
+      mobileBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-link').forEach((el) => {
+        el.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // -------------------------------------------------------
+      // 3. Scroll Reveal Observer
+      // -------------------------------------------------------
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => obs.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // -------------------------------------------------------
+      // 4. Portfolio Category Filter Tabs
+      // -------------------------------------------------------
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+
+          filterTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          portfolioCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            const matches = filter === 'all' || category === filter;
+            card.classList.toggle('is-hidden', !matches);
+          });
+        });
+      });
+
+      // -------------------------------------------------------
+      // 5. Portfolio Projects Data (For Live Demo & Detail Modal)
+      // -------------------------------------------------------
+      const projects = [
+        {
+          category: 'Company Profile',
+          title: 'PT Nusantara Konstruksi — Company Profile & Katalog Proyek',
+          url: 'nusantarakonstruksi.co.id',
+          miniSiteId: 'mini-site-0',
+          goal: 'Meningkatkan kredibilitas perusahaan kontraktor di mata calon klien korporat dan panitia tender melalui penyajian profil, sertifikasi, dan rekam jejak proyek yang meyakinkan.',
+          features: [
+            'Halaman profil perusahaan, visi-misi, dan legalitas/sertifikasi ISO',
+            'Katalog layanan konstruksi & galeri proyek dengan filter lokasi',
+            'Formulir permintaan penawaran (RFQ) terhubung ke email & WhatsApp',
+            'Optimasi SEO dasar & performa muat cepat di perangkat mobile'
+          ],
+          timeline: '7 – 12 Hari Kerja'
+        },
+        {
+          category: 'Profil Desa',
+          title: 'Portal Desa Sebidai Mandiri — Informasi Publik & Potensi Desa',
+          url: 'desasebidai.desa.id',
+          miniSiteId: 'mini-site-1',
+          goal: 'Menyediakan pusat informasi resmi desa yang transparan, memudahkan warga mengakses pengumuman, serta mempromosikan potensi wisata dan UMKM desa ke khalayak luas.',
+          features: [
+            'Profil desa, struktur perangkat desa, dan transparansi APBDes',
+            'Peta potensi wilayah, direktori UMKM warga, dan galeri kegiatan',
+            'Panel berita & pengumuman yang mudah diperbarui admin desa',
+            'Panduan persyaratan layanan administrasi warga'
+          ],
+          timeline: '10 – 14 Hari Kerja'
+        },
+        {
+          category: 'Cafe & F&B',
+          title: 'Kopi Senja Roastery — Menu Digital & Reservasi Meja',
+          url: 'kopisenja.id',
+          miniSiteId: 'mini-site-2',
+          goal: 'Memudahkan pengunjung melihat daftar menu beserta harga sebelum datang, memperkuat citra brand kafe, dan mempercepat pemesanan meja untuk grup atau acara.',
+          features: [
+            'Menu digital interaktif ramah ponsel (siap dihubungkan ke QR meja)',
+            'Tombol reservasi meja & pemesanan cepat langsung ke WhatsApp',
+            'Integrasi Google Maps, jam operasional, dan galeri suasana kafe',
+            'Desain visual hangat yang selaras dengan karakter brand F&B'
+          ],
+          timeline: '5 – 8 Hari Kerja'
+        },
+        {
+          category: 'Travel',
+          title: 'Borneo Explore — Katalog Paket Wisata & Booking Itinerary',
+          url: 'borneoexplore.travel',
+          miniSiteId: 'mini-site-3',
+          goal: 'Membantu agen wisata menampilkan paket open trip dan private tour secara terstruktur agar calon wisatawan mudah membandingkan harga, jadwal, dan langsung melakukan booking.',
+          features: [
+            'Katalog paket wisata dengan label durasi, harga, dan highlight destinasi',
+            'Rincian itinerary harian, fasilitas termasuk/tidak termasuk, & FAQ',
+            'Tombol booking cepat via WhatsApp dengan format pesan otomatis',
+            'Optimasi gambar agar tetap tajam namun ringan saat diakses'
+          ],
+          timeline: '7 – 12 Hari Kerja'
+        }
+      ];
+
+      // -------------------------------------------------------
+      // 6. Modal Management (Live Demo, Detail Fitur, Contact)
+      // -------------------------------------------------------
+      const demoModal = document.getElementById('demo-modal');
+      const detailModal = document.getElementById('detail-modal');
+      const contactModal = document.getElementById('contact-modal');
+
+      const demoFrameWrap = document.getElementById('demo-frame-wrap');
+      const btnViewDesktop = document.getElementById('btn-view-desktop');
+      const btnViewMobile = document.getElementById('btn-view-mobile');
+
+      const formEl = document.getElementById('consultation-form');
+      const successEl = document.getElementById('consultation-success');
+      const errorEl = document.getElementById('form-error');
+      const categorySelect = document.getElementById('input-category');
+
+      let activeProjectCategory = 'Company Profile';
+
+      const openModal = (modalEl) => {
+        modalEl.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeAllModals = () => {
+        demoModal.classList.remove('open');
+        detailModal.classList.remove('open');
+        contactModal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      const setDemoViewport = (mode) => {
+        if (mode === 'mobile') {
+          demoFrameWrap.classList.remove('max-w-3xl');
+          demoFrameWrap.classList.add('max-w-[360px]');
+          btnViewMobile.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
+          btnViewMobile.classList.remove('text-slate-600');
+          btnViewDesktop.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
+          btnViewDesktop.classList.add('text-slate-600');
+        } else {
+          demoFrameWrap.classList.remove('max-w-[360px]');
+          demoFrameWrap.classList.add('max-w-3xl');
+          btnViewDesktop.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
+          btnViewDesktop.classList.remove('text-slate-600');
+          btnViewMobile.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
+          btnViewMobile.classList.add('text-slate-600');
+        }
+      };
+
+      btnViewDesktop.addEventListener('click', () => setDemoViewport('desktop'));
+      btnViewMobile.addEventListener('click', () => setDemoViewport('mobile'));
+
+      // Open Live Demo Modal
+      document.querySelectorAll('[data-open-demo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-open-demo'));
+          const proj = projects[idx];
+          if (!proj) return;
+
+          activeProjectCategory = proj.category;
+          document.getElementById('demo-modal-category').textContent = proj.category;
+          document.getElementById('demo-modal-title').textContent = proj.title;
+          document.getElementById('demo-modal-url').textContent = proj.url;
+
+          // Clone mini-site HTML into preview canvas
+          const sourceEl = document.getElementById(proj.miniSiteId);
+          const canvasEl = document.getElementById('demo-modal-canvas');
+          canvasEl.innerHTML = sourceEl ? sourceEl.innerHTML : '';
+          canvasEl.scrollTop = 0;
+
+          setDemoViewport('desktop');
+          openModal(demoModal);
+        });
+      });
+
+      // Open Detail Fitur Modal
+      document.querySelectorAll('[data-open-detail]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-open-detail'));
+          const proj = projects[idx];
+          if (!proj) return;
+
+          activeProjectCategory = proj.category;
+          document.getElementById('detail-modal-category').textContent = proj.category;
+          document.getElementById('detail-modal-title').textContent = proj.title;
+          document.getElementById('detail-modal-goal').textContent = proj.goal;
+          document.getElementById('detail-modal-timeline').textContent = proj.timeline;
+
+          const listEl = document.getElementById('detail-modal-features');
+          listEl.innerHTML = '';
+          proj.features.forEach((feat) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = '<span class="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>' + feat + '</span>';
+            listEl.appendChild(li);
+          });
+
+          openModal(detailModal);
+        });
+      });
+
+      // Open Consultation Modal (with optional category preset)
+      const openContactModal = (presetCategory) => {
+        closeAllModals();
+        formEl.classList.remove('hidden');
+        successEl.classList.add('hidden');
+        errorEl.classList.add('hidden');
+
+        if (presetCategory) {
+          categorySelect.value = presetCategory;
+        }
+        openModal(contactModal);
+      };
+
+      document.querySelectorAll('[data-open-contact]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset-category');
+          openContactModal(preset);
+        });
+      });
+
+      document.getElementById('demo-order-btn').addEventListener('click', () => {
+        openContactModal(activeProjectCategory);
+      });
+      document.getElementById('detail-order-btn').addEventListener('click', () => {
+        openContactModal(activeProjectCategory);
+      });
+
+      // Close Modals
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+      [demoModal, detailModal, contactModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // -------------------------------------------------------
+      // 7. Consultation Form Submission
+      // -------------------------------------------------------
+      formEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = formEl.elements.name.value.trim();
+        const business = formEl.elements.business.value.trim();
+        const contact = formEl.elements.contact.value.trim();
+        const brief = formEl.elements.brief.value.trim();
+
+        if (!name || !business || !contact || !brief) {
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        errorEl.classList.add('hidden');
+        formEl.reset();
+        formEl.classList.add('hidden');
+        successEl.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

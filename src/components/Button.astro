@@ -1,0 +1,26 @@
+---
+interface Props {
+  href: string;
+  variant?: "light" | "outline" | "brand";
+  className?: string;
+}
+
+const { href, variant = "brand", className = "" } = Astro.props;
+
+const variants = {
+  light: "bg-canvas text-brand-dark hover:bg-surface",
+  outline: "border border-canvas/25 text-canvas hover:bg-canvas/10",
+  brand: "bg-brand text-canvas hover:bg-brand-hover",
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    variants[variant],
+    className,
+  ]}
+>
+  <slot />
+</a>
