@@ -1,0 +1,25 @@
+interface D1PreparedStatement {
+  bind(...values: Array<string | number | null>): D1PreparedStatement;
+  all<T>(): Promise<{ results: T[] }>;
+  run(): Promise<{ meta: { changes: number } }>;
+}
+
+interface D1Database {
+  prepare(query: string): D1PreparedStatement;
+}
+
+interface PagesFunctionContext<Bindings> {
+  request: Request;
+  env: Bindings;
+  next(): Promise<Response>;
+}
+
+type PagesFunction<Bindings = unknown> = (
+  context: PagesFunctionContext<Bindings>,
+) => Response | Promise<Response>;
+
+interface Env {
+  DB: D1Database;
+  CF_ACCESS_TEAM_DOMAIN?: string;
+  CF_ACCESS_AUD?: string;
+}

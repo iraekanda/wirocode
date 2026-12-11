@@ -5,7 +5,7 @@ import { site } from "../lib/site";
 import { ui } from "../i18n/ui";
 ---
 
-<header class="absolute inset-x-0 top-0 z-10 border-b border-canvas/10 text-canvas">
+<header class="fixed inset-x-0 top-0 z-50 border-b border-canvas/10 bg-brand-dark text-canvas">
   <Container className="flex min-h-[72px] items-center justify-between gap-4 sm:min-h-20">
     <a class="inline-flex shrink-0 items-center gap-3" href="#beranda" aria-label={`${site.name}, beranda`}>
       <span class="grid size-9 place-items-center rounded-lg border border-canvas/15 bg-brand text-base font-extrabold text-canvas">
@@ -17,10 +17,10 @@ import { ui } from "../i18n/ui";
     </a>
 
     <nav aria-label="Navigasi utama" class="hidden items-center gap-7 text-sm font-medium text-canvas/75 md:flex lg:gap-9">
-      <a class="transition-colors hover:text-canvas" href="#layanan">{ui.nav.services}</a>
-      <a class="transition-colors hover:text-canvas" href="#portofolio">{ui.nav.portfolio}</a>
-      <a class="transition-colors hover:text-canvas" href="#tentang">{ui.nav.about}</a>
-      <a class="transition-colors hover:text-canvas" href="#kontak">{ui.nav.contact}</a>
+      <a class="nav-link rounded-md px-2 py-2" href="#layanan">{ui.nav.services}</a>
+      <a class="nav-link rounded-md px-2 py-2" href="#portofolio">{ui.nav.portfolio}</a>
+      <a class="nav-link rounded-md px-2 py-2" href="#tentang">{ui.nav.about}</a>
+      <a class="nav-link rounded-md px-2 py-2" href="#kontak">{ui.nav.contact}</a>
     </nav>
 
     <div class="hidden items-center md:flex">
@@ -40,10 +40,10 @@ import { ui } from "../i18n/ui";
         aria-label="Navigasi utama"
         class="absolute right-0 top-[calc(100%+0.75rem)] z-20 flex min-w-48 flex-col gap-1 rounded-xl border border-canvas/15 bg-brand-dark p-2 text-sm font-medium shadow-lg"
       >
-        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#layanan">{ui.nav.services}</a>
-        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#portofolio">{ui.nav.portfolio}</a>
-        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#tentang">{ui.nav.about}</a>
-        <a class="rounded-lg px-4 py-3 text-canvas/80 hover:bg-canvas/10 hover:text-canvas" href="#kontak">{ui.nav.contact}</a>
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#layanan">{ui.nav.services}</a>
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#portofolio">{ui.nav.portfolio}</a>
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#tentang">{ui.nav.about}</a>
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#kontak">{ui.nav.contact}</a>
         <WhatsAppLink context={ui.hero.whatsappContext} className="mt-1 px-4">
           {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
         </WhatsAppLink>
@@ -51,3 +51,14 @@ import { ui } from "../i18n/ui";
     </details>
   </Container>
 </header>
+
+<style>
+  .nav-link:hover {
+    color: var(--color-canvas);
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color 150ms ease;
+  }
+</style>

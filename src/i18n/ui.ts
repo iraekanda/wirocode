@@ -25,6 +25,8 @@ export const ui = {
       "Pilih layanan berdasarkan kebutuhan; detail dan ketersediaan akan diperbarui dari konten yang sudah disetujui.",
     servicesEmpty:
       "Informasi layanan sedang disiapkan dan akan ditampilkan setelah dikonfirmasi.",
+    servicesLoading: "Memuat informasi layanan…",
+    servicesUnavailable: "Informasi layanan sementara tidak dapat dimuat.",
     quoteOnRequest: "Hubungi untuk penawaran",
     advantagesTitle: "Keunggulan Wirocode",
     advantagesEmpty:

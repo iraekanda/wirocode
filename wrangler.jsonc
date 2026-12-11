@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wirocode-app",
+  "compatibility_date": "2026-12-11",
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wirocode",
+      "database_id": "e3254cd7-9578-4ccf-850a-b9085c30ccf9",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

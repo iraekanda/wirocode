@@ -8,10 +8,12 @@ setelah kriteria penerimaannya diverifikasi.
 
 - **Tahap aktif:** Tahap 4 — Halaman publik lainnya (belum dimulai)
 - **Status keseluruhan:** Sedang dikerjakan
-- **Stack:** Astro 7, Tailwind CSS 4, TypeScript strict, output statis
+- **Stack:** Astro 7, Tailwind CSS 4, TypeScript strict, Cloudflare Pages
+  Functions + D1
 - **Node lokal saat mulai:** v22.18.0; proyek mengunci minimum Node 22.23.4
 - **Bahasa:** Indonesia
-- **Pengelolaan konten:** File konten di Git; CMS tidak ditambahkan
+- **Pengelolaan konten:** Layanan melalui panel admin + Cloudflare D1;
+  portofolio dan testimoni melalui file konten di Git
 - **Git remote privat:** Belum tersedia; workspace ini belum menjadi repositori Git
 - **Domain, nomor WhatsApp, email, layanan, portofolio, dan data profil:** Belum
   dikonfirmasi; tidak diterbitkan sebagai data contoh
@@ -21,8 +23,8 @@ setelah kriteria penerimaannya diverifikasi.
 | Tahap | Status | Catatan |
 | --- | --- | --- |
 | 0. Fondasi dan lingkungan lokal | Terhambat sebagian | Instalasi, type-check, build, dan audit lulus. Belum ada Git remote privat; Node bawaan mesin masih 22.18.0, di bawah versi proyek. |
-| 1. Keputusan produk dan skema konten | Sebagian | Bahasa Indonesia dan konten via Git ditetapkan sementara. Domain, pemilik konten, dan data layanan menunggu konfirmasi. |
-| 2. Skema, konten, dan pengelolaan konten | Sebagian | Skema koleksi, validasi settings, dan state kosong dibuat; konten nyata belum tersedia. |
+| 1. Keputusan produk dan skema konten | Sebagian | Bahasa Indonesia ditetapkan; layanan dikelola melalui Cloudflare D1 dan panel admin. Domain dan data layanan tetap menunggu konfirmasi. |
+| 2. Skema, konten, dan pengelolaan konten | Sebagian | Koleksi portofolio/testimoni, panel admin layanan, API Pages Functions, dan migrasi D1 dibuat; konten nyata belum tersedia. |
 | 3. Layout, navbar, footer, dan beranda | Selesai | Implementasi beranda dan footer disetujui; check, build, dan pengujian lima viewport lulus. |
 | 4. Halaman publik lainnya | Belum dimulai | Menunggu penyelesaian fondasi dan keputusan konten. |
 | 5. WhatsApp, SEO, dan analytics | Terhambat | Helper dan komponen WhatsApp tersedia, tetapi tautan tidak dirender sampai nomor serta template terverifikasi di settings. Domain resmi belum tersedia; analytics tidak diaktifkan. |
@@ -35,14 +37,14 @@ setelah kriteria penerimaannya diverifikasi.
 | Topik | Keputusan/status | Dampak |
 | --- | --- | --- |
 | Bahasa rilis | Bahasa Indonesia | Semua teks UI awal menggunakan `src/i18n/ui.ts`. |
-| CMS | Tidak ditambahkan; konten dikelola melalui Git | Menghindari backend autentikasi sebelum kebutuhan pemilik diketahui. |
+| Pengelolaan layanan | Panel admin privat, Cloudflare Pages Functions, dan D1 disetujui | Layanan dapat dibuat/diubah tanpa mengubah kode; deployment perlu binding DB dan proteksi Cloudflare Access. Portofolio/testimoni tetap dikelola melalui Git. |
 | Domain/canonical | Menunggu pemilik | Sitemap, canonical, Open Graph final, dan konfigurasi production belum diaktifkan. |
 | Kontak resmi | Menunggu pemilik | Tombol WhatsApp/email tidak ditampilkan sampai data valid tersedia. |
 | Kanvas putih | Token alias `--color-canvas: #fff` disetujui | Warna ini sudah digunakan sebagai kanvas global; tidak menambah warna brand. |
 | Teks lembut | `--color-ink-soft: #526077` | Nilai lebih gelap dipilih untuk kontras AA. |
 | CTA WhatsApp saat settings kosong | Sembunyikan | CTA baru dirender jika nomor dan template tersedia; tidak ada tautan dummy. |
 | Tombol kembali ke atas | Floating `fixed` disetujui sebagai pengecualian oleh pemilik | Tombol 44 px disembunyikan saat di posisi teratas dan muncul setelah halaman digulir; menggunakan anchor `#beranda`. |
-| Layanan, harga, portofolio, testimoni, profil, dan sosial | Menunggu persetujuan pemilik | Bagian tanpa konten menggunakan state kosong; tidak ada fakta yang dikarang. |
+| Konten layanan, harga, portofolio, testimoni, profil, dan sosial | Belum dimasukkan | Panel layanan tersedia, tetapi isi layanan tetap harus dikonfirmasi sebelum dipublikasikan; tidak ada data contoh. |
 | Runtime | Node 22.23.4 dikunci; minimum proyek `22.23.4` | Mengikuti kebutuhan versi Astro yang dipakai. Mesin kerja saat ini perlu diperbarui untuk menjalankan versi yang terkunci tanpa peringatan engine. |
 | Indexing pratinjau Cloudflare Pages | `X-Robots-Tag: noindex` pada hostname `*.pages.dev` | Berlaku untuk URL project dan branch/version di `.pages.dev`; tidak memengaruhi domain kustom. |
 
@@ -166,12 +168,34 @@ setelah kriteria penerimaannya diverifikasi.
   scroll, tingginya 44 px, kembali ke atas saat diklik, outline fokus terlihat,
   dan fokus berpindah ke tautan beranda header.
 
+### Pengelolaan layanan dengan Cloudflare D1
+
+- Memindahkan data layanan dari Content Collection ke Cloudflare D1. Halaman
+  publik mengambil layanan aktif dari Pages Function; perubahan tidak perlu
+  mengubah kode atau membangun ulang situs.
+- Membuat panel CRUD `/admin` dan endpoint admin untuk tambah, ubah, aktifkan,
+  sembunyikan, dan hapus layanan. Endpoint memvalidasi JWT Cloudflare Access,
+  membatasi mutasi ke origin sendiri, dan memakai query D1 terparameterisasi.
+- Menambahkan migrasi database, Wrangler Pages config, serta petunjuk setup
+  binding `DB`, Cloudflare Access, dan migrasi pada README.
+- Migrasi D1 lokal berhasil. Uji Pages lokal memberi HTTP 200 untuk halaman
+  utama dan API layanan kosong; panel serta API admin menolak akses dengan 503
+  saat variabel Access belum dikonfigurasi.
+- `npm audit --omit=dev` melaporkan empat advisory moderat pada dependency
+  transitif Astro/SVGO; perbaikan paksa yang disarankan akan menurunkan versi
+  Astro secara breaking, sehingga tidak diterapkan.
+- `npm run check` lulus (0 error, 0 warning, 0 hint); `npm run build` lulus.
+- Database production belum dibuat dan Access belum dihubungkan. Admin production
+  baru dapat dipakai setelah konfigurasi Cloudflare di README diselesaikan.
+
 ## Langkah berikutnya
 
 1. Sediakan Git remote privat dan gunakan Node 22.23.4 untuk menghilangkan
    hambatan Tahap 0.
-2. Minta konfirmasi domain, kontak, daftar layanan, deskripsi profil, dan materi
-   portofolio dari pemilik.
-3. Tahap 3 selesai setelah footer dan tombol kembali-ke-atas disetujui pemilik.
-4. Tunggu konfirmasi lingkup untuk memulai Tahap 4; jangan aktifkan CTA WhatsApp
+2. Buat Cloudflare D1, isi `database_id`, jalankan migrasi, tambahkan binding
+   `DB`, dan konfigurasi Cloudflare Access untuk `/admin*` serta `/api/admin*`.
+3. Minta konfirmasi domain, kontak, daftar layanan, deskripsi profil, dan materi
+   portofolio dari pemilik; masukkan layanan melalui panel `/admin`.
+4. Tahap 3 selesai setelah footer dan tombol kembali-ke-atas disetujui pemilik.
+5. Tunggu konfirmasi lingkup untuk memulai Tahap 4; jangan aktifkan CTA WhatsApp
    sebelum nomor dan template resminya tersedia.

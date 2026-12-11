@@ -1,0 +1,352 @@
+---
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+---
+
+<Base title="Kelola layanan — Wirocode">
+  <main class="min-h-screen bg-surface py-10 sm:py-14">
+    <Container>
+      <a class="text-sm font-semibold text-brand hover:underline" href="/">← Kembali ke situs</a>
+      <div class="mt-8">
+        <h1 class="text-3xl font-bold tracking-tight text-brand-dark">Kelola layanan</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Tambahkan atau ubah informasi layanan. Perubahan disimpan ke database dan langsung tampil di situs.
+        </p>
+        <p id="notice" class="mt-4 min-h-6 text-sm font-medium text-brand-dark" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="mt-6 rounded-2xl border border-line bg-canvas p-5 sm:p-8" aria-labelledby="form-title">
+        <h2 id="form-title" class="text-xl font-semibold text-brand-dark">Informasi layanan</h2>
+        <form id="service-form" class="mt-6 grid gap-5 md:grid-cols-2">
+          <input id="service-id" type="hidden" />
+
+          <label class="grid gap-2 text-sm font-semibold text-ink">
+            Nama layanan
+            <input id="name" name="name" required maxlength="100" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-semibold text-ink">
+            Ikon atau simbol
+            <input id="icon" name="icon" required maxlength="20" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-semibold text-ink md:col-span-2">
+            Deskripsi
+            <textarea id="summary" name="summary" required maxlength="1000" rows="4" class="rounded-lg border border-line p-3 font-normal focus-visible:outline-2 focus-visible:outline-accent"></textarea>
+          </label>
+
+          <label class="grid gap-2 text-sm font-semibold text-ink">
+            Harga mulai (Rp, opsional)
+            <input id="starting-price" name="startingPrice" type="number" min="1" step="1" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-semibold text-ink">
+            Urutan tampil
+            <input id="order" name="order" type="number" min="0" max="99999" step="1" value="0" required class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-semibold text-ink">
+            Judul SEO (opsional, maks. 60 karakter)
+            <input id="meta-title" name="metaTitle" maxlength="60" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
+          </label>
+
+          <label class="grid gap-2 text-sm font-semibold text-ink">
+            Deskripsi SEO (opsional, maks. 155 karakter)
+            <input id="meta-description" name="metaDescription" maxlength="155" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
+          </label>
+
+          <label class="flex min-h-11 items-center gap-3 text-sm font-semibold text-ink md:col-span-2">
+            <input id="active" name="active" type="checkbox" checked class="size-4 accent-brand" />
+            Tampilkan layanan di situs
+          </label>
+
+          <div class="flex flex-wrap gap-3 md:col-span-2">
+            <button id="submit-button" type="submit" class="min-h-11 rounded-lg bg-brand px-5 font-semibold text-canvas hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Simpan layanan
+            </button>
+            <button id="cancel-button" type="button" class="hidden min-h-11 rounded-lg border border-line px-5 font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              Batal mengubah
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="mt-8" aria-labelledby="list-title">
+        <h2 id="list-title" class="text-xl font-semibold text-brand-dark">Daftar layanan</h2>
+        <div id="service-list" class="mt-4 grid gap-4" aria-live="polite">
+          <p class="text-sm text-ink-soft" role="status">Memuat daftar layanan…</p>
+        </div>
+      </section>
+    </Container>
+  </main>
+</Base>
+
+<script>
+  interface Service {
+    id: string;
+    name: string;
+    summary: string;
+    icon: string;
+    startingPrice: number | null;
+    order: number;
+    active: boolean;
+    metaTitle: string;
+    metaDescription: string;
+  }
+
+  const form = document.querySelector<HTMLFormElement>("#service-form");
+  const notice = document.querySelector<HTMLElement>("#notice");
+  const serviceList = document.querySelector<HTMLElement>("#service-list");
+  const idField = document.querySelector<HTMLInputElement>("#service-id");
+  const submitButton = document.querySelector<HTMLButtonElement>("#submit-button");
+  const cancelButton = document.querySelector<HTMLButtonElement>("#cancel-button");
+
+  if (!form || !notice || !serviceList || !idField || !submitButton || !cancelButton) {
+    throw new Error("Elemen panel layanan tidak ditemukan.");
+  }
+
+  const serviceForm = form;
+  const noticeElement = notice;
+  const serviceListElement = serviceList;
+  const serviceIdField = idField;
+  const submitControl = submitButton;
+  const cancelControl = cancelButton;
+
+  function setNotice(message: string, isError = false): void {
+    noticeElement.textContent = message;
+    noticeElement.classList.toggle("text-red-700", isError);
+    noticeElement.classList.toggle("text-brand-dark", !isError);
+  }
+
+  async function request(url: string, init?: RequestInit): Promise<unknown> {
+    const response = await fetch(url, {
+      ...init,
+      headers: {
+        ...(init?.headers ?? {}),
+        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+      },
+    });
+
+    let payload: unknown;
+    try {
+      payload = await response.json();
+    } catch {
+      throw new Error("Server mengirim respons yang tidak valid.");
+    }
+
+    if (!response.ok) {
+      const message =
+        typeof payload === "object" &&
+        payload !== null &&
+        "error" in payload &&
+        typeof payload.error === "string"
+          ? payload.error
+          : "Permintaan tidak dapat diproses.";
+      throw new Error(message);
+    }
+    return payload;
+  }
+
+  function isService(value: unknown): value is Service {
+    if (typeof value !== "object" || value === null) return false;
+    const service = value as Record<string, unknown>;
+    return (
+      typeof service.id === "string" &&
+      typeof service.name === "string" &&
+      typeof service.summary === "string" &&
+      typeof service.icon === "string" &&
+      (service.startingPrice === null ||
+        (typeof service.startingPrice === "number" &&
+          Number.isSafeInteger(service.startingPrice))) &&
+      typeof service.order === "number" &&
+      typeof service.active === "boolean" &&
+      typeof service.metaTitle === "string" &&
+      typeof service.metaDescription === "string"
+    );
+  }
+
+  function createServiceItem(service: Service): HTMLElement {
+    const article = document.createElement("article");
+    article.className = "rounded-xl border border-line bg-canvas p-5 sm:p-6";
+
+    const headingRow = document.createElement("div");
+    headingRow.className = "flex flex-wrap items-start justify-between gap-3";
+    const heading = document.createElement("h3");
+    heading.className = "text-lg font-semibold text-brand-dark";
+    heading.textContent = `${service.icon} ${service.name}`;
+    headingRow.appendChild(heading);
+
+    const state = document.createElement("span");
+    state.className = "rounded-full bg-surface px-3 py-1 text-xs font-semibold text-ink-soft";
+    state.textContent = service.active ? "Aktif" : "Disembunyikan";
+    headingRow.appendChild(state);
+    article.appendChild(headingRow);
+
+    const summary = document.createElement("p");
+    summary.className = "mt-3 text-sm leading-relaxed text-ink-soft";
+    summary.textContent = service.summary;
+    article.appendChild(summary);
+
+    const details = document.createElement("p");
+    details.className = "mt-3 text-sm font-medium text-brand-dark";
+    details.textContent = `Urutan ${service.order} · ${
+      service.startingPrice === null
+        ? "Harga berdasarkan penawaran"
+        : `Mulai Rp${service.startingPrice.toLocaleString("id-ID")}`
+    }`;
+    article.appendChild(details);
+
+    const actions = document.createElement("div");
+    actions.className = "mt-4 flex gap-3";
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+    editButton.textContent = "Ubah";
+    editButton.addEventListener("click", () => editService(service));
+    actions.appendChild(editButton);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+    deleteButton.textContent = "Hapus";
+    deleteButton.addEventListener("click", () => void deleteService(service));
+    actions.appendChild(deleteButton);
+    article.appendChild(actions);
+    return article;
+  }
+
+  async function loadServices(): Promise<void> {
+    try {
+      const payload = await request("/api/admin/services");
+      if (!Array.isArray(payload) || !payload.every(isService)) {
+        throw new Error("Data layanan yang diterima tidak valid.");
+      }
+
+      if (payload.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "rounded-xl border border-dashed border-line bg-canvas px-6 py-8 text-sm text-ink-soft";
+        empty.textContent = "Belum ada layanan. Tambahkan layanan pertama melalui formulir di atas.";
+        serviceListElement.replaceChildren(empty);
+        return;
+      }
+      serviceListElement.replaceChildren(...payload.map(createServiceItem));
+    } catch (error) {
+      console.error("Unable to load admin services", error);
+      serviceListElement.replaceChildren();
+      setNotice(
+        error instanceof Error ? error.message : "Daftar layanan tidak dapat dimuat.",
+        true,
+      );
+    }
+  }
+
+  function getField<T extends HTMLElement>(selector: string): T {
+    const field = serviceForm.querySelector<T>(selector);
+    if (!field) throw new Error(`Kolom ${selector} tidak ditemukan.`);
+    return field;
+  }
+
+  function editService(service: Service): void {
+    serviceIdField.value = service.id;
+    getField<HTMLInputElement>("#name").value = service.name;
+    getField<HTMLInputElement>("#icon").value = service.icon;
+    getField<HTMLTextAreaElement>("#summary").value = service.summary;
+    getField<HTMLInputElement>("#starting-price").value =
+      service.startingPrice?.toString() ?? "";
+    getField<HTMLInputElement>("#order").value = service.order.toString();
+    getField<HTMLInputElement>("#meta-title").value = service.metaTitle;
+    getField<HTMLInputElement>("#meta-description").value =
+      service.metaDescription;
+    getField<HTMLInputElement>("#active").checked = service.active;
+    submitControl.textContent = "Perbarui layanan";
+    cancelControl.classList.remove("hidden");
+    setNotice(`Mengubah layanan: ${service.name}`);
+    getField<HTMLInputElement>("#name").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetForm(): void {
+    serviceForm.reset();
+    serviceIdField.value = "";
+    submitControl.textContent = "Simpan layanan";
+    cancelControl.classList.add("hidden");
+  }
+
+  async function deleteService(service: Service): Promise<void> {
+    if (!window.confirm(`Hapus layanan "${service.name}"?`)) return;
+    try {
+      await request("/api/admin/services", {
+        method: "DELETE",
+        body: JSON.stringify({ id: service.id }),
+      });
+      setNotice("Layanan berhasil dihapus.");
+      await loadServices();
+    } catch (error) {
+      setNotice(
+        error instanceof Error ? error.message : "Layanan tidak dapat dihapus.",
+        true,
+      );
+    }
+  }
+
+  serviceForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = serviceForm.querySelector<HTMLInputElement>("#name");
+    const summary = serviceForm.querySelector<HTMLTextAreaElement>("#summary");
+    const icon = serviceForm.querySelector<HTMLInputElement>("#icon");
+    const startingPrice = serviceForm.querySelector<HTMLInputElement>("#starting-price");
+    const order = serviceForm.querySelector<HTMLInputElement>("#order");
+    const active = serviceForm.querySelector<HTMLInputElement>("#active");
+    const metaTitle = serviceForm.querySelector<HTMLInputElement>("#meta-title");
+    const metaDescription = serviceForm.querySelector<HTMLInputElement>("#meta-description");
+    if (
+      !name ||
+      !summary ||
+      !icon ||
+      !startingPrice ||
+      !order ||
+      !active ||
+      !metaTitle ||
+      !metaDescription
+    ) {
+      setNotice("Form layanan tidak lengkap.", true);
+      return;
+    }
+
+    submitControl.disabled = true;
+    try {
+      const service = {
+        ...(serviceIdField.value ? { id: serviceIdField.value } : {}),
+        name: name.value,
+        summary: summary.value,
+        icon: icon.value,
+        startingPrice: startingPrice.value ? Number(startingPrice.value) : null,
+        order: Number(order.value),
+        active: active.checked,
+        metaTitle: metaTitle.value,
+        metaDescription: metaDescription.value,
+      };
+      await request("/api/admin/services", {
+        method: serviceIdField.value ? "PUT" : "POST",
+        body: JSON.stringify(service),
+      });
+      resetForm();
+      setNotice("Informasi layanan berhasil disimpan.");
+      await loadServices();
+    } catch (error) {
+      setNotice(
+        error instanceof Error ? error.message : "Layanan tidak dapat disimpan.",
+        true,
+      );
+    } finally {
+      submitControl.disabled = false;
+    }
+  });
+
+  cancelControl.addEventListener("click", () => {
+    resetForm();
+    setNotice("");
+  });
+
+  void loadServices();
+</script>

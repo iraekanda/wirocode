@@ -1,12 +1,5 @@
 import { getCollection } from "astro:content";
 
-export async function getActiveServices() {
-  const services = await getCollection("services");
-  return services
-    .filter((service) => service.data.active)
-    .sort((a, b) => a.data.order - b.data.order);
-}
-
 export async function getActivePortfolio() {
   const projects = await getCollection("portfolio");
   return projects

@@ -4,18 +4,16 @@ import BackToTop from "../components/BackToTop.astro";
 import Button from "../components/Button.astro";
 import Container from "../components/Container.astro";
 import HeroPreview from "../components/HeroPreview.astro";
-import ServiceCard from "../components/ServiceCard.astro";
 import Section from "../components/Section.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import WhatsAppLink from "../components/WhatsAppLink.astro";
 import Base from "../layouts/Base.astro";
-import { getActivePortfolio, getActiveServices, getActiveTestimonials } from "../lib/content";
+import { getActivePortfolio, getActiveTestimonials } from "../lib/content";
 import { site } from "../lib/site";
 import { ui } from "../i18n/ui";
 
-const [services, projects, testimonials] = await Promise.all([
-  getActiveServices(),
+const [projects, testimonials] = await Promise.all([
   getActivePortfolio(),
   getActiveTestimonials(),
 ]);
@@ -74,24 +72,24 @@ const [services, projects, testimonials] = await Promise.all([
             {ui.sections.servicesDescription}
           </p>
         </div>
-        {services.length > 0 ? (
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-            {services.map((service) => (
-              <ServiceCard
-                name={service.data.name}
-                summary={service.data.summary}
-                icon={service.data.icon}
-                startingPrice={service.data.startingPrice}
-              />
-            ))}
-          </div>
-        ) : (
+        <div
+          id="service-list"
+          class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
+          aria-live="polite"
+          data-loading-message={ui.sections.servicesLoading}
+          data-empty-message={ui.sections.servicesEmpty}
+          data-error-message={ui.sections.servicesUnavailable}
+          data-quote-label={ui.sections.quoteOnRequest}
+          data-whatsapp-number={site.contact.whatsappNumber ?? ""}
+          data-whatsapp-template={site.contact.whatsappTemplate ?? ""}
+          data-whatsapp-label={ui.actions.whatsapp}
+        >
           <div class="rounded-xl border border-dashed border-line bg-surface px-6 py-10 sm:px-8 sm:py-12">
-            <p class="max-w-prose text-sm leading-relaxed text-ink-soft">
-              {ui.sections.servicesEmpty}
+            <p class="max-w-prose text-sm leading-relaxed text-ink-soft" role="status">
+              {ui.sections.servicesLoading}
             </p>
           </div>
-        )}
+        </div>
       </Container>
     </Section>
 
@@ -211,6 +209,145 @@ const [services, projects, testimonials] = await Promise.all([
   </main>
   <SiteFooter />
 </Base>
+
+<script>
+  interface Service {
+    id: string;
+    name: string;
+    summary: string;
+    icon: string;
+    startingPrice: number | null;
+  }
+
+  const serviceList = document.querySelector<HTMLElement>("#service-list");
+
+  function isService(value: unknown): value is Service {
+    if (typeof value !== "object" || value === null) return false;
+    const service = value as Record<string, unknown>;
+    return (
+      typeof service.id === "string" &&
+      typeof service.name === "string" &&
+      typeof service.summary === "string" &&
+      typeof service.icon === "string" &&
+      (service.startingPrice === null ||
+        (typeof service.startingPrice === "number" &&
+          Number.isSafeInteger(service.startingPrice)))
+    );
+  }
+
+  function addTextElement(
+    parent: HTMLElement,
+    tagName: "span" | "h3" | "p",
+    className: string,
+    text: string,
+  ): HTMLElement {
+    const element = document.createElement(tagName);
+    element.className = className;
+    element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  function showMessage(message: string): void {
+    if (!serviceList) return;
+    const wrapper = document.createElement("div");
+    wrapper.className =
+      "rounded-xl border border-dashed border-line bg-surface px-6 py-10 sm:px-8 sm:py-12";
+    addTextElement(
+      wrapper,
+      "p",
+      "max-w-prose text-sm leading-relaxed text-ink-soft",
+      message,
+    ).setAttribute("role", "status");
+    serviceList.replaceChildren(wrapper);
+  }
+
+  function createCard(service: Service): HTMLElement {
+    const article = document.createElement("article");
+    article.className =
+      "flex h-full flex-col rounded-2xl border border-line bg-canvas p-6 sm:p-8";
+    addTextElement(
+      article,
+      "span",
+      "grid size-12 place-items-center rounded-xl border border-line bg-surface text-lg font-semibold text-brand-dark",
+      service.icon,
+    ).setAttribute("aria-hidden", "true");
+    addTextElement(
+      article,
+      "h3",
+      "mt-6 text-balance text-xl font-semibold tracking-[-0.02em] text-brand-dark",
+      service.name,
+    );
+    addTextElement(
+      article,
+      "p",
+      "mt-3 text-sm leading-relaxed text-ink-soft sm:text-base",
+      service.summary,
+    );
+
+    const footer = document.createElement("div");
+    footer.className =
+      "mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5";
+    const price =
+      service.startingPrice === null
+        ? serviceList?.dataset.quoteLabel ?? ""
+        : `Mulai Rp${service.startingPrice.toLocaleString("id-ID")}`;
+    addTextElement(
+      footer,
+      "span",
+      "text-sm font-semibold text-brand-dark",
+      price,
+    );
+
+    const number = serviceList?.dataset.whatsappNumber;
+    const template = serviceList?.dataset.whatsappTemplate;
+    if (number && template) {
+      const link = document.createElement("a");
+      link.className =
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+      link.href = `https://wa.me/${number}?text=${encodeURIComponent(
+        template.replaceAll("{context}", service.name),
+      )}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append(
+        document.createTextNode(serviceList?.dataset.whatsappLabel ?? ""),
+      );
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      link.append(arrow);
+      footer.append(link);
+    }
+
+    article.append(footer);
+    return article;
+  }
+
+  async function loadServices(): Promise<void> {
+    if (!serviceList) return;
+
+    try {
+      const response = await fetch("/api/services");
+      if (!response.ok) throw new Error(`Layanan gagal dimuat (${response.status}).`);
+      const services: unknown = await response.json();
+      if (!Array.isArray(services) || !services.every(isService)) {
+        throw new Error("Data layanan memiliki format yang tidak valid.");
+      }
+
+      if (services.length === 0) {
+        showMessage(serviceList.dataset.emptyMessage ?? "");
+        return;
+      }
+      serviceList.replaceChildren(...services.map(createCard));
+    } catch (error) {
+      console.error("Unable to load public services", error);
+      showMessage(serviceList.dataset.errorMessage ?? "");
+    }
+  }
+
+  void loadServices();
+</script>
 
 <style>
   .container {
