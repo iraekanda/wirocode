@@ -1,8 +1,126 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
-type AdminEnv = Pick<Env, "CF_ACCESS_TEAM_DOMAIN" | "CF_ACCESS_AUD">;
+type AdminEnv = Pick<
+  Env,
+  "CF_ACCESS_TEAM_DOMAIN" | "CF_ACCESS_AUD" | "LOCAL_ADMIN_PASSWORD"
+>;
 
 const jwksByIssuer = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
+const sessionCookieName = "wirocode_admin_session";
+const sessionLifetimeSeconds = 8 * 60 * 60;
+
+function isLocalRequest(request: Request): boolean {
+  const hostname = new URL(request.url).hostname;
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+}
+
+function toBase64Url(bytes: Uint8Array): string {
+  let binary = "";
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte);
+  });
+  return btoa(binary)
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replaceAll("=", "");
+}
+
+function fromBase64Url(value: string): Uint8Array {
+  const base64 = value.replaceAll("-", "+").replaceAll("_", "/");
+  const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+  const binary = atob(padded);
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+function timingSafeEqual(left: string, right: string): boolean {
+  const leftBytes = new TextEncoder().encode(left);
+  const rightBytes = new TextEncoder().encode(right);
+  if (leftBytes.length !== rightBytes.length) return false;
+
+  let difference = 0;
+  for (let index = 0; index < leftBytes.length; index += 1) {
+    difference |= leftBytes[index] ^ rightBytes[index];
+  }
+  return difference === 0;
+}
+
+async function createSessionSignature(
+  password: string,
+  payload: string,
+): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(payload),
+  );
+  return toBase64Url(new Uint8Array(signature));
+}
+
+export async function createLocalAdminSession(
+  password: string,
+): Promise<string> {
+  const expiresAt = Math.floor(Date.now() / 1000) + sessionLifetimeSeconds;
+  const payload = `local-admin:${expiresAt}`;
+  const signature = await createSessionSignature(password, payload);
+  return `${payload}.${signature}`;
+}
+
+async function hasValidLocalSession(
+  request: Request,
+  password: string,
+): Promise<boolean> {
+  const cookie = request.headers
+    .get("cookie")
+    ?.split(";")
+    .map((item) => item.trim())
+    .find((item) => item.startsWith(`${sessionCookieName}=`));
+  if (!cookie) return false;
+
+  const token = cookie.slice(sessionCookieName.length + 1);
+  const separator = token.lastIndexOf(".");
+  if (separator < 1) return false;
+
+  const payload = token.slice(0, separator);
+  const signature = token.slice(separator + 1);
+  const prefix = "local-admin:";
+  if (!payload.startsWith(prefix)) return false;
+
+  const expiresAt = Number(payload.slice(prefix.length));
+  if (
+    !Number.isSafeInteger(expiresAt) ||
+    expiresAt <= Math.floor(Date.now() / 1000)
+  ) {
+    return false;
+  }
+
+  const expectedSignature = await createSessionSignature(password, payload);
+  if (!timingSafeEqual(signature, expectedSignature)) return false;
+
+  try {
+    fromBase64Url(signature);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function localAdminSessionCookie(token: string): string {
+  return `${sessionCookieName}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${sessionLifetimeSeconds}`;
+}
+
+export async function verifyLocalAdminPassword(
+  password: string,
+  expectedPassword: string,
+): Promise<boolean> {
+  return timingSafeEqual(password, expectedPassword);
+}
 
 function unauthorized(): Response {
   return Response.json(
@@ -25,7 +143,15 @@ export async function requireAdmin(
   const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() ?? "";
   const audience = env.CF_ACCESS_AUD?.trim() ?? "";
   if (!teamDomain || !audience) {
-    return unavailable();
+    const localPassword = env.LOCAL_ADMIN_PASSWORD?.trim() ?? "";
+    if (
+      isLocalRequest(request) &&
+      localPassword &&
+      (await hasValidLocalSession(request, localPassword))
+    ) {
+      return null;
+    }
+    return localPassword && isLocalRequest(request) ? unauthorized() : unavailable();
   }
 
   let issuer: string;

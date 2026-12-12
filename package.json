@@ -6,11 +6,12 @@
     "node": ">=22.23.4 <23"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "npm run dev:pages",
+    "dev:astro": "astro dev",
     "build": "astro build",
-    "preview": "wrangler pages dev dist",
+    "preview": "wrangler pages dev dist --env-file .dev.vars",
     "check": "astro check",
-    "dev:pages": "npm run build && wrangler pages dev dist",
+    "dev:pages": "npm run db:migrate:local && npm run build && wrangler pages dev dist --env-file .dev.vars",
     "db:migrate:local": "wrangler d1 migrations apply wirocode --local",
     "db:migrate:remote": "wrangler d1 migrations apply wirocode --remote"
   },

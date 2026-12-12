@@ -131,7 +131,9 @@ import Container from "../../components/Container.astro";
     try {
       payload = await response.json();
     } catch {
-      throw new Error("Server mengirim respons yang tidak valid.");
+      throw new Error(
+        `Endpoint tidak tersedia (${response.status}). Jalankan aplikasi dengan npm run dev, bukan astro dev.`,
+      );
     }
 
     if (!response.ok) {

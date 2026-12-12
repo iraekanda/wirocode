@@ -16,6 +16,10 @@ npm ci
 npm run dev
 ```
 
+`npm run dev` menjalankan build, migrasi D1 lokal, dan Cloudflare Pages Functions
+agar `/api/admin/services` tersedia. Gunakan `npm run dev:astro` hanya untuk
+pengembangan tampilan tanpa API/database.
+
 ## Pengelolaan layanan
 
 Layanan dikelola di `/admin`; perubahan tersimpan di D1 dan langsung digunakan
@@ -53,6 +57,12 @@ sebelum mengizinkan operasi data.
    `dist`. Setelah konfigurasi selesai, admin mengelola layanan di
    `https://<domain>/admin`.
 
+Untuk pengembangan lokal, salin `.dev.vars.example` menjadi `.dev.vars` dan
+ganti passwordnya. File `.dev.vars` tidak masuk Git. Jalankan `npm run dev`,
+buka `/admin`, lalu login menggunakan password lokal. Login lokal hanya
+berfungsi melalui `localhost` atau `127.0.0.1`; deployment production tetap
+memakai Cloudflare Access.
+
 Untuk menjalankan halaman dan Pages Functions lokal:
 
 ```sh
@@ -60,9 +70,9 @@ npm run db:migrate:local
 npm run dev:pages
 ```
 
-`dev:pages` membuat build sebelum menjalankan Wrangler Pages. Perubahan
-tampilan memerlukan build ulang. Panel admin memerlukan JWT Cloudflare Access;
-tanpa konfigurasi Access, endpoint admin menolak permintaan.
+`dev:pages` menjalankan migrasi lokal, membuat build, lalu menjalankan Wrangler
+Pages. Perubahan tampilan memerlukan build ulang. Panel admin memerlukan JWT
+Cloudflare Access; tanpa konfigurasi Access, endpoint admin menolak permintaan.
 
 Konten portofolio dan testimoni tetap berada di `src/content/` dan divalidasi
 saat build. Testimoni harus memiliki `approved: true` setelah persetujuan

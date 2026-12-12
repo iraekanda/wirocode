@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import Container from "../../components/Container.astro";
+---
+
+<Base title="Login admin — Wirocode">
+  <main class="grid min-h-screen place-items-center bg-brand-dark px-4 py-12 text-canvas">
+    <Container className="max-w-md">
+      <section class="rounded-2xl border border-canvas/15 bg-canvas p-6 text-ink shadow-xl sm:p-8">
+        <h1 class="text-2xl font-bold tracking-tight text-brand-dark">Login admin</h1>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Masuk untuk mengelola layanan Wirocode.
+        </p>
+
+        <form id="login-form" class="mt-6 grid gap-5">
+          <label class="grid gap-2 text-sm font-semibold text-ink">
+            Password
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent"
+            />
+          </label>
+          <p id="notice" class="min-h-5 text-sm font-medium text-red-700" role="alert"></p>
+          <button
+            type="submit"
+            class="min-h-11 rounded-lg bg-brand px-5 font-semibold text-canvas hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Masuk
+          </button>
+        </form>
+      </section>
+    </Container>
+  </main>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#login-form");
+  const password = document.querySelector<HTMLInputElement>("#password");
+  const notice = document.querySelector<HTMLElement>("#notice");
+
+  if (!form || !password || !notice) {
+    throw new Error("Form login tidak ditemukan.");
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    notice.textContent = "";
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!submitButton) return;
+
+    submitButton.disabled = true;
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: password.value }),
+      });
+      const payload: unknown = await response.json();
+      if (!response.ok) {
+        const message =
+          typeof payload === "object" &&
+          payload !== null &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : "Login gagal.";
+        throw new Error(message);
+      }
+      window.location.assign("/admin");
+    } catch (error) {
+      notice.textContent =
+        error instanceof Error ? error.message : "Login gagal.";
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+</script>
