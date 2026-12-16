@@ -2,7 +2,10 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 
 type AdminEnv = Pick<
   Env,
-  "CF_ACCESS_TEAM_DOMAIN" | "CF_ACCESS_AUD" | "LOCAL_ADMIN_PASSWORD"
+  | "CF_ACCESS_TEAM_DOMAIN"
+  | "CF_ACCESS_AUD"
+  | "LOCAL_ADMIN_USERNAME"
+  | "LOCAL_ADMIN_PASSWORD"
 >;
 
 const jwksByIssuer = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
@@ -63,17 +66,28 @@ async function createSessionSignature(
   return toBase64Url(new Uint8Array(signature));
 }
 
+export function getLocalAdminUsername(
+  env: Pick<Env, "LOCAL_ADMIN_USERNAME">,
+): string {
+  return env.LOCAL_ADMIN_USERNAME?.trim() || "admin";
+}
+
 export async function createLocalAdminSession(
+  username: string,
   password: string,
 ): Promise<string> {
   const expiresAt = Math.floor(Date.now() / 1000) + sessionLifetimeSeconds;
   const payload = `local-admin:${expiresAt}`;
-  const signature = await createSessionSignature(password, payload);
+  const signature = await createSessionSignature(
+    `${username}\0${password}`,
+    payload,
+  );
   return `${payload}.${signature}`;
 }
 
 async function hasValidLocalSession(
   request: Request,
+  username: string,
   password: string,
 ): Promise<boolean> {
   const cookie = request.headers
@@ -100,7 +114,10 @@ async function hasValidLocalSession(
     return false;
   }
 
-  const expectedSignature = await createSessionSignature(password, payload);
+  const expectedSignature = await createSessionSignature(
+    `${username}\0${password}`,
+    payload,
+  );
   if (!timingSafeEqual(signature, expectedSignature)) return false;
 
   try {
@@ -119,11 +136,15 @@ export function clearLocalAdminSessionCookie(): string {
   return `${sessionCookieName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`;
 }
 
-export async function verifyLocalAdminPassword(
+export async function verifyLocalAdminCredentials(
+  username: string,
   password: string,
+  expectedUsername: string,
   expectedPassword: string,
 ): Promise<boolean> {
-  return timingSafeEqual(password, expectedPassword);
+  const usernameMatches = timingSafeEqual(username.trim(), expectedUsername);
+  const passwordMatches = timingSafeEqual(password, expectedPassword);
+  return usernameMatches && passwordMatches;
 }
 
 function unauthorized(): Response {
@@ -147,11 +168,12 @@ export async function requireAdmin(
   const teamDomain = env.CF_ACCESS_TEAM_DOMAIN?.trim() ?? "";
   const audience = env.CF_ACCESS_AUD?.trim() ?? "";
   if (!teamDomain || !audience) {
+    const localUsername = getLocalAdminUsername(env);
     const localPassword = env.LOCAL_ADMIN_PASSWORD?.trim() ?? "";
     if (
       isLocalRequest(request) &&
       localPassword &&
-      (await hasValidLocalSession(request, localPassword))
+      (await hasValidLocalSession(request, localUsername, localPassword))
     ) {
       return null;
     }

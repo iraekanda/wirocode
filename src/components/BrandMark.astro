@@ -1,0 +1,28 @@
+---
+interface Props {
+  variant?: "light" | "brand";
+  className?: string;
+}
+
+const { variant = "light", className = "size-9 sm:size-10" } = Astro.props;
+const primaryFill = variant === "brand" ? "#1E3A8A" : "#FFFFFF";
+const secondaryFill = variant === "brand" ? "#3B82F6" : "#93C5FD";
+---
+
+<svg
+  class:list={["shrink-0 transition-transform duration-200 group-hover:scale-105", className]}
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <path
+    d="M10 17H17.5L26 39L34.5 17H42L29.5 48H22.5L10 17Z"
+    fill={primaryFill}
+  />
+  <path
+    d="M22 17H29.5L38 39L46.5 17H54L41.5 48H34.5L22 17Z"
+    fill={secondaryFill}
+    fill-opacity="0.85"
+  />
+</svg>

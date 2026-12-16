@@ -1,31 +1,104 @@
 ---
 import Base from "../../layouts/Base.astro";
+import BrandMark from "../../components/BrandMark.astro";
+import BrandWordmark from "../../components/BrandWordmark.astro";
+import { site } from "../../lib/site";
 ---
 
-<Base title="Panel admin — Wirocode">
-  <div class="min-h-screen bg-surface text-ink lg:grid lg:grid-cols-[16rem_1fr]">
-    <aside class="flex flex-col bg-brand-dark p-4 text-canvas lg:sticky lg:top-0 lg:h-screen lg:p-6">
-      <div class="flex items-center justify-between lg:block">
-        <p class="text-lg font-bold">Wirocode<span class="text-accent">.</span> <span class="text-xs font-medium text-canvas/60">CMS</span></p>
-        <a class="text-xs text-canvas/70 hover:text-canvas lg:mt-1 lg:inline-block" href="/" target="_blank" rel="noopener">Lihat situs ↗</a>
+<Base title={`Panel Admin CMS — ${site.name}`}>
+  <div class="min-h-screen bg-[#F4F7FB] text-ink lg:grid lg:grid-cols-[17rem_1fr]">
+    <aside class="flex flex-col border-b border-canvas/10 bg-gradient-to-b from-brand to-brand-dark text-canvas shadow-lg lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r lg:border-canvas/10">
+      <div class="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:block lg:border-b lg:border-canvas/10 lg:py-5">
+        <a href="#dashboard" data-nav-home class="group inline-flex items-center gap-2.5">
+          <BrandMark variant="light" className="size-8 sm:size-9" />
+          <BrandWordmark name={site.name} variant="light" className="text-lg" />
+          <span class="rounded-md border border-canvas/20 bg-canvas/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-200">
+            CMS
+          </span>
+        </a>
+        <div class="flex items-center gap-2 lg:hidden">
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-9 items-center gap-1 rounded-lg border border-canvas/20 bg-canvas/10 px-3 text-xs font-semibold text-canvas hover:bg-canvas/20"
+          >
+            Situs ↗
+          </a>
+          <button
+            data-logout
+            type="button"
+            class="min-h-9 rounded-lg border border-canvas/20 px-3 text-xs font-semibold text-canvas/90 transition-colors hover:border-canvas/40 hover:bg-canvas/10 focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            Keluar
+          </button>
+        </div>
       </div>
-      <nav id="tabs" aria-label="Menu admin" class="mt-4 flex gap-2 overflow-x-auto lg:mt-8 lg:flex-col"></nav>
-      <div class="mt-4 border-t border-canvas/10 pt-4 lg:mt-auto">
-        <button
-          id="logout-btn"
-          type="button"
-          class="min-h-11 w-full rounded-lg border border-canvas/20 px-4 text-left text-sm font-semibold text-canvas/85 transition-colors hover:border-canvas/40 hover:bg-canvas/10 hover:text-canvas focus-visible:outline-2 focus-visible:outline-accent"
+
+      <nav
+        id="tabs"
+        aria-label="Menu admin"
+        class="flex gap-1.5 overflow-x-auto px-3 pb-3 pt-1 lg:flex-1 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:px-3 lg:py-4"
+      ></nav>
+
+      <div class="hidden gap-2 border-t border-canvas/10 p-4 lg:grid">
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener"
+          class="flex min-h-10 items-center justify-between rounded-xl border border-canvas/15 bg-canvas/10 px-3.5 text-sm font-semibold text-canvas transition-colors hover:bg-canvas/20 focus-visible:outline-2 focus-visible:outline-accent"
         >
-          Keluar
+          <span>Lihat Website</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          data-logout
+          type="button"
+          class="flex min-h-10 w-full items-center justify-between rounded-xl border border-canvas/15 px-3.5 text-left text-sm font-medium text-blue-100/90 transition-colors hover:border-canvas/35 hover:bg-canvas/10 hover:text-canvas focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span>Keluar</span>
+          <svg class="size-4 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
         </button>
       </div>
     </aside>
 
-    <main class="p-4 sm:p-8">
-      <p id="notice" class="sticky top-2 z-10 mb-4 hidden rounded-lg border px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></p>
-      <div id="view"></div>
-    </main>
+    <div class="flex min-w-0 flex-col">
+      <header class="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8 sm:py-4">
+          <div class="min-w-0">
+            <h1 id="page-title" class="truncate text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
+              Ringkasan
+            </h1>
+            <p id="page-subtitle" class="mt-0.5 truncate text-xs text-ink-soft sm:text-sm">
+              Kelola konten dan tampilan website Wirocode secara dinamis.
+            </p>
+          </div>
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener"
+            class="hidden shrink-0 items-center gap-1.5 rounded-xl border border-line bg-canvas px-4 py-2 text-xs font-semibold text-brand-dark shadow-xs transition-colors hover:border-brand/40 hover:bg-surface sm:inline-flex"
+          >
+            <span>Lihat Situs</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-8">
+        <div id="view"></div>
+      </main>
+    </div>
   </div>
+
+  <div
+    id="notice"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-xl"
+    role="status"
+    aria-live="polite"
+  ></div>
 
   <dialog
     id="confirm-dialog"
@@ -56,8 +129,29 @@ import Base from "../../layouts/Base.astro";
 
 <script>
   import { sanitizeIconHtml } from "../../lib/icon";
+  import { portfolioDemoMetas } from "../../portfolio/metas";
+  import { normalizePortfolioImage } from "../../portfolio/renderer";
+  import {
+    defaultAboutFeatures,
+    defaultAboutSteps,
+    defaultFooterSolutions,
+    defaultTrustBarItems,
+    parseAboutFeatures,
+    parseAboutSteps,
+    parseCustomSections,
+    parseFooterSolutions,
+    parseSectionOrder,
+    parseTrustBarItems,
+    type AboutFeatureItem,
+    type AboutStepItem,
+    type CustomSection,
+    type CustomSectionCard,
+    type FeatureIconId,
+    type FooterSolutionItem,
+    type SectionTheme,
+  } from "../../lib/homepage-defaults";
 
-  type FieldType = "text" | "textarea" | "number" | "url" | "checkbox";
+  type FieldType = "text" | "textarea" | "number" | "url" | "checkbox" | "toggle";
   interface Field {
     key: string;
     label: string;
@@ -65,7 +159,14 @@ import Base from "../../layouts/Base.astro";
     required?: boolean;
     max?: number;
     help?: string;
+    placeholder?: string;
     full?: boolean;
+  }
+  interface SettingGroup {
+    title: string;
+    description: string;
+    badge?: string;
+    fields: Field[];
   }
   interface Resource {
     id: string;
@@ -79,21 +180,40 @@ import Base from "../../layouts/Base.astro";
   type Item = Record<string, unknown> & { id: string };
 
   const orderField: Field = { key: "order", label: "Urutan tampil (kecil = awal)", type: "number", required: true };
-  const activeField: Field = { key: "active", label: "Tampilkan di situs", type: "checkbox" };
+  const activeField: Field = { key: "active", label: "Tampilkan item ini di situs publik", type: "checkbox" };
+
+  const serviceIconPresets: Array<{ label: string; html: string }> = [
+    { label: "Website", html: '<i class="fa-solid fa-globe"></i>' },
+    { label: "Aplikasi", html: '<i class="fa-solid fa-laptop-code"></i>' },
+    { label: "E-Commerce", html: '<i class="fa-solid fa-store"></i>' },
+    { label: "Desain UI/UX", html: '<i class="fa-solid fa-pen-ruler"></i>' },
+    { label: "SEO", html: '<i class="fa-solid fa-magnifying-glass-chart"></i>' },
+    { label: "Profil Desa", html: '<i class="fa-solid fa-landmark"></i>' },
+    { label: "Kafe & UMKM", html: '<i class="fa-solid fa-mug-hot"></i>' },
+    { label: "Cloud", html: '<i class="fa-solid fa-cloud"></i>' },
+  ];
 
   const resources: Resource[] = [
     {
       id: "services",
       title: "Layanan",
       endpoint: "/api/admin/services",
-      description: "Layanan yang tampil di bagian Layanan beranda.",
+      description: "Kelola daftar layanan yang tampil di bagian Layanan pada beranda.",
       primary: "name",
       summary: (i) => String(i.summary ?? ""),
       fields: [
-        { key: "name", label: "Nama layanan", type: "text", required: true, max: 100 },
-        { key: "icon", label: "Ikon atau kode HTML", type: "textarea", required: true, max: 1000, help: 'Emoji/simbol atau HTML aman, mis. <i class="fa-solid fa-code"></i>.' },
-        { key: "summary", label: "Deskripsi", type: "textarea", required: true, max: 1000, full: true },
-        { key: "startingPrice", label: "Harga mulai (Rp, opsional)", type: "number" },
+        { key: "name", label: "Nama layanan", type: "text", required: true, max: 100, placeholder: "Mis. Pembuatan Website Company Profile" },
+        { key: "startingPrice", label: "Harga mulai (Rp, opsional)", type: "number", placeholder: "1500000" },
+        {
+          key: "icon",
+          label: "Ikon layanan",
+          type: "textarea",
+          required: true,
+          max: 1000,
+          full: true,
+          help: 'Pilih preset ikon di bawah atau masukkan emoji/simbol maupun tag <i class="fa-solid ..."></i>.',
+        },
+        { key: "summary", label: "Deskripsi layanan", type: "textarea", required: true, max: 1000, full: true },
         orderField,
         { key: "metaTitle", label: "Judul SEO (opsional)", type: "text", max: 60 },
         { key: "metaDescription", label: "Deskripsi SEO (opsional)", type: "text", max: 155 },
@@ -104,15 +224,27 @@ import Base from "../../layouts/Base.astro";
       id: "portfolio",
       title: "Portofolio",
       endpoint: "/api/admin/portfolio",
-      description: "Proyek yang tampil di bagian Portofolio.",
+      description: "Kelola proyek portofolio dan tautan live demo di beranda.",
       primary: "title",
       summary: (i) => `${i.category ?? ""} — ${i.description ?? ""}`,
       fields: [
         { key: "title", label: "Judul proyek", type: "text", required: true, max: 120 },
-        { key: "category", label: "Kategori", type: "text", required: true, max: 60 },
-        { key: "description", label: "Deskripsi", type: "textarea", required: true, max: 600, full: true },
-        { key: "imageUrl", label: "URL gambar (opsional)", type: "text", max: 500, help: "Tempel tautan https://… atau path internal seperti /portfolio/nama.png. Kosongkan untuk tampilan bawaan." },
-        { key: "demoUrl", label: "URL demo (opsional)", type: "text", max: 500, help: "Isi tautan https://… atau halaman demo internal seperti /demo/nama/." },
+        { key: "category", label: "Kategori", type: "text", required: true, max: 60, placeholder: "Mis. Company Profile, UMKM, Travel" },
+        { key: "description", label: "Deskripsi singkat", type: "textarea", required: true, max: 600, full: true },
+        {
+          key: "imageUrl",
+          label: "URL gambar (opsional)",
+          type: "text",
+          max: 500,
+          help: "Tempel URL https://… atau path internal seperti /portfolio/<slug>/preview.webp.",
+        },
+        {
+          key: "demoUrl",
+          label: "URL live demo (opsional)",
+          type: "text",
+          max: 500,
+          help: "Isi tautan https://… atau route demo seperti /demo/kopi-senja/.",
+        },
         orderField,
         activeField,
       ],
@@ -121,12 +253,12 @@ import Base from "../../layouts/Base.astro";
       id: "testimonials",
       title: "Testimoni",
       endpoint: "/api/admin/testimonials",
-      description: "Testimoni klien. Hanya tampilkan yang sudah disetujui klien.",
+      description: "Kelola testimoni klien terverifikasi. Bagian Testimoni otomatis tampil jika ada item aktif.",
       primary: "name",
       summary: (i) => `${i.company ?? ""} — “${i.content ?? ""}”`,
       fields: [
-        { key: "name", label: "Nama", type: "text", required: true, max: 100 },
-        { key: "company", label: "Perusahaan/instansi", type: "text", required: true, max: 100 },
+        { key: "name", label: "Nama klien", type: "text", required: true, max: 100 },
+        { key: "company", label: "Perusahaan / instansi", type: "text", required: true, max: 100 },
         { key: "content", label: "Isi testimoni", type: "textarea", required: true, max: 600, full: true },
         orderField,
         activeField,
@@ -134,41 +266,113 @@ import Base from "../../layouts/Base.astro";
     },
   ];
 
-  const settingGroups: { title: string; fields: Field[] }[] = [
+  const homepageVisibilityFields: Field[] = [
+    { key: "showTrustBar", label: "Bar Standar Pengembangan", type: "toggle", help: "Strip kepercayaan di bagian bawah Hero." },
+    { key: "showServices", label: "Bagian Layanan Kami", type: "toggle", help: "Daftar kartu layanan & tautan navbar Layanan." },
+    { key: "showPortfolio", label: "Bagian Portofolio", type: "toggle", help: "Galeri karya & tautan navbar Portofolio." },
+    { key: "showAbout", label: "Bagian Tentang & Cara Kerja", type: "toggle", help: "Profil Wirocode, keunggulan & tautan Tentang." },
+    { key: "showCtaBanner", label: "Banner Mulai Proyek Anda", type: "toggle", help: "Kartu ajakan konsultasi WhatsApp sebelum footer." },
+  ];
+
+  const homepageGroups: SettingGroup[] = [
     {
-      title: "Identitas situs",
+      title: "Hero & Standar Pengembangan",
+      badge: "Bagian Atas",
+      description: "Teks utama yang langsung dilihat pengunjung saat membuka halaman pertama.",
       fields: [
-        { key: "siteName", label: "Nama situs", type: "text", max: 60 },
-        { key: "siteDescription", label: "Deskripsi situs (SEO)", type: "textarea", max: 160, full: true },
+        { key: "heroBadge", label: "Badge pembuka (pil atas)", type: "text", max: 80, placeholder: "Partner Teknologi & Web Development" },
+        { key: "heroTitle", label: "Judul utama Hero (2 kata terakhir berwarna biru brand)", type: "text", max: 120, full: true, placeholder: "Teknologi yang bekerja untuk bisnis Anda." },
+        { key: "heroDescription", label: "Subjudul / deskripsi Hero", type: "textarea", max: 300, full: true, placeholder: "Kenali layanan IT Wirocode dan temukan solusi digital yang tepat untuk pertumbuhan usaha maupun instansi Anda." },
+        { key: "heroPrimaryCta", label: "Teks tombol utama", type: "text", max: 40, placeholder: "Jelajahi Layanan" },
+        { key: "heroSecondaryCta", label: "Teks tombol WhatsApp", type: "text", max: 40, placeholder: "Konsultasi Gratis" },
+        { key: "trustBarTitle", label: "Label standar pengembangan", type: "text", max: 60, placeholder: "Standar Pengembangan", full: true },
       ],
     },
     {
-      title: "Kontak",
+      title: "Header Bagian Layanan",
+      badge: "Bagian 2",
+      description: "Judul dan pengantar di atas daftar kartu layanan.",
       fields: [
-        { key: "whatsappNumber", label: "Nomor WhatsApp", type: "text", max: 15, help: "Format 628xxxxxxxxxx, tanpa +, spasi, atau 0 di depan." },
-        { key: "whatsappMessage", label: "Pesan WhatsApp default", type: "textarea", max: 300 },
-        { key: "email", label: "Email", type: "text", max: 120 },
-        { key: "address", label: "Alamat", type: "textarea", max: 300 },
+        { key: "servicesEyebrow", label: "Label kecil atas", type: "text", max: 60, placeholder: "Layanan Kami" },
+        { key: "servicesTitle", label: "Judul bagian Layanan", type: "text", max: 120, placeholder: "Layanan untuk kebutuhan digital" },
+        { key: "servicesDescription", label: "Deskripsi singkat Layanan", type: "textarea", max: 300, full: true, placeholder: "Pilih layanan yang sesuai dengan kebutuhan bisnis atau instansi Anda untuk konsultasi gratis." },
       ],
     },
     {
-      title: "Teks beranda",
+      title: "Header Bagian Portofolio",
+      badge: "Bagian 3",
+      description: "Judul dan pengantar di atas galeri portofolio.",
       fields: [
-        { key: "heroTitle", label: "Judul hero", type: "text", max: 120, full: true },
-        { key: "heroDescription", label: "Deskripsi hero", type: "textarea", max: 300, full: true },
-        { key: "aboutTitle", label: "Judul tentang", type: "text", max: 160, full: true },
-        { key: "aboutDescription", label: "Deskripsi tentang", type: "textarea", max: 800, full: true },
-        { key: "footerDescription", label: "Deskripsi footer", type: "text", max: 200, full: true },
+        { key: "portfolioEyebrow", label: "Label kecil atas", type: "text", max: 60, placeholder: "Pilihan Karya" },
+        { key: "portfolioTitle", label: "Judul bagian Portofolio", type: "text", max: 120, placeholder: "Portofolio" },
+        { key: "portfolioDescription", label: "Deskripsi singkat Portofolio", type: "textarea", max: 300, full: true, placeholder: "Jelajahi contoh rancangan website responsif kami untuk perusahaan, desa, kuliner, hingga pariwisata." },
       ],
     },
     {
-      title: "Media sosial",
+      title: "Bagian Tentang Kami",
+      badge: "Bagian 4",
+      description: "Narasi profil Wirocode dan subjudul alur pengerjaan.",
       fields: [
-        { key: "instagram", label: "Instagram (URL)", type: "url" },
-        { key: "facebook", label: "Facebook (URL)", type: "url" },
-        { key: "linkedin", label: "LinkedIn (URL)", type: "url" },
-        { key: "tiktok", label: "TikTok (URL)", type: "url" },
-        { key: "youtube", label: "YouTube (URL)", type: "url" },
+        { key: "aboutEyebrow", label: "Label kecil atas", type: "text", max: 60, placeholder: "TENTANG WIROCODE" },
+        { key: "aboutProcessEyebrow", label: "Label atas cara kerja", type: "text", max: 60, placeholder: "Alur Pengerjaan" },
+        { key: "aboutProcessTitle", label: "Judul alur kerja", type: "text", max: 80, full: true, placeholder: "Cara Kerja Kami" },
+        { key: "aboutTitle", label: "Judul utama Tentang", type: "text", max: 160, full: true, placeholder: "Partner digital yang membuat teknologi bekerja sederhana untuk Anda." },
+        { key: "aboutDescription", label: "Paragraf deskripsi Tentang", type: "textarea", max: 800, full: true, placeholder: "Wirocode membantu pelaku UMKM, perusahaan, hingga desa dan instansi membangun kehadiran digital yang profesional dan terpercaya." },
+      ],
+    },
+    {
+      title: "Card CTA 'Mulai Proyek Anda'",
+      badge: "Bagian 5",
+      description: "Kartu ajakan konsultasi berwarna biru brand di atas footer.",
+      fields: [
+        { key: "ctaBadge", label: "Label pil atas", type: "text", max: 60, placeholder: "Mulai Proyek Anda" },
+        { key: "ctaButtonLabel", label: "Teks tombol WhatsApp", type: "text", max: 50, placeholder: "Konsultasi via WhatsApp" },
+        { key: "ctaTitle", label: "Judul utama CTA", type: "text", max: 160, full: true, placeholder: "Siap membangun website profesional untuk bisnis atau instansi Anda?" },
+        { key: "ctaDescription", label: "Deskripsi ajakan CTA", type: "textarea", max: 320, full: true, placeholder: "Konsultasikan kebutuhan website Company Profile, Profil Desa, UMKM, maupun sistem digital Anda secara gratis bersama tim Wirocode." },
+      ],
+    },
+    {
+      title: "Testimoni & Footer",
+      badge: "Bagian Bawah",
+      description: "Teks header testimoni serta ringkasan dan ajakan kontak di footer.",
+      fields: [
+        { key: "testimonialsEyebrow", label: "Label atas Testimoni", type: "text", max: 60, placeholder: "Testimoni Klien" },
+        { key: "testimonialsTitle", label: "Judul Testimoni", type: "text", max: 120, placeholder: "Dipercaya lewat pengalaman nyata" },
+        { key: "footerDescription", label: "Deskripsi singkat brand di footer", type: "text", max: 200, full: true, placeholder: "Layanan IT untuk kebutuhan digital bisnis." },
+        { key: "footerContactTitle", label: "Judul kolom kontak footer", type: "text", max: 60, placeholder: "Hubungi Kami" },
+        { key: "footerContactDescription", label: "Deskripsi kontak footer", type: "textarea", max: 240, full: true, placeholder: "Diskusikan kebutuhan website atau solusi digital Anda bersama tim Wirocode." },
+      ],
+    },
+  ];
+
+  const settingGroups: SettingGroup[] = [
+    {
+      title: "Identitas & SEO Situs",
+      description: "Nama brand pada header/footer serta deskripsi meta untuk mesin pencari.",
+      fields: [
+        { key: "siteName", label: "Nama situs", type: "text", max: 60, placeholder: "Wirocode" },
+        { key: "siteDescription", label: "Deskripsi situs (SEO)", type: "textarea", max: 160, full: true, placeholder: "Profil layanan IT Wirocode." },
+      ],
+    },
+    {
+      title: "Kontak & WhatsApp",
+      description: "Nomor tujuan untuk tombol floating WhatsApp serta seluruh tombol Konsultasi.",
+      fields: [
+        { key: "whatsappNumber", label: "Nomor WhatsApp", type: "text", max: 15, placeholder: "6281234567890", help: "Format 628xxxxxxxxxx, tanpa +, spasi, atau 0 di depan." },
+        { key: "email", label: "Email", type: "text", max: 120, placeholder: "halo@wirocode.id" },
+        { key: "whatsappMessage", label: "Pesan WhatsApp default", type: "textarea", max: 300, full: true, placeholder: "Halo Wirocode, saya ingin konsultasi mengenai pembuatan website atau solusi digital untuk kebutuhan saya." },
+        { key: "address", label: "Alamat / domisili", type: "textarea", max: 300, full: true },
+      ],
+    },
+    {
+      title: "Media Sosial",
+      description: "Tautan media sosial aktif yang ditampilkan di kolom kontak footer.",
+      fields: [
+        { key: "instagram", label: "Instagram (URL)", type: "url", placeholder: "https://instagram.com/..." },
+        { key: "facebook", label: "Facebook (URL)", type: "url", placeholder: "https://facebook.com/..." },
+        { key: "linkedin", label: "LinkedIn (URL)", type: "url", placeholder: "https://linkedin.com/..." },
+        { key: "tiktok", label: "TikTok (URL)", type: "url", placeholder: "https://tiktok.com/..." },
+        { key: "youtube", label: "YouTube (URL)", type: "url", placeholder: "https://youtube.com/..." },
       ],
     },
   ];
@@ -176,12 +380,15 @@ import Base from "../../layouts/Base.astro";
   const tabsEl = document.querySelector<HTMLElement>("#tabs")!;
   const viewEl = document.querySelector<HTMLElement>("#view")!;
   const noticeEl = document.querySelector<HTMLElement>("#notice")!;
+  const pageTitleEl = document.querySelector<HTMLElement>("#page-title")!;
+  const pageSubtitleEl = document.querySelector<HTMLElement>("#page-subtitle")!;
+
   const inputClass =
-    "min-h-11 w-full rounded-lg border border-line bg-canvas px-3 py-2 font-normal focus-visible:outline-2 focus-visible:outline-accent";
+    "min-h-11 w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm font-normal text-ink placeholder:text-ink-soft/60 transition-colors focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-accent";
   const btnPrimary =
-    "min-h-11 rounded-lg bg-brand px-5 font-semibold text-canvas hover:bg-brand-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-canvas shadow-sm transition-colors hover:bg-brand-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
   const btnGhost =
-    "min-h-11 rounded-lg border border-line bg-canvas px-4 text-sm font-semibold text-brand-dark hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent";
+    "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-3.5 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/35 hover:bg-surface disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-accent";
 
   function el<K extends keyof HTMLElementTagNameMap>(
     tag: K,
@@ -194,15 +401,46 @@ import Base from "../../layouts/Base.astro";
     return node;
   }
 
+  function svgIcon(pathD: string, className = "size-4 shrink-0"): SVGSVGElement {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", className);
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("d", pathD);
+    svg.append(path);
+    return svg;
+  }
+
   let noticeTimer: number | undefined;
   function notify(message: string, isError = false): void {
     window.clearTimeout(noticeTimer);
-    noticeEl.textContent = message;
-    noticeEl.className = `sticky top-2 z-10 mb-4 rounded-lg border px-4 py-3 text-sm font-medium ${
-      isError ? "border-red-300 bg-red-50 text-red-800" : "border-green-300 bg-green-50 text-green-800"
+    if (!message) {
+      noticeEl.classList.add("hidden");
+      noticeEl.classList.remove("flex");
+      return;
+    }
+    const iconPath = isError
+      ? "M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+      : "M5 13l4 4L19 7";
+    noticeEl.replaceChildren(
+      svgIcon(iconPath, "size-4 shrink-0"),
+      el("span", "", message),
+    );
+    noticeEl.className = `pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-semibold shadow-xl ${
+      isError
+        ? "border-red-300 bg-red-50 text-red-800"
+        : "border-emerald-300 bg-emerald-50 text-emerald-900"
     }`;
-    if (!message) noticeEl.classList.add("hidden");
-    else noticeTimer = window.setTimeout(() => noticeEl.classList.add("hidden"), 6000);
+    noticeTimer = window.setTimeout(() => {
+      noticeEl.classList.add("hidden");
+      noticeEl.classList.remove("flex");
+    }, 5000);
   }
 
   async function api<T = unknown>(url: string, method = "GET", body?: unknown): Promise<T> {
@@ -229,24 +467,72 @@ import Base from "../../layouts/Base.astro";
     return payload as T;
   }
 
+  function isAllowedAsset(val: string): boolean {
+    const trimmed = val.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return true;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
+
   function buildField(field: Field, value: unknown): HTMLElement {
-    const label = el("label", `grid gap-2 text-sm font-semibold text-ink ${field.full ? "md:col-span-2" : ""}`);
-    if (field.type === "checkbox") {
-      label.className = "flex min-h-11 items-center gap-3 text-sm font-semibold text-ink md:col-span-2";
+    if (field.type === "toggle") {
+      const row = el(
+        "label",
+        "flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-line bg-surface/60 px-4 py-3 transition-colors hover:border-brand/30",
+      );
+      const copy = el("span", "min-w-0");
+      copy.append(el("span", "block text-sm font-semibold text-brand-dark", field.label));
+      if (field.help) {
+        copy.append(el("span", "mt-0.5 block text-xs text-ink-soft", field.help));
+      }
+      const switchWrap = el("span", "relative inline-flex shrink-0 items-center");
       const box = el("input");
       box.type = "checkbox";
       box.name = field.key;
-      box.className = "size-5 accent-[#1e3a8a]";
+      box.className = "peer sr-only";
+      box.checked = value !== "0";
+      const track = el(
+        "span",
+        "h-6 w-11 rounded-full bg-slate-300 transition-colors peer-checked:bg-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+      );
+      const thumb = el(
+        "span",
+        "pointer-events-none absolute left-0.5 top-0.5 size-5 rounded-full bg-canvas shadow-xs transition-transform peer-checked:translate-x-5",
+      );
+      switchWrap.append(box, track, thumb);
+      row.append(copy, switchWrap);
+      return row;
+    }
+
+    const label = el("label", `grid content-start gap-1.5 text-sm font-semibold text-ink ${field.full ? "md:col-span-2" : ""}`);
+    if (field.type === "checkbox") {
+      label.className = "flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-ink md:col-span-2";
+      const box = el("input");
+      box.type = "checkbox";
+      box.name = field.key;
+      box.className = "size-5 rounded accent-[#1e3a8a]";
       box.checked = value === undefined ? true : value === true;
       label.append(box, document.createTextNode(field.label));
       return label;
     }
-    label.append(document.createTextNode(field.label + (field.required ? " *" : "")));
+
+    const headRow = el("span", "flex items-center justify-between gap-2");
+    headRow.append(document.createTextNode(field.label + (field.required ? " *" : "")));
+    const counter = field.max ? el("span", "font-mono text-[11px] font-medium text-ink-soft/75") : null;
+    if (counter) headRow.append(counter);
+    label.append(headRow);
+
     const input: HTMLInputElement | HTMLTextAreaElement =
       field.type === "textarea" ? el("textarea") : el("input");
     input.name = field.key;
     input.className = inputClass;
-    if (input instanceof HTMLTextAreaElement) input.rows = 3;
+    if (field.placeholder) input.placeholder = field.placeholder;
+    if (input instanceof HTMLTextAreaElement) input.rows = field.max && field.max > 350 ? 4 : 3;
     if (input instanceof HTMLInputElement) {
       input.type = field.type === "number" ? "number" : field.type === "url" ? "url" : "text";
       if (field.type === "number") input.step = "1";
@@ -254,10 +540,19 @@ import Base from "../../layouts/Base.astro";
     if (field.max) input.maxLength = field.max;
     input.required = Boolean(field.required);
     input.value = value === null || value === undefined ? (field.key === "order" ? "0" : "") : String(value);
+
+    if (counter && field.max) {
+      const updateCounter = () => {
+        counter.textContent = `${input.value.length}/${field.max}`;
+      };
+      updateCounter();
+      input.addEventListener("input", updateCounter);
+    }
+
     label.append(input);
 
     if (field.key === "icon") {
-      const wrap = el("div", "flex items-center gap-3");
+      const wrap = el("div", "mt-1 flex items-center gap-3");
       const preview = el(
         "span",
         "grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-surface text-xl text-brand-dark [&_i]:leading-none [&_svg]:size-6",
@@ -271,6 +566,24 @@ import Base from "../../layouts/Base.astro";
       wrap.append(preview);
       if (field.help) wrap.append(el("span", "text-xs font-normal text-ink-soft", field.help));
       label.append(wrap);
+
+      const presetBar = el("div", "mt-2 flex flex-wrap gap-1.5");
+      for (const preset of serviceIconPresets) {
+        const chip = el(
+          "button",
+          "inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface/70 px-2.5 py-1.5 text-xs font-medium text-brand-dark transition-colors hover:border-brand/40 hover:bg-canvas",
+        );
+        chip.type = "button";
+        const iconSpan = el("span", "text-sm [&_i]:leading-none");
+        iconSpan.innerHTML = preset.html;
+        chip.append(iconSpan, el("span", "", preset.label));
+        chip.addEventListener("click", () => {
+          input.value = preset.html;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        presetBar.append(chip);
+      }
+      label.append(presetBar);
       return label;
     }
 
@@ -280,17 +593,6 @@ import Base from "../../layouts/Base.astro";
       const previewImg = el("img", "h-28 w-full rounded-lg object-cover object-top");
       previewImg.alt = "Pratinjau gambar portofolio";
       previewWrap.append(previewImg);
-      const isAllowedAsset = (val: string) => {
-        const trimmed = val.trim();
-        if (!trimmed) return false;
-        if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return true;
-        try {
-          const parsed = new URL(trimmed);
-          return parsed.protocol === "https:" || parsed.protocol === "http:";
-        } catch {
-          return false;
-        }
-      };
       const updateImagePreview = () => {
         const val = input.value.trim();
         if (!isAllowedAsset(val)) {
@@ -315,42 +617,1224 @@ import Base from "../../layouts/Base.astro";
   function readForm(form: HTMLFormElement, fields: Field[]): Record<string, unknown> {
     const out: Record<string, unknown> = {};
     for (const field of fields) {
-      const input = form.elements.namedItem(field.key) as HTMLInputElement | HTMLTextAreaElement;
-      if (field.type === "checkbox") out[field.key] = (input as HTMLInputElement).checked;
-      else if (field.type === "number") out[field.key] = input.value === "" ? null : Number(input.value);
-      else out[field.key] = input.value;
+      const node = form.elements.namedItem(field.key);
+      if (!(node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement)) continue;
+      if (field.type === "checkbox") {
+        out[field.key] = (node as HTMLInputElement).checked;
+      } else if (field.type === "toggle") {
+        out[field.key] = (node as HTMLInputElement).checked ? "1" : "0";
+      } else if (field.type === "number") {
+        out[field.key] = node.value === "" ? null : Number(node.value);
+      } else {
+        out[field.key] = node.value;
+      }
     }
     return out;
   }
 
-  // ---------- Ringkasan ----------
-  async function renderDashboard(): Promise<void> {
-    viewEl.replaceChildren(el("h1", "text-2xl font-bold text-brand-dark", "Ringkasan"));
-    const grid = el("div", "mt-6 grid gap-4 sm:grid-cols-3");
-    viewEl.append(grid);
-    const results = await Promise.all(
-      resources.map(async (r) => {
+  // ---------- Tab badges ----------
+  const countBadges = new Map<string, HTMLElement>();
+  async function refreshCounts(): Promise<Record<string, { total: number; active: number }>> {
+    const summary: Record<string, { total: number; active: number }> = {};
+    await Promise.all([
+      ...resources.map(async (r) => {
         try {
           const items = await api<Item[]>(r.endpoint);
-          return { r, total: items.length, active: items.filter((i) => i.active === true).length };
+          const total = items.length;
+          const active = items.filter((i) => i.active === true).length;
+          summary[r.id] = { total, active };
+          const badge = countBadges.get(r.id);
+          if (badge) badge.textContent = String(total);
         } catch {
-          return { r, total: 0, active: 0 };
+          summary[r.id] = { total: 0, active: 0 };
         }
       }),
+      (async () => {
+        try {
+          const s = await api<Record<string, string>>("/api/admin/settings");
+          const custom = parseCustomSections(s.customSectionsJson);
+          const badge = countBadges.get("sections");
+          if (badge) badge.textContent = String(custom.length);
+        } catch {
+          const badge = countBadges.get("sections");
+          if (badge) badge.textContent = "0";
+        }
+      })(),
+    ]);
+    return summary;
+  }
+
+  function makeMoveButtons(
+    index: number,
+    length: number,
+    onMove: (from: number, to: number) => void,
+  ): HTMLElement {
+    const wrap = el("div", "flex items-center gap-1");
+    const up = el("button", `${btnGhost} min-h-9 px-2.5 text-xs`, "↑");
+    up.type = "button";
+    up.disabled = index === 0;
+    up.setAttribute("aria-label", "Naikkan urutan");
+    up.addEventListener("click", () => onMove(index, index - 1));
+    const down = el("button", `${btnGhost} min-h-9 px-2.5 text-xs`, "↓");
+    down.type = "button";
+    down.disabled = index >= length - 1;
+    down.setAttribute("aria-label", "Turunkan urutan");
+    down.addEventListener("click", () => onMove(index, index + 1));
+    wrap.append(up, down);
+    return wrap;
+  }
+
+  // ---------- Ringkasan ----------
+  async function renderDashboard(): Promise<void> {
+    pageTitleEl.textContent = "Ringkasan CMS";
+    pageSubtitleEl.textContent = "Pantau isi konten, status WhatsApp, dan bagian aktif di halaman beranda.";
+    viewEl.replaceChildren();
+
+    const heroCard = el(
+      "section",
+      "relative overflow-hidden rounded-2xl border border-brand-dark/15 bg-gradient-to-br from-brand-dark via-brand to-brand-hover p-6 text-canvas shadow-md sm:p-7",
     );
-    for (const { r, total, active } of results) {
-      const card = el("button", "rounded-2xl border border-line bg-canvas p-5 text-left hover:border-brand focus-visible:outline-2 focus-visible:outline-accent");
+    const heroInner = el("div", "flex flex-col justify-between gap-5 sm:flex-row sm:items-center");
+    const heroCopy = el("div", "max-w-xl");
+    heroCopy.append(
+      el("p", "text-xs font-bold uppercase tracking-[0.16em] text-sky-200", "Panel Pengelola Beranda"),
+      el("h2", "mt-2 text-xl font-bold tracking-tight sm:text-2xl", "Kendalikan seluruh isi website langsung dari sini."),
+      el("p", "mt-2 text-sm leading-relaxed text-blue-100/85", "Ubah teks Hero, atur visibilitas bagian homepage, kelola layanan/portofolio, hingga nomor WhatsApp secara real-time."),
+    );
+    const heroActions = el("div", "flex flex-wrap gap-2.5 shrink-0");
+    const editHomeBtn = el("button", "inline-flex min-h-11 items-center gap-2 rounded-xl bg-canvas px-4 text-sm font-bold text-brand-dark shadow-sm hover:bg-blue-50", "Kelola Beranda");
+    editHomeBtn.type = "button";
+    editHomeBtn.addEventListener("click", () => show("homepage"));
+    const openSiteBtn = el("a", "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-canvas/25 bg-canvas/10 px-4 text-sm font-semibold text-canvas hover:bg-canvas/20", "Lihat Situs ↗") as HTMLAnchorElement;
+    openSiteBtn.href = "/";
+    openSiteBtn.target = "_blank";
+    openSiteBtn.rel = "noopener";
+    heroActions.append(editHomeBtn, openSiteBtn);
+    heroInner.append(heroCopy, heroActions);
+    heroCard.append(heroInner);
+    viewEl.append(heroCard);
+
+    const grid = el("div", "mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4");
+    viewEl.append(grid);
+
+    const [counts, settings] = await Promise.all([
+      refreshCounts(),
+      api<Record<string, string>>("/api/admin/settings").catch(() => ({} as Record<string, string>)),
+    ]);
+
+    for (const r of resources) {
+      const stat = counts[r.id] ?? { total: 0, active: 0 };
+      const card = el(
+        "button",
+        "group rounded-2xl border border-line bg-canvas p-5 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-accent",
+      );
       card.type = "button";
-      card.append(el("p", "text-sm text-ink-soft", r.title), el("p", "mt-1 text-3xl font-bold text-brand-dark", String(total)), el("p", "text-xs text-ink-soft", `${active} aktif tampil di situs`));
+      const top = el("div", "flex items-center justify-between");
+      top.append(
+        el("p", "text-xs font-bold uppercase tracking-wider text-ink-soft", r.title),
+        el("span", "text-xs font-semibold text-brand opacity-0 transition-opacity group-hover:opacity-100", "Kelola →"),
+      );
+      card.append(
+        top,
+        el("p", "mt-2 text-3xl font-extrabold text-brand-dark", String(stat.total)),
+        el("p", "mt-1 text-xs text-ink-soft", `${stat.active} aktif di beranda`),
+      );
       card.addEventListener("click", () => show(r.id));
       grid.append(card);
     }
-    const tips = el("div", "mt-8 rounded-2xl border border-line bg-canvas p-5 text-sm leading-relaxed text-ink-soft");
-    tips.append(
-      el("h2", "font-semibold text-brand-dark", "Mulai dari sini"),
-      el("p", "mt-2", "1) Lengkapi Pengaturan (nomor WhatsApp, email, sosial media). 2) Isi Layanan. 3) Tambahkan Portofolio dan Testimoni yang sudah disetujui. Perubahan langsung tampil di situs tanpa deploy ulang."),
+
+    const waNumber = settings.whatsappNumber ?? "";
+    const waCard = el(
+      "button",
+      "group rounded-2xl border border-line bg-canvas p-5 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-accent",
     );
-    viewEl.append(tips);
+    waCard.type = "button";
+    waCard.append(
+      el("p", "text-xs font-bold uppercase tracking-wider text-ink-soft", "WhatsApp CMS"),
+      el(
+        "p",
+        `mt-2 truncate text-lg font-extrabold ${waNumber ? "text-emerald-700" : "text-amber-700"}`,
+        waNumber ? `+${waNumber}` : "Pakai Default",
+      ),
+      el("p", "mt-2 text-xs text-ink-soft", waNumber ? "Aktif dari pengaturan CMS" : "Klik untuk atur di Pengaturan"),
+    );
+    waCard.addEventListener("click", () => show("settings"));
+    grid.append(waCard);
+
+    const statusWrap = el("section", "mt-6 rounded-2xl border border-line bg-canvas p-5 shadow-xs sm:p-6");
+    const statusHead = el("div", "flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4");
+    statusHead.append(
+      el("div", "", ""),
+    );
+    const titleBox = statusHead.firstElementChild!;
+    titleBox.append(
+      el("h2", "text-base font-bold text-brand-dark", "Struktur Bagian Halaman Beranda"),
+      el("p", "text-xs text-ink-soft", "Status visibilitas setiap blok yang tampil kepada pengunjung."),
+    );
+    const manageBtn = el("button", btnGhost, "Atur Tampilan Beranda");
+    manageBtn.type = "button";
+    manageBtn.addEventListener("click", () => show("homepage"));
+    statusHead.append(manageBtn);
+    statusWrap.append(statusHead);
+
+    const rows = el("div", "mt-4 grid gap-2.5 sm:grid-cols-2");
+    const sectionItems: Array<{ label: string; visible: boolean; targetTab: string; detail: string }> = [
+      { label: "Hero Utama", visible: true, targetTab: "homepage", detail: settings.heroTitle || "Menggunakan teks bawaan" },
+      { label: "Bar Standar Pengembangan", visible: settings.showTrustBar !== "0", targetTab: "homepage", detail: settings.trustBarTitle || "Standar Pengembangan" },
+      { label: "Bagian Layanan", visible: settings.showServices !== "0", targetTab: "services", detail: `${counts.services?.active ?? 0} layanan aktif` },
+      { label: "Bagian Portofolio", visible: settings.showPortfolio !== "0", targetTab: "portfolio", detail: `${counts.portfolio?.active ?? 0} proyek aktif` },
+      { label: "Bagian Tentang & Alur Kerja", visible: settings.showAbout !== "0", targetTab: "homepage", detail: settings.aboutTitle || "Profil Wirocode & 4 langkah" },
+      { label: "Card CTA Mulai Proyek", visible: settings.showCtaBanner !== "0", targetTab: "homepage", detail: settings.ctaBadge || "Mulai Proyek Anda" },
+    ];
+    for (const customSec of parseCustomSections(settings.customSectionsJson)) {
+      sectionItems.push({
+        label: `Bagian Kustom: ${customSec.title}`,
+        visible: customSec.active,
+        targetTab: "sections",
+        detail: `${customSec.items.length} kartu · tema ${customSec.theme}`,
+      });
+    }
+    for (const s of sectionItems) {
+      const btn = el(
+        "button",
+        "flex items-center justify-between gap-3 rounded-xl border border-line bg-surface/50 px-4 py-3 text-left transition-colors hover:border-brand/35 hover:bg-canvas",
+      );
+      btn.type = "button";
+      const left = el("div", "min-w-0");
+      left.append(
+        el("p", "truncate text-sm font-semibold text-brand-dark", s.label),
+        el("p", "truncate text-xs text-ink-soft", s.detail),
+      );
+      const pill = el(
+        "span",
+        `shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+          s.visible ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-700"
+        }`,
+        s.visible ? "Tampil" : "Disembunyikan",
+      );
+      btn.append(left, pill);
+      btn.addEventListener("click", () => show(s.targetTab));
+      rows.append(btn);
+    }
+    statusWrap.append(rows);
+    viewEl.append(statusWrap);
+  }
+
+  // ---------- Kelola Beranda (Homepage Dynamic CMS) ----------
+  async function renderHomepage(): Promise<void> {
+    pageTitleEl.textContent = "Kelola Halaman Beranda";
+    pageSubtitleEl.textContent = "Ubah teks, tambah/kurangi item keunggulan & langkah kerja, serta atur urutan & visibilitas setiap bagian.";
+    viewEl.replaceChildren(el("p", "text-sm text-ink-soft", "Memuat konfigurasi beranda…"));
+
+    let values: Record<string, string> = {};
+    try {
+      values = await api<Record<string, string>>("/api/admin/settings");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Gagal memuat konfigurasi beranda.", true);
+    }
+
+    viewEl.replaceChildren();
+    const form = el("form", "grid gap-6 pb-8");
+    const allFields: Field[] = [];
+
+    // State for dynamic lists & section order
+    const customSections = parseCustomSections(values.customSectionsJson);
+    const customById = new Map(customSections.map((s) => [s.id, s]));
+    const sectionOrder = parseSectionOrder(values.sectionOrderJson);
+    for (const s of customSections) {
+      if (!sectionOrder.includes(s.id)) {
+        const ctaIdx = sectionOrder.indexOf("cta-banner");
+        if (ctaIdx >= 0) sectionOrder.splice(ctaIdx, 0, s.id);
+        else sectionOrder.push(s.id);
+      }
+    }
+    const visibilityState: Record<string, boolean> = {
+      showTrustBar: values.showTrustBar !== "0",
+      showServices: values.showServices !== "0",
+      showPortfolio: values.showPortfolio !== "0",
+      showAbout: values.showAbout !== "0",
+      showCtaBanner: values.showCtaBanner !== "0",
+    };
+
+    let trustItems: string[] =
+      parseTrustBarItems(values.trustBarItems) ?? [...defaultTrustBarItems];
+    let featureItems: AboutFeatureItem[] =
+      parseAboutFeatures(values.aboutFeaturesJson) ??
+      defaultAboutFeatures.map((f) => ({ ...f }));
+    let stepItems: AboutStepItem[] =
+      parseAboutSteps(values.aboutStepsJson) ??
+      defaultAboutSteps.map((s) => ({ ...s }));
+    let solutionItems: FooterSolutionItem[] =
+      parseFooterSolutions(values.footerSolutionsJson) ??
+      defaultFooterSolutions.map((s) => ({ ...s }));
+
+    const builtinMeta: Record<string, { label: string; visKey?: string; targetTab?: string }> = {
+      layanan: { label: "Bagian Layanan Kami", visKey: "showServices", targetTab: "services" },
+      portofolio: { label: "Bagian Portofolio", visKey: "showPortfolio", targetTab: "portfolio" },
+      tentang: { label: "Bagian Tentang & Alur Kerja", visKey: "showAbout" },
+      testimoni: { label: "Bagian Testimoni Klien", targetTab: "testimonials" },
+      "cta-banner": { label: "Banner Mulai Proyek Anda", visKey: "showCtaBanner" },
+    };
+
+    // 1. Urutan & Visibilitas Bagian Beranda
+    const orderSection = el("section", "rounded-2xl border border-line bg-canvas p-5 shadow-xs sm:p-6");
+    orderSection.append(
+      el("h2", "text-base font-bold text-brand-dark", "Urutan & Visibilitas Bagian Beranda"),
+      el("p", "mt-1 text-xs text-ink-soft", "Atur urutan tampil section dengan tombol ↑/↓ dan aktif/nonaktifkan tampilan bagian di halaman utama."),
+    );
+
+    const trustVisRow = el("div", "mt-4");
+    const trustSwitch = buildField(homepageVisibilityFields[0]!, values.showTrustBar);
+    const trustBox = trustSwitch.querySelector<HTMLInputElement>("input[type='checkbox']");
+    if (trustBox) {
+      trustBox.addEventListener("change", () => {
+        visibilityState.showTrustBar = trustBox.checked;
+      });
+    }
+    trustVisRow.append(trustSwitch);
+    orderSection.append(trustVisRow);
+
+    const orderListWrap = el("div", "mt-3 grid gap-2.5");
+    const renderOrderList = () => {
+      orderListWrap.replaceChildren();
+      sectionOrder.forEach((secId, idx) => {
+        const meta = builtinMeta[secId];
+        const customSec = customById.get(secId);
+        if (!meta && !customSec) return;
+
+        const row = el(
+          "div",
+          "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface/50 px-4 py-3",
+        );
+        const left = el("div", "flex min-w-0 items-center gap-3");
+        left.append(
+          el("span", "grid size-7 shrink-0 place-items-center rounded-lg bg-brand/10 font-mono text-xs font-bold text-brand", String(idx + 1)),
+        );
+        const textWrap = el("div", "min-w-0");
+        textWrap.append(
+          el("p", "truncate text-sm font-semibold text-brand-dark", meta ? meta.label : customSec!.title),
+          el(
+            "p",
+            "text-[11px] text-ink-soft",
+            meta
+              ? secId === "testimoni"
+                ? "Tampil otomatis jika ada testimoni aktif"
+                : `ID: #${secId}`
+              : `Bagian Kustom · #bagian-${secId}`,
+          ),
+        );
+        left.append(textWrap);
+
+        const right = el("div", "flex flex-wrap items-center gap-2");
+        if (meta?.visKey) {
+          const visKey = meta.visKey;
+          const toggleLabel = el("label", "inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-canvas px-2.5 py-1.5 text-xs font-semibold text-brand-dark");
+          const cb = el("input");
+          cb.type = "checkbox";
+          cb.className = "size-4 accent-[#1e3a8a]";
+          cb.checked = visibilityState[visKey] !== false;
+          cb.addEventListener("change", () => {
+            visibilityState[visKey] = cb.checked;
+          });
+          toggleLabel.append(cb, el("span", "", "Tampil"));
+          right.append(toggleLabel);
+        } else if (customSec) {
+          right.append(
+            el(
+              "span",
+              `rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${customSec.active ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-700"}`,
+              customSec.active ? "Kustom · Tampil" : "Kustom · Sembunyi",
+            ),
+          );
+        } else {
+          right.append(el("span", "rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800", "Otomatis"));
+        }
+
+        right.append(
+          makeMoveButtons(idx, sectionOrder.length, (from, to) => {
+            const moved = sectionOrder.splice(from, 1)[0]!;
+            sectionOrder.splice(to, 0, moved);
+            renderOrderList();
+          }),
+        );
+        row.append(left, right);
+        orderListWrap.append(row);
+      });
+    };
+    renderOrderList();
+    orderSection.append(orderListWrap);
+    form.append(orderSection);
+
+    // 2. Live Hero Mini-Preview
+    const previewCard = el("section", "overflow-hidden rounded-2xl border border-brand/20 bg-canvas shadow-xs");
+    const previewBar = el("div", "flex items-center justify-between border-b border-line bg-brand px-4 py-2.5 text-xs font-semibold text-canvas");
+    previewBar.append(
+      el("span", "", "Pratinjau Hero Langsung"),
+      el("span", "text-sky-200", "Light Edition"),
+    );
+    const previewBody = el("div", "bg-gradient-to-b from-white to-slate-50 p-5 sm:p-6");
+    const pvBadge = el("span", "inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand/[0.05] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand");
+    const pvDot = el("span", "size-1.5 rounded-full bg-amber-500");
+    const pvBadgeText = el("span");
+    pvBadge.append(pvDot, pvBadgeText);
+    const pvTitle = el("h3", "mt-3 text-xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-2xl");
+    const pvDesc = el("p", "mt-2 max-w-xl text-sm leading-relaxed text-slate-600");
+    const pvActions = el("div", "mt-4 flex flex-wrap gap-2.5");
+    const pvPrimary = el("span", "inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-bold text-canvas");
+    const pvSecondary = el("span", "inline-flex items-center rounded-lg border border-slate-300 bg-canvas px-4 py-2 text-xs font-semibold text-slate-800");
+    pvActions.append(pvPrimary, pvSecondary);
+    previewBody.append(pvBadge, pvTitle, pvDesc, pvActions);
+    previewCard.append(previewBar, previewBody);
+    form.append(previewCard);
+
+    // 3. Grouped Homepage Text Editors + Inline Repeaters
+    for (const group of homepageGroups) {
+      const section = el("section", "rounded-2xl border border-line bg-canvas p-5 shadow-xs sm:p-6");
+      const head = el("div", "flex flex-wrap items-center justify-between gap-2 border-b border-line/80 pb-3");
+      const titleWrap = el("div");
+      titleWrap.append(
+        el("h2", "text-base font-bold text-brand-dark", group.title),
+        el("p", "mt-0.5 text-xs text-ink-soft", group.description),
+      );
+      head.append(titleWrap);
+      if (group.badge) {
+        head.append(el("span", "rounded-full border border-brand/15 bg-brand/[0.06] px-2.5 py-0.5 text-[11px] font-bold text-brand", group.badge));
+      }
+      section.append(head);
+
+      const grid = el("div", "mt-4 grid gap-4 md:grid-cols-2");
+      for (const f of group.fields) {
+        grid.append(buildField(f, values[f.key]));
+        allFields.push(f);
+      }
+      section.append(grid);
+
+      if (group.title === "Hero & Standar Pengembangan") {
+        const subBox = el("div", "mt-6 border-t border-line/80 pt-5");
+        const subHead = el("div", "flex flex-wrap items-center justify-between gap-2");
+        subHead.append(
+          el("h3", "text-sm font-bold text-brand-dark", "Poin Standar Pengembangan (Trust Bar)"),
+        );
+        const subBtns = el("div", "flex flex-wrap gap-2");
+        const resetTrustBtn = el("button", `${btnGhost} min-h-9 px-3 text-xs`, "Reset Bawaan");
+        resetTrustBtn.type = "button";
+        const addTrustBtn = el("button", `${btnGhost} min-h-9 border-brand/30 px-3 text-xs text-brand`, "+ Tambah Poin");
+        addTrustBtn.type = "button";
+        subBtns.append(resetTrustBtn, addTrustBtn);
+        subHead.append(subBtns);
+        subBox.append(subHead);
+
+        const trustListEl = el("div", "mt-3 grid gap-2");
+        const renderTrustRows = () => {
+          trustListEl.replaceChildren();
+          if (trustItems.length === 0) {
+            trustListEl.append(el("p", "rounded-xl border border-dashed border-line p-4 text-xs text-ink-soft", "Tidak ada poin. Klik '+ Tambah Poin' untuk menambahkan."));
+            return;
+          }
+          trustItems.forEach((label, idx) => {
+            const row = el("div", "flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface/40 p-2.5");
+            const input = el("input", `${inputClass} min-h-9 flex-1`);
+            input.type = "text";
+            input.maxLength = 40;
+            input.placeholder = "Mis. Mobile-First";
+            input.value = label;
+            input.addEventListener("input", () => {
+              trustItems[idx] = input.value;
+            });
+            const del = el("button", "min-h-9 rounded-xl border border-red-200 bg-canvas px-3 text-xs font-semibold text-red-700 hover:bg-red-50", "Hapus");
+            del.type = "button";
+            del.addEventListener("click", () => {
+              trustItems.splice(idx, 1);
+              renderTrustRows();
+            });
+            row.append(
+              input,
+              makeMoveButtons(idx, trustItems.length, (from, to) => {
+                const moved = trustItems.splice(from, 1)[0]!;
+                trustItems.splice(to, 0, moved);
+                renderTrustRows();
+              }),
+              del,
+            );
+            trustListEl.append(row);
+          });
+        };
+        addTrustBtn.addEventListener("click", () => {
+          if (trustItems.length >= 10) {
+            notify("Maksimal 10 poin standar pengembangan.", true);
+            return;
+          }
+          trustItems.push("");
+          renderTrustRows();
+        });
+        resetTrustBtn.addEventListener("click", () => {
+          trustItems = [...defaultTrustBarItems];
+          renderTrustRows();
+        });
+        renderTrustRows();
+        subBox.append(trustListEl);
+        section.append(subBox);
+      }
+
+      if (group.title === "Bagian Tentang Kami") {
+        // 3a. Feature Cards Repeater
+        const featWrap = el("div", "mt-6 border-t border-line/80 pt-5");
+        const featHead = el("div", "flex flex-wrap items-center justify-between gap-2");
+        featHead.append(
+          el("div", "", "").appendChild(el("h3", "text-sm font-bold text-brand-dark", "Kartu Keunggulan (Tambah / Kurangi)")).parentElement!,
+        );
+        const featBtns = el("div", "flex flex-wrap gap-2");
+        const resetFeatBtn = el("button", `${btnGhost} min-h-9 px-3 text-xs`, "Reset Bawaan");
+        resetFeatBtn.type = "button";
+        const addFeatBtn = el("button", `${btnGhost} min-h-9 border-brand/30 px-3 text-xs text-brand`, "+ Tambah Keunggulan");
+        addFeatBtn.type = "button";
+        featBtns.append(resetFeatBtn, addFeatBtn);
+        featHead.append(featBtns);
+        featWrap.append(featHead);
+
+        const featListEl = el("div", "mt-3 grid gap-3");
+        const iconChoices: Array<{ id: FeatureIconId; label: string }> = [
+          { id: "devices", label: "Perangkat (Responsif)" },
+          { id: "target", label: "Target (Hasil Nyata)" },
+          { id: "manage", label: "Kontrol (Mudah Dikelola)" },
+          { id: "communicate", label: "Chat (Komunikasi)" },
+          { id: "bolt", label: "Kilat (Performa Cepat)" },
+          { id: "shield", label: "Perisai (Keamanan)" },
+        ];
+        const renderFeatureRows = () => {
+          featListEl.replaceChildren();
+          if (featureItems.length === 0) {
+            featListEl.append(el("p", "rounded-xl border border-dashed border-line p-4 text-xs text-ink-soft", "Kartu keunggulan kosong (kotak keunggulan disembunyikan di beranda). Klik '+ Tambah Keunggulan' untuk menampilkan."));
+            return;
+          }
+          featureItems.forEach((feat, idx) => {
+            const card = el("div", "grid gap-3 rounded-xl border border-line bg-surface/50 p-4");
+            const top = el("div", "flex flex-wrap items-center justify-between gap-2");
+            top.append(el("span", "text-xs font-bold text-brand", `Keunggulan #${String(idx + 1).padStart(2, "0")}`));
+            const actions = el("div", "flex items-center gap-1.5");
+            const del = el("button", "min-h-9 rounded-xl border border-red-200 bg-canvas px-3 text-xs font-semibold text-red-700 hover:bg-red-50", "Hapus");
+            del.type = "button";
+            del.addEventListener("click", () => {
+              featureItems.splice(idx, 1);
+              renderFeatureRows();
+            });
+            actions.append(
+              makeMoveButtons(idx, featureItems.length, (from, to) => {
+                const moved = featureItems.splice(from, 1)[0]!;
+                featureItems.splice(to, 0, moved);
+                renderFeatureRows();
+              }),
+              del,
+            );
+            top.append(actions);
+
+            const fieldsGrid = el("div", "grid gap-3 md:grid-cols-[12rem_1fr]");
+            const iconSelect = el("select", inputClass);
+            for (const opt of iconChoices) {
+              const o = el("option", "", opt.label) as HTMLOptionElement;
+              o.value = opt.id;
+              if (opt.id === feat.icon) o.selected = true;
+              iconSelect.append(o);
+            }
+            iconSelect.addEventListener("change", () => {
+              feat.icon = iconSelect.value as FeatureIconId;
+            });
+
+            const titleInput = el("input", inputClass);
+            titleInput.type = "text";
+            titleInput.maxLength = 80;
+            titleInput.placeholder = "Judul keunggulan";
+            titleInput.value = feat.title;
+            titleInput.addEventListener("input", () => {
+              feat.title = titleInput.value;
+            });
+
+            const descInput = el("textarea", `${inputClass} md:col-span-2`);
+            descInput.rows = 2;
+            descInput.maxLength = 240;
+            descInput.placeholder = "Deskripsi singkat keunggulan";
+            descInput.value = feat.description;
+            descInput.addEventListener("input", () => {
+              feat.description = descInput.value;
+            });
+
+            fieldsGrid.append(iconSelect, titleInput, descInput);
+            card.append(top, fieldsGrid);
+            featListEl.append(card);
+          });
+        };
+        addFeatBtn.addEventListener("click", () => {
+          if (featureItems.length >= 8) {
+            notify("Maksimal 8 kartu keunggulan.", true);
+            return;
+          }
+          featureItems.push({ icon: "bolt", title: "", description: "" });
+          renderFeatureRows();
+        });
+        resetFeatBtn.addEventListener("click", () => {
+          featureItems = defaultAboutFeatures.map((f) => ({ ...f }));
+          renderFeatureRows();
+        });
+        renderFeatureRows();
+        featWrap.append(featListEl);
+        section.append(featWrap);
+
+        // 3b. Process Steps Repeater
+        const stepWrap = el("div", "mt-6 border-t border-line/80 pt-5");
+        const stepHead = el("div", "flex flex-wrap items-center justify-between gap-2");
+        stepHead.append(el("h3", "text-sm font-bold text-brand-dark", "Langkah Cara Kerja Kami (Tambah / Kurangi)"));
+        const stepBtns = el("div", "flex flex-wrap gap-2");
+        const resetStepBtn = el("button", `${btnGhost} min-h-9 px-3 text-xs`, "Reset Bawaan");
+        resetStepBtn.type = "button";
+        const addStepBtn = el("button", `${btnGhost} min-h-9 border-brand/30 px-3 text-xs text-brand`, "+ Tambah Langkah");
+        addStepBtn.type = "button";
+        stepBtns.append(resetStepBtn, addStepBtn);
+        stepHead.append(stepBtns);
+        stepWrap.append(stepHead);
+
+        const stepListEl = el("div", "mt-3 grid gap-3");
+        const renderStepRows = () => {
+          stepListEl.replaceChildren();
+          if (stepItems.length === 0) {
+            stepListEl.append(el("p", "rounded-xl border border-dashed border-line p-4 text-xs text-ink-soft", "Alur kerja dikosongkan (bagian alur kerja disembunyikan di beranda). Klik '+ Tambah Langkah' untuk menampilkan."));
+            return;
+          }
+          stepItems.forEach((step, idx) => {
+            const card = el("div", "grid gap-3 rounded-xl border border-line bg-surface/50 p-4");
+            const top = el("div", "flex flex-wrap items-center justify-between gap-2");
+            top.append(el("span", "text-xs font-bold text-teal-700", `Langkah ${String(idx + 1).padStart(2, "0")}`));
+            const actions = el("div", "flex items-center gap-1.5");
+            const del = el("button", "min-h-9 rounded-xl border border-red-200 bg-canvas px-3 text-xs font-semibold text-red-700 hover:bg-red-50", "Hapus");
+            del.type = "button";
+            del.addEventListener("click", () => {
+              stepItems.splice(idx, 1);
+              renderStepRows();
+            });
+            actions.append(
+              makeMoveButtons(idx, stepItems.length, (from, to) => {
+                const moved = stepItems.splice(from, 1)[0]!;
+                stepItems.splice(to, 0, moved);
+                renderStepRows();
+              }),
+              del,
+            );
+            top.append(actions);
+
+            const titleInput = el("input", inputClass);
+            titleInput.type = "text";
+            titleInput.maxLength = 80;
+            titleInput.placeholder = "Judul langkah";
+            titleInput.value = step.title;
+            titleInput.addEventListener("input", () => {
+              step.title = titleInput.value;
+            });
+
+            const descInput = el("textarea", inputClass);
+            descInput.rows = 2;
+            descInput.maxLength = 240;
+            descInput.placeholder = "Penjelasan langkah";
+            descInput.value = step.description;
+            descInput.addEventListener("input", () => {
+              step.description = descInput.value;
+            });
+
+            card.append(top, titleInput, descInput);
+            stepListEl.append(card);
+          });
+        };
+        addStepBtn.addEventListener("click", () => {
+          if (stepItems.length >= 8) {
+            notify("Maksimal 8 langkah cara kerja.", true);
+            return;
+          }
+          stepItems.push({ title: "", description: "" });
+          renderStepRows();
+        });
+        resetStepBtn.addEventListener("click", () => {
+          stepItems = defaultAboutSteps.map((s) => ({ ...s }));
+          renderStepRows();
+        });
+        renderStepRows();
+        stepWrap.append(stepListEl);
+        section.append(stepWrap);
+      }
+
+      if (group.title === "Testimoni & Footer") {
+        const solWrap = el("div", "mt-6 border-t border-line/80 pt-5");
+        const solHead = el("div", "flex flex-wrap items-center justify-between gap-2");
+        solHead.append(el("h3", "text-sm font-bold text-brand-dark", "Daftar Tautan Solusi Digital Footer"));
+        const solBtns = el("div", "flex flex-wrap gap-2");
+        const resetSolBtn = el("button", `${btnGhost} min-h-9 px-3 text-xs`, "Reset Bawaan");
+        resetSolBtn.type = "button";
+        const addSolBtn = el("button", `${btnGhost} min-h-9 border-brand/30 px-3 text-xs text-brand`, "+ Tambah Tautan");
+        addSolBtn.type = "button";
+        solBtns.append(resetSolBtn, addSolBtn);
+        solHead.append(solBtns);
+        solWrap.append(solHead);
+
+        const solListEl = el("div", "mt-3 grid gap-2.5");
+        const renderSolutionRows = () => {
+          solListEl.replaceChildren();
+          if (solutionItems.length === 0) {
+            solListEl.append(el("p", "rounded-xl border border-dashed border-line p-4 text-xs text-ink-soft", "Daftar tautan kosong. Klik '+ Tambah Tautan' untuk mengisi."));
+            return;
+          }
+          solutionItems.forEach((sol, idx) => {
+            const row = el("div", "grid gap-2 rounded-xl border border-line bg-surface/50 p-3 md:grid-cols-[1fr_14rem_auto] md:items-center");
+            const labelIn = el("input", `${inputClass} min-h-9`);
+            labelIn.type = "text";
+            labelIn.maxLength = 80;
+            labelIn.placeholder = "Nama solusi (mis. Website Toko Online)";
+            labelIn.value = sol.label;
+            labelIn.addEventListener("input", () => {
+              sol.label = labelIn.value;
+            });
+
+            const hrefIn = el("input", `${inputClass} min-h-9`);
+            hrefIn.type = "text";
+            hrefIn.maxLength = 200;
+            hrefIn.placeholder = "#portofolio atau /demo/...";
+            hrefIn.value = sol.href;
+            hrefIn.addEventListener("input", () => {
+              sol.href = hrefIn.value;
+            });
+
+            const actions = el("div", "flex items-center gap-1.5");
+            const del = el("button", "min-h-9 rounded-xl border border-red-200 bg-canvas px-3 text-xs font-semibold text-red-700 hover:bg-red-50", "Hapus");
+            del.type = "button";
+            del.addEventListener("click", () => {
+              solutionItems.splice(idx, 1);
+              renderSolutionRows();
+            });
+            actions.append(
+              makeMoveButtons(idx, solutionItems.length, (from, to) => {
+                const moved = solutionItems.splice(from, 1)[0]!;
+                solutionItems.splice(to, 0, moved);
+                renderSolutionRows();
+              }),
+              del,
+            );
+            row.append(labelIn, hrefIn, actions);
+            solListEl.append(row);
+          });
+        };
+        addSolBtn.addEventListener("click", () => {
+          if (solutionItems.length >= 10) {
+            notify("Maksimal 10 tautan solusi footer.", true);
+            return;
+          }
+          solutionItems.push({ label: "", href: "#portofolio" });
+          renderSolutionRows();
+        });
+        resetSolBtn.addEventListener("click", () => {
+          solutionItems = defaultFooterSolutions.map((s) => ({ ...s }));
+          renderSolutionRows();
+        });
+        renderSolutionRows();
+        solWrap.append(solListEl);
+        section.append(solWrap);
+      }
+
+      form.append(section);
+    }
+
+    const syncHeroPreview = () => {
+      const readVal = (k: string, fallback: string) => {
+        const elInput = form.elements.namedItem(k);
+        const v = elInput instanceof HTMLInputElement || elInput instanceof HTMLTextAreaElement ? elInput.value.trim() : "";
+        return v || fallback;
+      };
+      pvBadgeText.textContent = readVal("heroBadge", "Partner Teknologi & Web Development");
+      const titleVal = readVal("heroTitle", "Teknologi yang bekerja untuk bisnis Anda.");
+      const words = titleVal.split(/\s+/);
+      if (words.length > 2) {
+        const accent = el("span", "text-brand", words.slice(-2).join(" "));
+        pvTitle.replaceChildren(document.createTextNode(`${words.slice(0, -2).join(" ")} `), accent);
+      } else {
+        pvTitle.textContent = titleVal;
+      }
+      pvDesc.textContent = readVal(
+        "heroDescription",
+        "Kenali layanan IT Wirocode dan temukan solusi digital yang tepat untuk pertumbuhan usaha maupun instansi Anda.",
+      );
+      pvPrimary.textContent = `${readVal("heroPrimaryCta", "Jelajahi Layanan")} →`;
+      pvSecondary.textContent = readVal("heroSecondaryCta", "Konsultasi Gratis");
+    };
+
+    for (const key of ["heroBadge", "heroTitle", "heroDescription", "heroPrimaryCta", "heroSecondaryCta"]) {
+      const node = form.elements.namedItem(key);
+      if (node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) {
+        node.addEventListener("input", syncHeroPreview);
+      }
+    }
+    syncHeroPreview();
+
+    const stickyBar = el(
+      "div",
+      "sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-canvas/95 p-4 shadow-lg backdrop-blur-md",
+    );
+    stickyBar.append(
+      el("p", "text-xs text-ink-soft", "Semua perubahan urutan, tambah/kurangi item, dan teks tersimpan langsung."),
+    );
+    const barBtns = el("div", "flex flex-wrap gap-2.5");
+    const reloadBtn = el("button", btnGhost, "Muat Ulang");
+    reloadBtn.type = "button";
+    reloadBtn.addEventListener("click", () => { void renderHomepage(); });
+    const submit = el("button", btnPrimary, "Simpan Perubahan Beranda");
+    submit.type = "submit";
+    barBtns.append(reloadBtn, submit);
+    stickyBar.append(barBtns);
+    form.append(stickyBar);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const cleanedTrust = trustItems.map((s) => s.trim()).filter(Boolean);
+      const trustJson = JSON.stringify(cleanedTrust);
+      if (trustJson.length > 250) {
+        notify("Teks poin standar pengembangan terlalu panjang (maks. 250 karakter total).", true);
+        return;
+      }
+
+      const cleanedFeatures = featureItems.map((f) => ({
+        icon: f.icon,
+        title: f.title.trim(),
+        description: f.description.trim(),
+      }));
+      if (cleanedFeatures.some((f) => !f.title || !f.description)) {
+        notify("Semua kartu keunggulan harus memiliki judul dan deskripsi (atau hapus baris kosong).", true);
+        return;
+      }
+
+      const cleanedSteps = stepItems.map((s) => ({
+        title: s.title.trim(),
+        description: s.description.trim(),
+      }));
+      if (cleanedSteps.some((s) => !s.title || !s.description)) {
+        notify("Semua langkah cara kerja harus memiliki judul dan deskripsi (atau hapus baris kosong).", true);
+        return;
+      }
+
+      const cleanedSolutions = solutionItems.map((s) => ({
+        label: s.label.trim(),
+        href: s.href.trim(),
+      }));
+      if (cleanedSolutions.some((s) => !s.label || !s.href)) {
+        notify("Semua tautan solusi footer harus memiliki nama dan tujuan link.", true);
+        return;
+      }
+
+      const payload: Record<string, unknown> = {
+        ...readForm(form, allFields),
+        showTrustBar: visibilityState.showTrustBar ? "1" : "0",
+        showServices: visibilityState.showServices ? "1" : "0",
+        showPortfolio: visibilityState.showPortfolio ? "1" : "0",
+        showAbout: visibilityState.showAbout ? "1" : "0",
+        showCtaBanner: visibilityState.showCtaBanner ? "1" : "0",
+        trustBarItems: trustJson,
+        aboutFeaturesJson: JSON.stringify(cleanedFeatures),
+        aboutStepsJson: JSON.stringify(cleanedSteps),
+        footerSolutionsJson: JSON.stringify(cleanedSolutions),
+        sectionOrderJson: JSON.stringify(sectionOrder),
+      };
+
+      submit.disabled = true;
+      try {
+        await api("/api/admin/settings", "PUT", payload);
+        notify("Perubahan beranda berhasil disimpan.");
+      } catch (error) {
+        notify(error instanceof Error ? error.message : "Gagal menyimpan beranda.", true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    viewEl.append(form);
+  }
+
+  // ---------- Bagian Kustom Beranda ----------
+  async function renderCustomSections(): Promise<void> {
+    pageTitleEl.textContent = "Bagian Kustom Beranda";
+    pageSubtitleEl.textContent = "Tambah, edit, urutkan, atau hapus section baru di halaman utama (mis. Paket Harga, FAQ, Keunggulan Teknis).";
+    viewEl.replaceChildren(el("p", "text-sm text-ink-soft", "Memuat bagian kustom…"));
+
+    let settingsValues: Record<string, string> = {};
+    try {
+      settingsValues = await api<Record<string, string>>("/api/admin/settings");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Gagal memuat bagian kustom.", true);
+    }
+
+    let sections: CustomSection[] = parseCustomSections(settingsValues.customSectionsJson);
+    let sectionOrder: string[] = parseSectionOrder(settingsValues.sectionOrderJson);
+
+    viewEl.replaceChildren();
+    const toolbar = el("div", "flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-canvas p-4 shadow-xs");
+    toolbar.append(
+      el("p", "text-xs text-ink-soft sm:text-sm", "Bagian aktif tampil otomatis di homepage dan dapat diurutkan dari menu Kelola Beranda."),
+    );
+    const addBtn = el("button", btnPrimary, "+ Tambah Bagian Baru");
+    addBtn.type = "button";
+    toolbar.append(addBtn);
+
+    const formWrap = el("section", "mt-5 hidden rounded-2xl border border-brand/25 bg-canvas p-5 shadow-sm sm:p-6");
+    const listWrap = el("section", "mt-5");
+    viewEl.append(toolbar, formWrap, listWrap);
+
+    let editingIndex: number | null = null;
+    let formOpen = false;
+
+    const persistSections = async (msg: string) => {
+      const validIds = new Set(sections.map((s) => s.id));
+      for (const s of sections) {
+        if (!sectionOrder.includes(s.id)) {
+          const ctaIdx = sectionOrder.indexOf("cta-banner");
+          if (ctaIdx >= 0) sectionOrder.splice(ctaIdx, 0, s.id);
+          else sectionOrder.push(s.id);
+        }
+      }
+      sectionOrder = sectionOrder.filter(
+        (id) =>
+          id === "layanan" ||
+          id === "portofolio" ||
+          id === "tentang" ||
+          id === "testimoni" ||
+          id === "cta-banner" ||
+          validIds.has(id),
+      );
+      await api("/api/admin/settings", "PUT", {
+        customSectionsJson: JSON.stringify(sections),
+        sectionOrderJson: JSON.stringify(sectionOrder),
+      });
+      const badge = countBadges.get("sections");
+      if (badge) badge.textContent = String(sections.length);
+      notify(msg);
+    };
+
+    const slugify = (text: string) =>
+      text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 32) || `bagian-${Date.now().toString(36)}`;
+
+    function openForm(index: number | null): void {
+      editingIndex = index;
+      const existing = index !== null ? sections[index]! : null;
+      let draftCards: CustomSectionCard[] = existing
+        ? existing.items.map((c) => ({ ...c }))
+        : [{ title: "", meta: "", description: "" }];
+
+      formOpen = true;
+      formWrap.classList.remove("hidden");
+      formWrap.replaceChildren();
+
+      const head = el("div", "flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3");
+      const titleWrap = el("div", "flex items-center gap-2.5");
+      titleWrap.append(
+        el("h2", "text-lg font-bold text-brand-dark", existing ? `Ubah: ${existing.title}` : "Tambah Bagian Beranda Baru"),
+        el("span", `rounded-full px-2.5 py-0.5 text-[11px] font-bold ${existing ? "bg-amber-100 text-amber-800" : "bg-sky-100 text-brand"}`, existing ? "Mode Edit" : "Baru"),
+      );
+      const closeBtn = el("button", btnGhost, "Tutup");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", () => {
+        formOpen = false;
+        formWrap.classList.add("hidden");
+      });
+      head.append(titleWrap, closeBtn);
+      formWrap.append(head);
+
+      const form = el("form", "mt-5 grid gap-4 md:grid-cols-2");
+      const titleIn = el("input", inputClass);
+      titleIn.type = "text";
+      titleIn.maxLength = 120;
+      titleIn.required = true;
+      titleIn.placeholder = "Mis. Pertanyaan yang Sering Diajukan";
+      titleIn.value = existing?.title ?? "";
+
+      const eyebrowIn = el("input", inputClass);
+      eyebrowIn.type = "text";
+      eyebrowIn.maxLength = 60;
+      eyebrowIn.placeholder = "Mis. FAQ & Informasi";
+      eyebrowIn.value = existing?.eyebrow ?? "";
+
+      const navLabelIn = el("input", inputClass);
+      navLabelIn.type = "text";
+      navLabelIn.maxLength = 30;
+      navLabelIn.placeholder = "Opsional (mis. FAQ) — tampil di Navbar";
+      navLabelIn.value = existing?.navLabel ?? "";
+
+      const themeSelect = el("select", inputClass);
+      const themeOpts: Array<{ id: SectionTheme; label: string }> = [
+        { id: "light", label: "Putih Bersih (Light)" },
+        { id: "tint", label: "Biru Muda Lembut (Tint)" },
+        { id: "warm", label: "Hangat / Krem (Warm)" },
+        { id: "brand", label: "Biru Brand (#1E3A8A)" },
+      ];
+      for (const opt of themeOpts) {
+        const o = el("option", "", opt.label) as HTMLOptionElement;
+        o.value = opt.id;
+        if (opt.id === (existing?.theme ?? "light")) o.selected = true;
+        themeSelect.append(o);
+      }
+
+      const descIn = el("textarea", inputClass);
+      descIn.rows = 2;
+      descIn.maxLength = 400;
+      descIn.placeholder = "Ringkasan pengantar di kanan/bawah judul bagian...";
+      descIn.value = existing?.description ?? "";
+
+      const activeBox = el("input");
+      activeBox.type = "checkbox";
+      activeBox.className = "size-5 rounded accent-[#1e3a8a]";
+      activeBox.checked = existing ? existing.active : true;
+
+      const wrapField = (lbl: string, ctrl: HTMLElement, full = false) => {
+        const l = el("label", `grid content-start gap-1.5 text-sm font-semibold text-ink ${full ? "md:col-span-2" : ""}`);
+        l.append(document.createTextNode(lbl), ctrl);
+        return l;
+      };
+
+      const activeLabel = el("label", "flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-ink md:col-span-2");
+      activeLabel.append(activeBox, document.createTextNode("Tampilkan bagian ini di beranda"));
+
+      form.append(
+        wrapField("Judul Bagian *", titleIn),
+        wrapField("Label Atas / Eyebrow", eyebrowIn),
+        wrapField("Label Menu Navbar (opsional)", navLabelIn),
+        wrapField("Tema Warna Background", themeSelect),
+        wrapField("Deskripsi Bagian (opsional)", descIn, true),
+        activeLabel,
+      );
+
+      // Nested Card Builder
+      const cardsBox = el("div", "rounded-2xl border border-line bg-surface/40 p-4 md:col-span-2");
+      const cardsHead = el("div", "flex flex-wrap items-center justify-between gap-2");
+      cardsHead.append(el("h3", "text-sm font-bold text-brand-dark", "Kartu Konten di Dalam Bagian (Tambah / Kurangi)"));
+      const addCardBtn = el("button", `${btnGhost} min-h-9 border-brand/30 px-3 text-xs text-brand`, "+ Tambah Kartu");
+      addCardBtn.type = "button";
+      cardsHead.append(addCardBtn);
+      cardsBox.append(cardsHead);
+
+      const cardListEl = el("div", "mt-3 grid gap-3");
+      const renderCardRows = () => {
+        cardListEl.replaceChildren();
+        if (draftCards.length === 0) {
+          cardListEl.append(el("p", "text-xs text-ink-soft", "Belum ada kartu (hanya judul & deskripsi bagian yang tampil). Klik '+ Tambah Kartu' untuk mengisi grid kartu."));
+          return;
+        }
+        draftCards.forEach((card, cIdx) => {
+          const itemBox = el("div", "grid gap-2.5 rounded-xl border border-line bg-canvas p-3.5 md:grid-cols-2");
+          const itemTop = el("div", "flex items-center justify-between md:col-span-2");
+          itemTop.append(el("span", "text-xs font-bold text-brand", `Kartu #${cIdx + 1}`));
+          const itemBtns = el("div", "flex items-center gap-1.5");
+          const delCard = el("button", "min-h-8 rounded-lg border border-red-200 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-50", "Hapus");
+          delCard.type = "button";
+          delCard.addEventListener("click", () => {
+            draftCards.splice(cIdx, 1);
+            renderCardRows();
+          });
+          itemBtns.append(
+            makeMoveButtons(cIdx, draftCards.length, (from, to) => {
+              const moved = draftCards.splice(from, 1)[0]!;
+              draftCards.splice(to, 0, moved);
+              renderCardRows();
+            }),
+            delCard,
+          );
+          itemTop.append(itemBtns);
+
+          const cTitle = el("input", inputClass);
+          cTitle.type = "text";
+          cTitle.maxLength = 100;
+          cTitle.placeholder = "Judul kartu / pertanyaan";
+          cTitle.value = card.title;
+          cTitle.addEventListener("input", () => { card.title = cTitle.value; });
+
+          const cMeta = el("input", inputClass);
+          cMeta.type = "text";
+          cMeta.maxLength = 60;
+          cMeta.placeholder = "Tag / harga / label opsional";
+          cMeta.value = card.meta ?? "";
+          cMeta.addEventListener("input", () => { card.meta = cMeta.value; });
+
+          const cDesc = el("textarea", `${inputClass} md:col-span-2`);
+          cDesc.rows = 2;
+          cDesc.maxLength = 300;
+          cDesc.placeholder = "Isi atau jawaban singkat...";
+          cDesc.value = card.description;
+          cDesc.addEventListener("input", () => { card.description = cDesc.value; });
+
+          itemBox.append(itemTop, cTitle, cMeta, cDesc);
+          cardListEl.append(itemBox);
+        });
+      };
+      addCardBtn.addEventListener("click", () => {
+        if (draftCards.length >= 12) {
+          notify("Maksimal 12 kartu per bagian.", true);
+          return;
+        }
+        draftCards.push({ title: "", meta: "", description: "" });
+        renderCardRows();
+      });
+      renderCardRows();
+      cardsBox.append(cardListEl);
+      form.append(cardsBox);
+
+      const formBtns = el("div", "flex flex-wrap gap-3 border-t border-line pt-4 md:col-span-2");
+      const saveBtn = el("button", btnPrimary, existing ? "Simpan Perubahan Bagian" : "Tambahkan ke Beranda");
+      saveBtn.type = "submit";
+      const cancelBtn = el("button", btnGhost, "Batal");
+      cancelBtn.type = "button";
+      cancelBtn.addEventListener("click", () => {
+        formOpen = false;
+        formWrap.classList.add("hidden");
+      });
+      formBtns.append(saveBtn, cancelBtn);
+      form.append(formBtns);
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const title = titleIn.value.trim();
+        if (!title) {
+          notify("Judul bagian wajib diisi.", true);
+          return;
+        }
+        const cleanedCards: CustomSectionCard[] = draftCards
+          .map((c) => ({
+            title: c.title.trim(),
+            description: c.description.trim(),
+            ...(c.meta?.trim() ? { meta: c.meta.trim() } : {}),
+          }))
+          .filter((c) => c.title || c.description);
+
+        let id = existing?.id ?? slugify(title);
+        if (!existing) {
+          const used = new Set([...sections.map((s) => s.id), "layanan", "portofolio", "tentang", "testimoni", "cta-banner", "beranda", "kontak"]);
+          let suffix = 2;
+          const base = id;
+          while (used.has(id)) {
+            id = `${base}-${suffix}`;
+            suffix += 1;
+          }
+        }
+
+        const updated: CustomSection = {
+          id,
+          title,
+          eyebrow: eyebrowIn.value.trim(),
+          navLabel: navLabelIn.value.trim(),
+          description: descIn.value.trim(),
+          theme: themeSelect.value as SectionTheme,
+          active: activeBox.checked,
+          items: cleanedCards,
+        };
+
+        if (editingIndex !== null) sections[editingIndex] = updated;
+        else sections.push(updated);
+
+        saveBtn.disabled = true;
+        try {
+          await persistSections(existing ? "Bagian kustom diperbarui." : "Bagian baru ditambahkan ke beranda.");
+          formOpen = false;
+          formWrap.classList.add("hidden");
+          renderList();
+        } catch (err) {
+          notify(err instanceof Error ? err.message : "Gagal menyimpan bagian.", true);
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      formWrap.append(form);
+      formWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    addBtn.addEventListener("click", () => openForm(null));
+
+    function renderList(): void {
+      listWrap.replaceChildren();
+      if (sections.length === 0) {
+        if (!formOpen) openForm(null);
+        listWrap.append(
+          el("p", "rounded-2xl border border-dashed border-line bg-canvas p-8 text-center text-sm text-ink-soft", "Belum ada bagian kustom. Gunakan formulir di atas untuk menambahkan bagian baru (mis. FAQ, Paket Harga, atau Klien)."),
+        );
+        return;
+      }
+
+      const ul = el("ul", "grid gap-3");
+      sections.forEach((sec, idx) => {
+        const li = el("li", "flex flex-col justify-between gap-4 rounded-2xl border border-line bg-canvas p-5 shadow-xs sm:flex-row sm:items-center");
+        const info = el("div", "min-w-0 flex-1");
+        const head = el("div", "flex flex-wrap items-center gap-2");
+        head.append(
+          el("p", "font-bold text-brand-dark", sec.title),
+          el("span", `rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${sec.active ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-700"}`, sec.active ? "Tampil" : "Disembunyikan"),
+          el("span", "rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-ink-soft", `${sec.items.length} kartu · tema ${sec.theme}`),
+        );
+        if (sec.navLabel) {
+          head.append(el("span", "rounded-full border border-brand/20 bg-brand/[0.06] px-2.5 py-0.5 text-[11px] font-semibold text-brand", `Menu: ${sec.navLabel}`));
+        }
+        info.append(
+          head,
+          el("p", "mt-1 line-clamp-2 text-sm text-ink-soft", sec.description || "Tanpa deskripsi pengantar"),
+        );
+
+        const actions = el("div", "flex shrink-0 flex-wrap items-center gap-2");
+        actions.append(
+          makeMoveButtons(idx, sections.length, async (from, to) => {
+            const moved = sections.splice(from, 1)[0]!;
+            sections.splice(to, 0, moved);
+            try {
+              await persistSections("Urutan bagian kustom diperbarui.");
+              renderList();
+            } catch (err) {
+              notify(err instanceof Error ? err.message : "Gagal mengubah urutan.", true);
+            }
+          }),
+        );
+        const editBtn = el("button", btnGhost, "Ubah");
+        editBtn.type = "button";
+        editBtn.addEventListener("click", () => openForm(idx));
+
+        const toggleBtn = el("button", btnGhost, sec.active ? "Sembunyikan" : "Tampilkan");
+        toggleBtn.type = "button";
+        toggleBtn.addEventListener("click", async () => {
+          sec.active = !sec.active;
+          try {
+            await persistSections(sec.active ? "Bagian ditampilkan." : "Bagian disembunyikan.");
+            renderList();
+          } catch (err) {
+            sec.active = !sec.active;
+            notify(err instanceof Error ? err.message : "Gagal mengubah status.", true);
+          }
+        });
+
+        const delBtn = el("button", "inline-flex min-h-10 items-center justify-center rounded-xl border border-red-200 bg-canvas px-3.5 text-sm font-semibold text-red-700 hover:bg-red-50", "Hapus");
+        delBtn.type = "button";
+        delBtn.addEventListener("click", async () => {
+          const ok = await confirmDelete(`Hapus bagian kustom "${sec.title}"?`);
+          if (!ok) return;
+          sections.splice(idx, 1);
+          try {
+            await persistSections("Bagian kustom dihapus.");
+            if (editingIndex === idx) {
+              formOpen = false;
+              formWrap.classList.add("hidden");
+            }
+            renderList();
+          } catch (err) {
+            notify(err instanceof Error ? err.message : "Gagal menghapus bagian.", true);
+          }
+        });
+
+        actions.append(editBtn, toggleBtn, delBtn);
+        li.append(info, actions);
+        ul.append(li);
+      });
+      listWrap.append(ul);
+    }
+
+    renderList();
   }
 
   const confirmDialog = document.querySelector<HTMLDialogElement>("#confirm-dialog");
@@ -390,31 +1874,162 @@ import Base from "../../layouts/Base.astro";
 
   // ---------- CRUD ----------
   async function renderResource(r: Resource): Promise<void> {
+    pageTitleEl.textContent = r.title;
+    pageSubtitleEl.textContent = r.description;
     viewEl.replaceChildren();
-    viewEl.append(el("h1", "text-2xl font-bold text-brand-dark", r.title), el("p", "mt-1 text-sm text-ink-soft", r.description));
 
-    const formWrap = el("section", "mt-6 rounded-2xl border border-line bg-canvas p-5 sm:p-6");
-    const listWrap = el("section", "mt-6");
-    viewEl.append(formWrap, listWrap);
+    const toolbar = el("div", "flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-canvas p-4 shadow-xs");
+    const filters = el("div", "flex flex-wrap items-center gap-2");
+    const searchInput = el("input", `${inputClass} sm:w-64`);
+    searchInput.type = "search";
+    searchInput.placeholder = `Cari ${r.title.toLowerCase()}…`;
+    searchInput.setAttribute("aria-label", `Cari ${r.title.toLowerCase()}`);
+
+    type StatusFilter = "all" | "active" | "hidden";
+    let statusFilter: StatusFilter = "all";
+    const filterButtons = new Map<StatusFilter, HTMLButtonElement>();
+    const filterOpts: Array<{ id: StatusFilter; label: string }> = [
+      { id: "all", label: "Semua" },
+      { id: "active", label: "Aktif" },
+      { id: "hidden", label: "Disembunyikan" },
+    ];
+    for (const opt of filterOpts) {
+      const fbtn = el("button", "", opt.label);
+      fbtn.type = "button";
+      filterButtons.set(opt.id, fbtn);
+      filters.append(fbtn);
+    }
+
+    const addNewBtn = el("button", btnPrimary, `+ Tambah ${r.title}`);
+    addNewBtn.type = "button";
+    toolbar.append(filters, addNewBtn);
+
+    const formWrap = el("section", "mt-5 hidden rounded-2xl border border-brand/25 bg-canvas p-5 shadow-sm sm:p-6");
+    const listWrap = el("section", "mt-5");
+    viewEl.append(toolbar, formWrap, listWrap);
 
     let editing: Item | null = null;
+    let formOpen = false;
+    let currentRows: { li: HTMLLIElement; text: string; active: boolean }[] = [];
+
+    const updateFilterPills = () => {
+      for (const [id, btn] of filterButtons.entries()) {
+        const active = statusFilter === id;
+        btn.className = `min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors ${
+          active ? "bg-brand text-canvas" : "border border-line bg-surface text-ink-soft hover:text-brand-dark"
+        }`;
+      }
+    };
+
+    const applyFilters = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      for (const row of currentRows) {
+        const matchesQuery = q === "" || row.text.includes(q);
+        const matchesStatus =
+          statusFilter === "all" ||
+          (statusFilter === "active" && row.active) ||
+          (statusFilter === "hidden" && !row.active);
+        row.li.hidden = !(matchesQuery && matchesStatus);
+      }
+    };
+
+    for (const [id, btn] of filterButtons.entries()) {
+      btn.addEventListener("click", () => {
+        statusFilter = id;
+        updateFilterPills();
+        applyFilters();
+      });
+    }
+    searchInput.addEventListener("input", applyFilters);
+    filters.prepend(searchInput);
+    updateFilterPills();
+
+    function setFormOpen(open: boolean): void {
+      formOpen = open;
+      formWrap.classList.toggle("hidden", !open);
+    }
 
     function renderForm(): void {
       formWrap.replaceChildren();
-      formWrap.append(el("h2", "text-lg font-semibold text-brand-dark", editing ? `Ubah: ${String(editing[r.primary] ?? "")}` : `Tambah ${r.title.toLowerCase()} baru`));
-      const form = el("form", "mt-4 grid gap-4 md:grid-cols-2");
+      const head = el("div", "flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3");
+      const titleWrap = el("div", "flex items-center gap-2.5");
+      titleWrap.append(
+        el("h2", "text-lg font-bold text-brand-dark", editing ? `Ubah ${r.title}` : `Tambah ${r.title} Baru`),
+        el(
+          "span",
+          `rounded-full px-2.5 py-0.5 text-[11px] font-bold ${editing ? "bg-amber-100 text-amber-800" : "bg-sky-100 text-brand"}`,
+          editing ? "Mode Edit" : "Baru",
+        ),
+      );
+      const closeBtn = el("button", btnGhost, "Tutup");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", () => {
+        editing = null;
+        setFormOpen(false);
+      });
+      head.append(titleWrap, closeBtn);
+      formWrap.append(head);
+
+      const form = el("form", "mt-5 grid gap-4 md:grid-cols-2");
+
+      if (r.id === "portfolio" && portfolioDemoMetas.length > 0) {
+        const presetBox = el(
+          "div",
+          "rounded-xl border border-brand/15 bg-surface/60 p-3.5 md:col-span-2",
+        );
+        presetBox.append(
+          el(
+            "p",
+            "text-xs font-bold uppercase tracking-wider text-brand",
+            "Preset Demo Terdaftar (Isi Otomatis 1 Klik)",
+          ),
+          el(
+            "p",
+            "mt-0.5 text-xs text-ink-soft",
+            "Otomatis diambil dari src/portfolio/items/*. Pilih salah satu untuk mengisi judul, kategori, gambar, dan URL demo.",
+          ),
+        );
+        const chipRow = el("div", "mt-2.5 flex flex-wrap gap-2");
+        for (const meta of portfolioDemoMetas) {
+          const chip = el(
+            "button",
+            "inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 text-xs font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-blue-50",
+            meta.brand,
+          );
+          chip.type = "button";
+          chip.addEventListener("click", () => {
+            const setField = (key: string, val: string) => {
+              const node = form.elements.namedItem(key);
+              if (node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) {
+                node.value = val;
+                node.dispatchEvent(new Event("input", { bubbles: true }));
+              }
+            };
+            setField("title", meta.title);
+            setField("category", meta.category);
+            setField("imageUrl", meta.previewImage);
+            setField("demoUrl", meta.demoUrl);
+          });
+          chipRow.append(chip);
+        }
+        presetBox.append(chipRow);
+        form.append(presetBox);
+      }
+
       for (const f of r.fields) form.append(buildField(f, editing ? editing[f.key] : undefined));
-      const actions = el("div", "flex flex-wrap gap-3 md:col-span-2");
-      const submit = el("button", btnPrimary, "Simpan");
+      const actions = el("div", "flex flex-wrap gap-3 border-t border-line pt-4 md:col-span-2");
+      const submit = el("button", btnPrimary, editing ? "Simpan Perubahan" : "Simpan Data");
       submit.type = "submit";
       actions.append(submit);
-      if (editing) {
-        const cancel = el("button", btnGhost, "Batal");
-        cancel.type = "button";
-        cancel.addEventListener("click", () => { editing = null; renderForm(); });
-        actions.append(cancel);
-      }
+      const cancel = el("button", btnGhost, "Batal");
+      cancel.type = "button";
+      cancel.addEventListener("click", () => {
+        editing = null;
+        setFormOpen(false);
+      });
+      actions.append(cancel);
       form.append(actions);
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         submit.disabled = true;
@@ -424,8 +2039,9 @@ import Base from "../../layouts/Base.astro";
           await api(r.endpoint, editing ? "PUT" : "POST", data);
           notify("Berhasil disimpan.");
           editing = null;
-          renderForm();
+          setFormOpen(false);
           await loadList();
+          void refreshCounts();
         } catch (error) {
           notify(error instanceof Error ? error.message : "Gagal menyimpan.", true);
         } finally {
@@ -435,33 +2051,33 @@ import Base from "../../layouts/Base.astro";
       formWrap.append(form);
     }
 
+    addNewBtn.addEventListener("click", () => {
+      editing = null;
+      renderForm();
+      setFormOpen(true);
+      formWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
     async function loadList(): Promise<void> {
-      listWrap.replaceChildren(el("p", "text-sm text-ink-soft", "Memuat…"));
+      listWrap.replaceChildren(el("p", "text-sm text-ink-soft", "Memuat data…"));
       try {
         const items = await api<Item[]>(r.endpoint);
         listWrap.replaceChildren();
+        currentRows = [];
+
         if (items.length === 0) {
-          listWrap.append(el("p", "rounded-xl border border-dashed border-line bg-canvas p-6 text-sm text-ink-soft", `Belum ada ${r.title.toLowerCase()}.`));
+          if (!formOpen) {
+            editing = null;
+            renderForm();
+            setFormOpen(true);
+          }
+          listWrap.append(
+            el("p", "rounded-2xl border border-dashed border-line bg-canvas p-8 text-center text-sm text-ink-soft", `Belum ada ${r.title.toLowerCase()}. Isi formulir di atas untuk menambahkan.`),
+          );
           return;
         }
-        const ul = el("ul", "grid gap-3");
-        const rows: { li: HTMLLIElement; text: string }[] = [];
 
-        if (items.length >= 2) {
-          const searchWrap = el("div", "mb-4");
-          const searchInput = el("input", inputClass);
-          searchInput.type = "search";
-          searchInput.placeholder = `Cari ${r.title.toLowerCase()}…`;
-          searchInput.setAttribute("aria-label", `Cari ${r.title.toLowerCase()}`);
-          searchInput.addEventListener("input", () => {
-            const q = searchInput.value.trim().toLowerCase();
-            for (const row of rows) {
-              row.li.hidden = q !== "" && !row.text.includes(q);
-            }
-          });
-          searchWrap.append(searchInput);
-          listWrap.append(searchWrap);
-        }
+        const ul = el("ul", "grid gap-3");
 
         const swapOrder = async (idx: number, targetIdx: number) => {
           const current = items[idx];
@@ -494,24 +2110,92 @@ import Base from "../../layouts/Base.astro";
 
         for (let idx = 0; idx < items.length; idx++) {
           const item = items[idx]!;
-          const li = el("li", "flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-canvas p-4");
+          const li = el(
+            "li",
+            "flex flex-col justify-between gap-4 rounded-2xl border border-line bg-canvas p-4 shadow-xs transition-colors hover:border-brand/25 sm:flex-row sm:items-center sm:p-5",
+          );
+          const left = el("div", "flex min-w-0 flex-1 items-start gap-3.5");
+
+          if (r.id === "services") {
+            const iconBox = el(
+              "span",
+              "grid size-12 shrink-0 place-items-center rounded-xl border border-sky-200 bg-sky-50 text-xl text-brand [&_i]:leading-none [&_svg]:size-6",
+            );
+            iconBox.setAttribute("aria-hidden", "true");
+            iconBox.innerHTML = sanitizeIconHtml(String(item.icon ?? "")) ?? "";
+            left.append(iconBox);
+          } else if (r.id === "portfolio") {
+            const rawImg = typeof item.imageUrl === "string" ? item.imageUrl.trim() : "";
+            const imgUrl = normalizePortfolioImage(rawImg) ?? "";
+            if (imgUrl) {
+              const thumb = el("img", "h-14 w-20 shrink-0 rounded-lg border border-line bg-surface object-cover object-top");
+              thumb.src = imgUrl;
+              thumb.alt = "";
+              left.append(thumb);
+            } else {
+              const placeholder = el("span", "grid h-14 w-20 shrink-0 place-items-center rounded-lg border border-line bg-surface text-xs font-bold text-brand");
+              placeholder.textContent = "WEB";
+              left.append(placeholder);
+            }
+          } else if (r.id === "testimonials") {
+            const initial = String(item.name ?? "K").trim().slice(0, 1).toUpperCase() || "K";
+            left.append(
+              el("span", "grid size-11 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-canvas", initial),
+            );
+          }
+
           const info = el("div", "min-w-0 flex-1");
           const primaryText = String(item[r.primary] ?? "");
-          const head = el("p", "font-semibold text-brand-dark", primaryText);
-          const badge = el("span", `ml-2 rounded-full px-2 py-0.5 text-xs font-medium ${item.active ? "bg-green-100 text-green-800" : "bg-slate-200 text-slate-700"}`, item.active ? "Aktif" : "Disembunyikan");
-          head.append(badge);
-          const sum = r.summary(item);
-          info.append(head, el("p", "mt-1 line-clamp-2 text-sm text-ink-soft", sum), el("p", "mt-1 text-xs text-ink-soft", `Urutan ${String(item.order)}`));
-          const buttons = el("div", "flex flex-wrap gap-2");
+          const head = el("div", "flex flex-wrap items-center gap-2");
+          head.append(el("p", "font-bold text-brand-dark", primaryText));
+          head.append(
+            el(
+              "span",
+              `rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                item.active ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-700"
+              }`,
+              item.active ? "Aktif" : "Disembunyikan",
+            ),
+          );
 
+          if (r.id === "services" && typeof item.startingPrice === "number") {
+            head.append(
+              el(
+                "span",
+                "rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-brand-dark",
+                `Rp${item.startingPrice.toLocaleString("id-ID")}`,
+              ),
+            );
+          }
+          if (r.id === "portfolio" && typeof item.demoUrl === "string" && isAllowedAsset(item.demoUrl)) {
+            const demoLink = el(
+              "a",
+              "text-xs font-semibold text-brand hover:underline",
+              "Buka Demo ↗",
+            ) as HTMLAnchorElement;
+            demoLink.href = item.demoUrl;
+            demoLink.target = "_blank";
+            demoLink.rel = "noopener";
+            head.append(demoLink);
+          }
+
+          const sum = r.summary(item);
+          info.append(
+            head,
+            el("p", "mt-1 line-clamp-2 text-sm text-ink-soft", sum),
+            el("p", "mt-1.5 text-[11px] font-medium text-ink-soft/80", `Urutan #${String(item.order)}`),
+          );
+          left.append(info);
+
+          const buttons = el("div", "flex shrink-0 flex-wrap items-center gap-2");
           if (items.length >= 2) {
-            const up = el("button", `${btnGhost} px-3 disabled:opacity-40`, "↑");
+            const up = el("button", `${btnGhost} px-2.5`, "↑");
             up.type = "button";
             up.disabled = idx === 0;
             up.setAttribute("aria-label", "Naikkan urutan");
             up.addEventListener("click", () => { void swapOrder(idx, idx - 1); });
 
-            const down = el("button", `${btnGhost} px-3 disabled:opacity-40`, "↓");
+            const down = el("button", `${btnGhost} px-2.5`, "↓");
             down.type = "button";
             down.disabled = idx === items.length - 1;
             down.setAttribute("aria-label", "Turunkan urutan");
@@ -522,7 +2206,12 @@ import Base from "../../layouts/Base.astro";
 
           const edit = el("button", btnGhost, "Ubah");
           edit.type = "button";
-          edit.addEventListener("click", () => { editing = item; renderForm(); formWrap.scrollIntoView({ behavior: "smooth" }); });
+          edit.addEventListener("click", () => {
+            editing = item;
+            renderForm();
+            setFormOpen(true);
+            formWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
           const toggle = el("button", btnGhost, item.active ? "Sembunyikan" : "Tampilkan");
           toggle.type = "button";
           toggle.addEventListener("click", async () => {
@@ -530,75 +2219,181 @@ import Base from "../../layouts/Base.astro";
               await api(r.endpoint, "PUT", { ...item, active: !item.active });
               notify(item.active ? "Disembunyikan dari situs." : "Ditampilkan di situs.");
               await loadList();
-            } catch (error) { notify(error instanceof Error ? error.message : "Gagal.", true); }
+              void refreshCounts();
+            } catch (error) {
+              notify(error instanceof Error ? error.message : "Gagal mengubah status.", true);
+            }
           });
-          const del = el("button", "min-h-11 rounded-lg border border-red-200 bg-canvas px-4 text-sm font-semibold text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-accent", "Hapus");
+          const del = el(
+            "button",
+            "inline-flex min-h-10 items-center justify-center rounded-xl border border-red-200 bg-canvas px-3.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-accent",
+            "Hapus",
+          );
           del.type = "button";
           del.addEventListener("click", async () => {
             const ok = await confirmDelete(`Hapus "${primaryText}"? Tindakan ini tidak dapat dibatalkan.`);
             if (!ok) return;
             try {
               await api(r.endpoint, "DELETE", { id: item.id });
-              notify("Dihapus.");
-              if (editing?.id === item.id) { editing = null; renderForm(); }
+              notify("Data berhasil dihapus.");
+              if (editing?.id === item.id) {
+                editing = null;
+                setFormOpen(false);
+              }
               await loadList();
-            } catch (error) { notify(error instanceof Error ? error.message : "Gagal menghapus.", true); }
+              void refreshCounts();
+            } catch (error) {
+              notify(error instanceof Error ? error.message : "Gagal menghapus.", true);
+            }
           });
           buttons.append(edit, toggle, del);
-          li.append(info, buttons);
+          li.append(left, buttons);
           ul.append(li);
-          rows.push({ li, text: `${primaryText} ${sum}`.toLowerCase() });
+          currentRows.push({ li, text: `${primaryText} ${sum}`.toLowerCase(), active: item.active === true });
         }
+
         listWrap.append(ul);
+        applyFilters();
       } catch (error) {
         listWrap.replaceChildren(el("p", "text-sm text-red-700", error instanceof Error ? error.message : "Gagal memuat."));
       }
     }
 
-    renderForm();
     await loadList();
   }
 
-  // ---------- Pengaturan ----------
+  // ---------- Pengaturan & Kontak ----------
   async function renderSettings(): Promise<void> {
-    viewEl.replaceChildren(el("h1", "text-2xl font-bold text-brand-dark", "Pengaturan situs"), el("p", "mt-1 text-sm text-ink-soft", "Kolom yang dikosongkan akan memakai teks bawaan situs."));
-    let values: Record<string, unknown> = {};
+    pageTitleEl.textContent = "Pengaturan & Kontak";
+    pageSubtitleEl.textContent = "Atur identitas situs, nomor WhatsApp aktif, dan akun media sosial.";
+    viewEl.replaceChildren(el("p", "text-sm text-ink-soft", "Memuat pengaturan…"));
+
+    let values: Record<string, string> = {};
     try {
-      values = await api<Record<string, unknown>>("/api/admin/settings");
+      values = await api<Record<string, string>>("/api/admin/settings");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Gagal memuat.", true);
     }
-    const form = el("form", "mt-6 grid gap-6");
+
+    viewEl.replaceChildren();
+    const form = el("form", "grid gap-6 pb-8");
     const all: Field[] = [];
+
     for (const group of settingGroups) {
-      const section = el("section", "rounded-2xl border border-line bg-canvas p-5 sm:p-6");
-      section.append(el("h2", "text-lg font-semibold text-brand-dark", group.title));
+      const section = el("section", "rounded-2xl border border-line bg-canvas p-5 shadow-xs sm:p-6");
+      section.append(
+        el("h2", "text-base font-bold text-brand-dark", group.title),
+        el("p", "mt-0.5 border-b border-line/80 pb-3 text-xs text-ink-soft", group.description),
+      );
       const grid = el("div", "mt-4 grid gap-4 md:grid-cols-2");
-      for (const f of group.fields) { grid.append(buildField(f, values[f.key])); all.push(f); }
+      for (const f of group.fields) {
+        grid.append(buildField(f, values[f.key]));
+        all.push(f);
+      }
       section.append(grid);
+
+      if (group.title === "Kontak & WhatsApp") {
+        const waTestBar = el("div", "mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3");
+        const waInfo = el("span", "text-xs font-medium text-emerald-900", "Pratinjau tautan tombol WhatsApp");
+        const waTestLink = el("a", "text-xs font-bold text-emerald-800 hover:underline", "Uji Chat WhatsApp ↗") as HTMLAnchorElement;
+        waTestLink.target = "_blank";
+        waTestLink.rel = "noopener noreferrer";
+        const syncWaPreview = () => {
+          const numNode = form.elements.namedItem("whatsappNumber");
+          const msgNode = form.elements.namedItem("whatsappMessage");
+          const num = numNode instanceof HTMLInputElement ? numNode.value.trim() : "";
+          const msg =
+            (msgNode instanceof HTMLTextAreaElement ? msgNode.value.trim() : "") ||
+            "Halo Wirocode, saya ingin konsultasi mengenai pembuatan website atau solusi digital untuk kebutuhan saya.";
+          if (/^628\d{8,12}$/.test(num)) {
+            waTestLink.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+            waTestLink.classList.remove("hidden");
+            waInfo.textContent = `Aktif mengarah ke +${num}`;
+          } else {
+            waTestLink.removeAttribute("href");
+            waTestLink.classList.add("hidden");
+            waInfo.textContent = num
+              ? "Format nomor belum valid (harus 628xxxxxxxxxx)"
+              : "Belum diisi (menggunakan nomor default situs)";
+          }
+        };
+        waTestBar.append(waInfo, waTestLink);
+        section.append(waTestBar);
+
+        window.setTimeout(() => {
+          const numNode = form.elements.namedItem("whatsappNumber");
+          const msgNode = form.elements.namedItem("whatsappMessage");
+          if (numNode instanceof HTMLInputElement) numNode.addEventListener("input", syncWaPreview);
+          if (msgNode instanceof HTMLTextAreaElement) msgNode.addEventListener("input", syncWaPreview);
+          syncWaPreview();
+        }, 0);
+      }
+
       form.append(section);
     }
-    const submit = el("button", `${btnPrimary} w-fit`, "Simpan pengaturan");
+
+    const submitRow = el("div", "flex justify-end");
+    const submit = el("button", btnPrimary, "Simpan Pengaturan");
     submit.type = "submit";
-    form.append(submit);
+    submitRow.append(submit);
+    form.append(submitRow);
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       submit.disabled = true;
       try {
         await api("/api/admin/settings", "PUT", readForm(form, all));
-        notify("Pengaturan disimpan.");
+        notify("Pengaturan berhasil disimpan.");
       } catch (error) {
         notify(error instanceof Error ? error.message : "Gagal menyimpan.", true);
-      } finally { submit.disabled = false; }
+      } finally {
+        submit.disabled = false;
+      }
     });
     viewEl.append(form);
   }
 
   // ---------- Navigasi ----------
-  const tabs = [
-    { id: "dashboard", title: "Ringkasan" },
-    ...resources.map((r) => ({ id: r.id, title: r.title })),
-    { id: "settings", title: "Pengaturan" },
+  const navTabs: Array<{ id: string; title: string; icon: string; countKey?: string }> = [
+    {
+      id: "dashboard",
+      title: "Ringkasan",
+      icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
+    },
+    {
+      id: "homepage",
+      title: "Kelola Beranda",
+      icon: "M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z",
+    },
+    {
+      id: "sections",
+      title: "Bagian Kustom",
+      icon: "M12 4v16m8-8H4",
+      countKey: "sections",
+    },
+    {
+      id: "services",
+      title: "Layanan",
+      icon: "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+      countKey: "services",
+    },
+    {
+      id: "portfolio",
+      title: "Portofolio",
+      icon: "M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z",
+      countKey: "portfolio",
+    },
+    {
+      id: "testimonials",
+      title: "Testimoni",
+      icon: "M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z",
+      countKey: "testimonials",
+    },
+    {
+      id: "settings",
+      title: "Pengaturan",
+      icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z",
+    },
   ];
 
   function show(id: string): void {
@@ -607,33 +2402,66 @@ import Base from "../../layouts/Base.astro";
     tabsEl.querySelectorAll("button").forEach((b) => {
       const active = b.dataset.tab === id;
       b.setAttribute("aria-current", active ? "page" : "false");
-      b.className = `min-h-11 shrink-0 rounded-lg px-4 text-left text-sm font-semibold ${active ? "bg-canvas text-brand-dark" : "text-canvas/80 hover:bg-canvas/10"}`;
+      b.className = `flex min-h-10 shrink-0 items-center justify-between gap-2 rounded-xl px-3.5 text-left text-sm font-semibold transition-colors ${
+        active ? "bg-canvas text-brand-dark shadow-sm" : "text-blue-100/85 hover:bg-canvas/10 hover:text-canvas"
+      }`;
+      const badge = b.querySelector<HTMLElement>("[data-tab-count]");
+      if (badge) {
+        badge.className = `rounded-full px-2 py-0.5 text-[11px] font-bold ${
+          active ? "bg-brand/10 text-brand" : "bg-canvas/15 text-canvas"
+        }`;
+      }
     });
     const resource = resources.find((r) => r.id === id);
-    const run = resource ? renderResource(resource) : id === "settings" ? renderSettings() : renderDashboard();
+    const run = resource
+      ? renderResource(resource)
+      : id === "homepage"
+        ? renderHomepage()
+        : id === "sections"
+          ? renderCustomSections()
+          : id === "settings"
+            ? renderSettings()
+            : renderDashboard();
     run.catch((error) => notify(error instanceof Error ? error.message : "Terjadi kesalahan.", true));
   }
 
-  for (const tab of tabs) {
-    const button = el("button", "", tab.title);
+  for (const tab of navTabs) {
+    const button = el("button");
     button.type = "button";
     button.dataset.tab = tab.id;
+    const left = el("span", "flex items-center gap-2.5");
+    left.append(svgIcon(tab.icon, "size-4 shrink-0"), el("span", "", tab.title));
+    button.append(left);
+    if (tab.countKey) {
+      const countBadge = el("span", "", "0");
+      countBadge.dataset.tabCount = tab.countKey;
+      countBadges.set(tab.countKey, countBadge);
+      button.append(countBadge);
+    }
     button.addEventListener("click", () => show(tab.id));
     tabsEl.append(button);
   }
-  show(tabs.some((t) => `#${t.id}` === location.hash) ? location.hash.slice(1) : "dashboard");
 
-  const logoutBtn = document.querySelector<HTMLButtonElement>("#logout-btn");
-  logoutBtn?.addEventListener("click", async () => {
-    logoutBtn.disabled = true;
-    try {
-      await fetch("/api/admin/logout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
-      });
-    } finally {
-      location.href = "/admin/login";
-    }
+  document.querySelector("[data-nav-home]")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    show("dashboard");
+  });
+
+  void refreshCounts();
+  show(navTabs.some((t) => `#${t.id}` === location.hash) ? location.hash.slice(1) : "dashboard");
+
+  document.querySelectorAll<HTMLButtonElement>("[data-logout]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      try {
+        await fetch("/api/admin/logout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        });
+      } finally {
+        location.href = "/admin/login";
+      }
+    });
   });
 </script>

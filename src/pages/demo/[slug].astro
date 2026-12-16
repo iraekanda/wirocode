@@ -1,29 +1,27 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { demos, type Demo } from "../../data/demos";
-import Konstruksi from "../../components/demos/Konstruksi.astro";
-import Desa from "../../components/demos/Desa.astro";
-import Kopi from "../../components/demos/Kopi.astro";
-import Travel from "../../components/demos/Travel.astro";
+import { portfolioDemos, type PortfolioDemo } from "../../portfolio";
 
 export function getStaticPaths() {
-  return demos.map((demo, index) => ({
+  return portfolioDemos.map((demo, index) => ({
     params: { slug: demo.slug },
     props: {
       demo,
       index,
-      prev: demos[(index - 1 + demos.length) % demos.length],
-      next: demos[(index + 1) % demos.length],
+      prev: portfolioDemos[(index - 1 + portfolioDemos.length) % portfolioDemos.length],
+      next: portfolioDemos[(index + 1) % portfolioDemos.length],
     },
   }));
 }
 
 const { demo, index, prev, next } = Astro.props as {
-  demo: Demo;
+  demo: PortfolioDemo;
   index: number;
-  prev: Demo;
-  next: Demo;
+  prev: PortfolioDemo;
+  next: PortfolioDemo;
 };
+
+const DemoComponent = demo.Component;
 ---
 
 <Base title={`${demo.brand} — Demo Wirocode`}>
@@ -33,20 +31,20 @@ const { demo, index, prev, next } = Astro.props as {
     }
   </script>
   <div class="demo-topbar sticky top-0 z-[100] border-b border-white/10 bg-[#0b1437]/90 text-white backdrop-blur">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 text-xs sm:text-sm">
-      <a class="inline-flex min-h-9 items-center font-semibold hover:underline" href="/#portofolio">← Portofolio</a>
-      <span class="hidden text-white/70 sm:inline">Demo {index + 1}/{demos.length} · contoh karya Wirocode</span>
-      <span class="flex gap-2">
-        <a class="inline-flex min-h-9 items-center rounded-full border border-white/30 px-3 font-semibold hover:bg-white/10" href={`/demo/${prev.slug}/`}>←</a>
-        <a class="inline-flex min-h-9 items-center rounded-full bg-white px-4 font-semibold text-[#0b1437] hover:bg-slate-200" href={`/demo/${next.slug}/`}>Demo berikutnya →</a>
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm">
+      <a class="inline-flex min-h-9 shrink-0 items-center font-semibold hover:underline" href="/#portofolio">← Portofolio</a>
+      <span class="hidden text-white/70 md:inline">Demo {index + 1}/{portfolioDemos.length} · contoh karya Wirocode</span>
+      <span class="flex shrink-0 gap-1.5 sm:gap-2">
+        <a class="inline-flex min-h-9 items-center rounded-full border border-white/30 px-3 font-semibold hover:bg-white/10" href={`/demo/${prev.slug}/`} aria-label="Demo sebelumnya">←</a>
+        <a class="inline-flex min-h-9 items-center rounded-full bg-white px-3.5 font-semibold text-[#0b1437] hover:bg-slate-200 sm:px-4" href={`/demo/${next.slug}/`}>
+          <span class="sm:hidden">Berikutnya →</span>
+          <span class="hidden sm:inline">Demo berikutnya →</span>
+        </a>
       </span>
     </div>
   </div>
 
-  {demo.slug === "nusantara-konstruksi" && <Konstruksi />}
-  {demo.slug === "desa-sebidai" && <Desa />}
-  {demo.slug === "kopi-senja" && <Kopi />}
-  {demo.slug === "borneo-explore" && <Travel />}
+  <DemoComponent />
 
   <dialog
     id="demo-cta-dialog"

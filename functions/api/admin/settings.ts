@@ -1,5 +1,5 @@
 import { requireAdmin } from "../../_lib/admin-auth";
-import { json, loadSettings, readBody, settingFields, validateSettings } from "../../_lib/cms";
+import { json, loadSettings, readBody, validateSettings } from "../../_lib/cms";
 import { requireSameOriginJson } from "../../_lib/request-guard";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
@@ -20,16 +20,18 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
   if (guard) return guard;
   const body = await readBody(request);
   if (!body) return json({ error: "Format data tidak valid." }, 400);
-  const parsed = validateSettings(body);
+  const parsed = validateSettings(body, { partial: true });
   if (!parsed.ok) return json({ error: parsed.error }, 400);
+  const entries = Object.entries(parsed.value);
+  if (entries.length === 0) return json({ ok: true });
   const now = new Date().toISOString();
   try {
     await env.DB.batch(
-      settingFields.map(([key]) =>
+      entries.map(([key, value]) =>
         env.DB.prepare(
           `INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
-        ).bind(key, parsed.value[key] ?? "", now),
+        ).bind(key, value, now),
       ),
     );
     return json({ ok: true });

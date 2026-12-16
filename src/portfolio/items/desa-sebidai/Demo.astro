@@ -1,4 +1,4 @@
----
+﻿---
 const tiles = [
   { icon: "fa-file-signature", title: "Surat Menyurat", desc: "Ajukan surat keterangan & domisili secara daring." },
   { icon: "fa-users", title: "Data Penduduk", desc: "Ringkasan statistik demografi warga yang terbarui." },
@@ -18,7 +18,7 @@ const news = [
     category: "Pemerintahan",
     title: "Musyawarah Perencanaan Pembangunan 2026",
     summary: "Warga dan perangkat desa menyepakati prioritas jalan tani, sanitasi lingkungan, dan dukungan UMKM.",
-    image: "/demo-assets/desa-community.webp",
+    image: "/portfolio/desa-sebidai/community.webp",
     alt: "Balai desa modern dengan arsitektur kayu dan taman tropis",
   },
   {
@@ -26,7 +26,7 @@ const news = [
     category: "Potensi Desa",
     title: "Pengembangan Ekowisata Sungai & Kebun",
     summary: "Jalur wisata kayu ramah lingkungan resmi dibuka untuk mendukung pendapatan kelompok sadar wisata.",
-    image: "/demo-assets/desa-ecotourism.webp",
+    image: "/portfolio/desa-sebidai/ecotourism.webp",
     alt: "Jalur wisata kayu di tepi sungai jernih dan hutan hijau desa",
   },
 ];
@@ -53,13 +53,20 @@ const news = [
           Layanan Warga
         </button>
       </nav>
+      <button
+        type="button"
+        data-demo-cta="Layanan Warga"
+        class="cursor-pointer rounded-full bg-white px-4 py-2 text-xs font-bold text-emerald-950 transition hover:bg-emerald-50 md:hidden"
+      >
+        Layanan
+      </button>
     </div>
   </header>
 
   <!-- Full-bleed Landscape Hero -->
-  <section id="beranda-desa" class="relative isolate overflow-hidden pb-32 pt-16 text-white sm:pb-36 sm:pt-24">
+  <section id="beranda-desa" class="relative isolate overflow-hidden pb-24 pt-12 text-white sm:pb-36 sm:pt-24">
     <img
-      src="/demo-assets/desa-hero.webp"
+      src="/portfolio/desa-sebidai/hero.webp"
       alt="Pemandangan pagi desa tropis di Kalimantan dengan sungai tenang dan perbukitan hijau"
       class="absolute inset-0 -z-20 size-full object-cover"
     />
@@ -72,7 +79,7 @@ const news = [
           Portal Resmi Pemerintah Desa Sebidai Mandiri
         </p>
 
-        <h1 class="reveal mt-6 text-balance text-4xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[3.35rem]" style="--d:80ms">
+        <h1 class="reveal mt-5 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.02em] sm:mt-6 sm:text-5xl lg:text-[3.35rem]" style="--d:80ms">
           Transparansi Informasi &amp; Kemajuan Potensi Desa.
         </h1>
 
@@ -159,7 +166,7 @@ const news = [
       <article class="reveal group overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm lg:col-span-7">
         <div class="relative overflow-hidden">
           <img
-            src="/demo-assets/desa-ecotourism.webp"
+            src="/portfolio/desa-sebidai/ecotourism.webp"
             alt="Potensi ekowisata sungai dan hutan hijau Desa Sebidai Mandiri"
             loading="lazy"
             class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-105"

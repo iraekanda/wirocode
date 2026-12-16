@@ -1,0 +1,28 @@
+---
+interface Props {
+  name: string;
+  variant?: "light" | "brand";
+  className?: string;
+}
+
+const { name, variant = "light", className = "text-xl" } = Astro.props;
+
+const trimmed = name.trim();
+const hasCodeSuffix =
+  trimmed.length > 4 && trimmed.toLowerCase().endsWith("code");
+const lead = hasCodeSuffix ? trimmed.slice(0, -4) : trimmed;
+const suffix = hasCodeSuffix ? trimmed.slice(-4) : "";
+
+const primaryClass =
+  variant === "brand"
+    ? "font-extrabold text-[#1E3A8A]"
+    : "font-extrabold text-canvas";
+const secondaryClass =
+  variant === "brand"
+    ? "font-semibold text-[#3B82F6]"
+    : "font-semibold text-[#93C5FD]";
+---
+
+<span class:list={["tracking-[-0.025em]", className]}>
+  <span data-cms="siteName" data-cms-wordmark={variant}><span class={primaryClass}>{lead}</span>{suffix && <span class={secondaryClass}>{suffix}</span>}</span><span class={primaryClass}>.</span>
+</span>

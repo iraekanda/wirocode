@@ -1,0 +1,41 @@
+---
+import { getGeneralConsultationWhatsAppUrl } from "../lib/whatsapp";
+
+const whatsappUrl = getGeneralConsultationWhatsAppUrl();
+---
+
+<a
+  data-wa-link
+  href={whatsappUrl ?? "#kontak"}
+  target={whatsappUrl ? "_blank" : undefined}
+  rel={whatsappUrl ? "noopener noreferrer" : undefined}
+  aria-label="Konsultasi via WhatsApp"
+  title="Konsultasi via WhatsApp"
+  class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center rounded-2xl drop-shadow-[0_10px_20px_rgba(15,23,42,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:drop-shadow-[0_14px_26px_rgba(37,211,102,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:bottom-6 sm:right-6"
+>
+  <svg
+    class="size-13 sm:size-14"
+    viewBox="1.5 1.5 21 21"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="floating-wa-green" x1="12" y1="3.5" x2="12" y2="20.5" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#57F073" />
+        <stop offset="100%" stop-color="#1EB33A" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M12.031 2C6.51 2 2.018 6.492 2.018 12.013c0 1.763.46 3.485 1.334 5.004L2 22l5.118-1.342a9.97 9.97 0 0 0 4.913 1.292h.004c5.52 0 10.013-4.492 10.013-10.013C22.048 6.492 17.552 2 12.031 2Z"
+      fill="#FFFFFF"
+    />
+    <path
+      d="M12.031 20.268h-.003a8.31 8.31 0 0 1-4.236-1.158l-.304-.18-3.037.796.811-2.961-.198-.315a8.282 8.282 0 0 1-1.273-4.437c0-4.576 3.723-8.299 8.302-8.299 2.217 0 4.301.864 5.868 2.432a8.248 8.248 0 0 1 2.431 5.87c-.002 4.577-3.725 8.252-8.361 8.252Z"
+      fill="url(#floating-wa-green)"
+    />
+    <path
+      d="M16.583 14.052c-.25-.125-1.476-.728-1.705-.812-.229-.083-.395-.125-.562.125-.166.25-.645.812-.791.979-.146.166-.291.187-.541.062-.25-.125-1.055-.389-2.01-1.24-.743-.662-1.245-1.48-1.391-1.73-.146-.25-.016-.385.109-.51.112-.112.25-.291.375-.437.125-.146.166-.25.25-.416.083-.166.042-.312-.021-.437-.062-.125-.562-1.353-.77-1.853-.203-.487-.409-.421-.562-.429l-.479-.008c-.166 0-.437.062-.666.312-.229.25-.874.854-.874 2.082 0 1.228.895 2.415 1.02 2.581.125.166 1.762 2.69 4.268 3.772.596.257 1.062.411 1.425.526.599.19 1.144.163 1.575.099.48-.072 1.476-.604 1.684-1.187.208-.583.208-1.083.146-1.187-.062-.104-.229-.166-.479-.291Z"
+      fill="#FFFFFF"
+    />
+  </svg>
+</a>

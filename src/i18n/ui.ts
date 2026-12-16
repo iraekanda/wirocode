@@ -1,12 +1,13 @@
 export const ui = {
   nav: {
+    home: "Home",
     services: "Layanan",
     portfolio: "Portofolio",
     about: "Tentang",
     menu: "Menu",
   },
   actions: {
-    exploreServices: "Jelajahi layanan",
+    exploreServices: "Jelajahi Layanan",
     viewPortfolio: "Lihat portofolio",
     viewProject: "Lihat proyek",
     aboutWirocode: "Tentang Wirocode",

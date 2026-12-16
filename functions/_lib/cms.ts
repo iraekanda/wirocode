@@ -181,11 +181,43 @@ export const settingFields = [
   ["whatsappMessage", 300, "Pesan WhatsApp default"],
   ["email", 120, "Email"],
   ["address", 300, "Alamat"],
+  ["heroBadge", 80, "Badge hero"],
   ["heroTitle", 120, "Judul hero"],
   ["heroDescription", 300, "Deskripsi hero"],
+  ["heroPrimaryCta", 40, "Tombol utama hero"],
+  ["heroSecondaryCta", 40, "Tombol sekunder hero"],
+  ["trustBarTitle", 60, "Judul standar pengembangan"],
+  ["trustBarItems", 250, "Poin standar pengembangan"],
+  ["servicesEyebrow", 60, "Label atas layanan"],
+  ["servicesTitle", 120, "Judul layanan"],
+  ["servicesDescription", 300, "Deskripsi layanan"],
+  ["portfolioEyebrow", 60, "Label atas portofolio"],
+  ["portfolioTitle", 120, "Judul portofolio"],
+  ["portfolioDescription", 300, "Deskripsi portofolio"],
+  ["aboutEyebrow", 60, "Label atas tentang"],
   ["aboutTitle", 160, "Judul tentang"],
   ["aboutDescription", 800, "Deskripsi tentang"],
+  ["aboutProcessEyebrow", 60, "Label atas cara kerja"],
+  ["aboutProcessTitle", 80, "Judul cara kerja"],
+  ["aboutFeaturesJson", 8000, "Daftar keunggulan"],
+  ["aboutStepsJson", 8000, "Daftar langkah kerja"],
+  ["testimonialsEyebrow", 60, "Label atas testimoni"],
+  ["testimonialsTitle", 120, "Judul testimoni"],
+  ["ctaBadge", 60, "Badge CTA akhir"],
+  ["ctaTitle", 160, "Judul CTA akhir"],
+  ["ctaDescription", 320, "Deskripsi CTA akhir"],
+  ["ctaButtonLabel", 50, "Label tombol CTA akhir"],
   ["footerDescription", 200, "Deskripsi footer"],
+  ["footerContactTitle", 60, "Judul kontak footer"],
+  ["footerContactDescription", 240, "Deskripsi kontak footer"],
+  ["footerSolutionsJson", 4000, "Daftar solusi footer"],
+  ["customSectionsJson", 20000, "Bagian kustom beranda"],
+  ["sectionOrderJson", 1000, "Urutan bagian beranda"],
+  ["showTrustBar", 1, "Tampilkan bar standar pengembangan"],
+  ["showServices", 1, "Tampilkan bagian layanan"],
+  ["showPortfolio", 1, "Tampilkan bagian portofolio"],
+  ["showAbout", 1, "Tampilkan bagian tentang"],
+  ["showCtaBanner", 1, "Tampilkan banner CTA"],
   ["instagram", 300, "Instagram"],
   ["facebook", 300, "Facebook"],
   ["linkedin", 300, "LinkedIn"],
@@ -195,15 +227,132 @@ export const settingFields = [
 
 export type SettingKey = (typeof settingFields)[number][0];
 const urlSettings = new Set(["instagram", "facebook", "linkedin", "tiktok", "youtube"]);
+const visibilitySettings = new Set([
+  "showTrustBar",
+  "showServices",
+  "showPortfolio",
+  "showAbout",
+  "showCtaBanner",
+]);
+
+const validThemes = new Set(["light", "tint", "warm", "brand"]);
+
+function isSafeHref(href: string): boolean {
+  const trimmed = href.trim();
+  if (!trimmed) return false;
+  if (/^#[a-z0-9-]+$/i.test(trimmed)) return true;
+  if (/^\/(?!\/)[\w\-./#?=&%]*$/.test(trimmed)) return true;
+  return isHttpUrl(trimmed);
+}
+
+function validateJsonSetting(key: string, text: string, label: string): string | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return `${label} bukan JSON yang valid.`;
+  }
+  if (!Array.isArray(parsed)) {
+    return `${label} harus berupa daftar array.`;
+  }
+
+  if (key === "sectionOrderJson") {
+    if (parsed.length > 20) return `${label} maksimal 20 bagian.`;
+    for (const entry of parsed) {
+      if (typeof entry !== "string" || !/^[a-z0-9-]+$/i.test(entry) || entry.length > 60) {
+        return `Urutan bagian memuat ID yang tidak valid.`;
+      }
+    }
+    return null;
+  }
+
+  if (key === "aboutFeaturesJson" || key === "aboutStepsJson") {
+    if (parsed.length > 8) return `${label} maksimal 8 item.`;
+    for (const entry of parsed) {
+      if (typeof entry !== "object" || entry === null) return `Format item ${label.toLowerCase()} tidak valid.`;
+      const obj = entry as Record<string, unknown>;
+      const title = typeof obj.title === "string" ? obj.title.trim() : "";
+      const description = typeof obj.description === "string" ? obj.description.trim() : "";
+      if (!title || title.length > 80) return `Judul pada ${label.toLowerCase()} wajib diisi (maks. 80 karakter).`;
+      if (!description || description.length > 240) return `Deskripsi pada ${label.toLowerCase()} wajib diisi (maks. 240 karakter).`;
+      if (key === "aboutFeaturesJson" && obj.icon !== undefined && (typeof obj.icon !== "string" || obj.icon.length > 30)) {
+        return `Ikon keunggulan tidak valid.`;
+      }
+    }
+    return null;
+  }
+
+  if (key === "footerSolutionsJson") {
+    if (parsed.length > 10) return `${label} maksimal 10 tautan.`;
+    for (const entry of parsed) {
+      if (typeof entry !== "object" || entry === null) return `Format tautan footer tidak valid.`;
+      const obj = entry as Record<string, unknown>;
+      const itemLabel = typeof obj.label === "string" ? obj.label.trim() : "";
+      const href = typeof obj.href === "string" ? obj.href.trim() : "";
+      if (!itemLabel || itemLabel.length > 80) return `Label solusi footer wajib diisi (maks. 80 karakter).`;
+      if (!href || href.length > 200 || !isSafeHref(href)) return `Tautan solusi footer "${itemLabel}" tidak valid.`;
+    }
+    return null;
+  }
+
+  if (key === "customSectionsJson") {
+    if (parsed.length > 8) return `${label} maksimal 8 bagian kustom.`;
+    for (const entry of parsed) {
+      if (typeof entry !== "object" || entry === null) return `Format bagian kustom tidak valid.`;
+      const obj = entry as Record<string, unknown>;
+      const id = typeof obj.id === "string" ? obj.id.trim() : "";
+      const title = typeof obj.title === "string" ? obj.title.trim() : "";
+      const theme = typeof obj.theme === "string" ? obj.theme.trim() : "light";
+      if (!id || id.length > 40 || !/^[a-z0-9-]+$/i.test(id)) return `ID bagian kustom hanya boleh huruf kecil, angka, dan tanda hubung.`;
+      if (!title || title.length > 120) return `Judul bagian kustom wajib diisi (maks. 120 karakter).`;
+      if (typeof obj.eyebrow === "string" && obj.eyebrow.trim().length > 60) return `Label atas bagian kustom maksimal 60 karakter.`;
+      if (typeof obj.description === "string" && obj.description.trim().length > 400) return `Deskripsi bagian kustom maksimal 400 karakter.`;
+      if (typeof obj.navLabel === "string" && obj.navLabel.trim().length > 30) return `Label menu navbar maksimal 30 karakter.`;
+      if (!validThemes.has(theme)) return `Tema warna bagian kustom tidak valid.`;
+      if (obj.items !== undefined) {
+        if (!Array.isArray(obj.items) || obj.items.length > 12) return `Kartu per bagian kustom maksimal 12 item.`;
+        for (const card of obj.items) {
+          if (typeof card !== "object" || card === null) return `Format kartu bagian kustom tidak valid.`;
+          const cObj = card as Record<string, unknown>;
+          const cTitle = typeof cObj.title === "string" ? cObj.title.trim() : "";
+          const cDesc = typeof cObj.description === "string" ? cObj.description.trim() : "";
+          const cMeta = typeof cObj.meta === "string" ? cObj.meta.trim() : "";
+          if ((!cTitle && !cDesc) || cTitle.length > 100 || cDesc.length > 300 || cMeta.length > 60) {
+            return `Isi kartu bagian kustom tidak valid atau melebihi batas karakter.`;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  return null;
+}
 
 export function validateSettings(
   body: Record<string, unknown>,
+  options: { partial?: boolean } = {},
 ): { ok: true; value: Record<string, string> } | { ok: false; error: string } {
   const value: Record<string, string> = {};
   for (const [key, max, label] of settingFields) {
+    if (options.partial && !(key in body)) continue;
     const raw = body[key];
-    const text = typeof raw === "string" ? raw.trim() : "";
+    const text =
+      typeof raw === "boolean" && visibilitySettings.has(key)
+        ? raw
+          ? "1"
+          : "0"
+        : typeof raw === "string"
+          ? raw.trim()
+          : "";
     if (text.length > max) return { ok: false, error: `${label} maksimal ${max} karakter.` };
+    if (visibilitySettings.has(key) && text !== "" && text !== "0" && text !== "1") {
+      return { ok: false, error: `${label} tidak valid.` };
+    }
+    if (key.endsWith("Json") && text) {
+      const jsonErr = validateJsonSetting(key, text, label);
+      if (jsonErr) return { ok: false, error: jsonErr };
+    }
     if (key === "whatsappNumber" && text && !/^628\d{8,12}$/.test(text)) {
       return { ok: false, error: "Nomor WhatsApp harus berformat 628xxxxxxxxxx (tanpa + atau spasi)." };
     }

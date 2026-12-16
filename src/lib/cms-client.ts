@@ -1,3 +1,15 @@
+import {
+  parseAboutFeatures,
+  parseAboutSteps,
+  parseCustomSections,
+  parseFooterSolutions,
+  parseSectionOrder,
+  parseTrustBarItems,
+  safeSectionHref,
+  type CustomSection,
+  type FeatureIconId,
+} from "./homepage-defaults";
+
 export type PublicSettings = Record<string, string>;
 
 const socialLabels: Record<string, string> = {
@@ -17,13 +29,6 @@ function safeHttpUrl(value: string): string | null {
   }
 }
 
-function safeAssetUrl(value: string): string | null {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
-  return safeHttpUrl(trimmed);
-}
-
 export async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url} gagal dimuat (${response.status}).`);
@@ -41,14 +46,448 @@ export async function applySettings(): Promise<PublicSettings> {
   }
 
   document.querySelectorAll<HTMLElement>("[data-cms]").forEach((node) => {
-    const value = settings[node.dataset.cms ?? ""];
-    if (value) node.textContent = value;
+    const key = node.dataset.cms ?? "";
+    const value = settings[key];
+    if (!value) return;
+    if (key === "siteName" && node.hasAttribute("data-cms-wordmark")) {
+      const variant = node.dataset.cmsWordmark === "brand" ? "brand" : "light";
+      const primaryClass =
+        variant === "brand"
+          ? "font-extrabold text-[#1E3A8A]"
+          : "font-extrabold text-canvas";
+      const secondaryClass =
+        variant === "brand"
+          ? "font-semibold text-[#3B82F6]"
+          : "font-semibold text-[#93C5FD]";
+      const trimmed = value.trim();
+      if (trimmed.length > 4 && trimmed.toLowerCase().endsWith("code")) {
+        const leadSpan = document.createElement("span");
+        leadSpan.className = primaryClass;
+        leadSpan.textContent = trimmed.slice(0, -4);
+        const suffixSpan = document.createElement("span");
+        suffixSpan.className = secondaryClass;
+        suffixSpan.textContent = trimmed.slice(-4);
+        node.replaceChildren(leadSpan, suffixSpan);
+        return;
+      }
+      const leadSpan = document.createElement("span");
+      leadSpan.className = primaryClass;
+      leadSpan.textContent = trimmed;
+      node.replaceChildren(leadSpan);
+      return;
+    }
+    if (key === "heroTitle") {
+      const words = value.trim().split(/\s+/);
+      if (words.length > 2) {
+        const highlight = document.createElement("span");
+        highlight.className = "text-brand";
+        highlight.textContent = words.slice(-2).join(" ");
+        node.replaceChildren(
+          document.createTextNode(`${words.slice(0, -2).join(" ")} `),
+          highlight,
+        );
+        return;
+      }
+    }
+    node.textContent = value;
   });
 
   if (settings.siteDescription) {
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", settings.siteDescription);
+  }
+
+  const trustBarContainer = document.querySelector<HTMLElement>("#trust-bar-items");
+  const trustBarLabels = parseTrustBarItems(settings.trustBarItems);
+  if (trustBarContainer && trustBarLabels) {
+    const svgNs = "http://www.w3.org/2000/svg";
+    const nodes = trustBarLabels.map((label) => {
+      const row = document.createElement("div");
+      row.className = "flex items-center gap-2";
+      const svg = document.createElementNS(svgNs, "svg");
+      svg.setAttribute("class", "size-4 shrink-0 text-brand");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2.2");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS(svgNs, "path");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      path.setAttribute("d", "M5 13l4 4L19 7");
+      svg.append(path);
+      const span = document.createElement("span");
+      span.textContent = label;
+      row.append(svg, span);
+      return row;
+    });
+    trustBarContainer.replaceChildren(...nodes);
+  }
+
+  const parsedFeatures = parseAboutFeatures(settings.aboutFeaturesJson);
+  const featuresBox = document.querySelector<HTMLElement>("#about-features-box");
+  const featuresList = document.querySelector<HTMLElement>("#about-features-list");
+  if (parsedFeatures && featuresList) {
+    if (featuresBox) featuresBox.hidden = parsedFeatures.length === 0;
+    const tones = [
+      {
+        badge: "border-sky-200/80 bg-gradient-to-br from-sky-50 to-blue-100/70 text-brand group-hover:bg-none group-hover:border-brand group-hover:bg-brand group-hover:text-canvas",
+        num: "text-brand/60",
+      },
+      {
+        badge: "border-teal-200/80 bg-gradient-to-br from-teal-50 to-emerald-100/70 text-teal-700 group-hover:bg-none group-hover:border-teal-600 group-hover:bg-teal-600 group-hover:text-canvas",
+        num: "text-teal-700/60",
+      },
+      {
+        badge: "border-amber-200/80 bg-gradient-to-br from-amber-50 to-orange-100/70 text-amber-700 group-hover:bg-none group-hover:border-amber-600 group-hover:bg-amber-600 group-hover:text-canvas",
+        num: "text-amber-700/60",
+      },
+      {
+        badge: "border-indigo-200/80 bg-gradient-to-br from-indigo-50 to-violet-100/70 text-indigo-700 group-hover:bg-none group-hover:border-indigo-600 group-hover:bg-indigo-600 group-hover:text-canvas",
+        num: "text-indigo-700/60",
+      },
+    ];
+    const featureIconSvg = (iconId: FeatureIconId): SVGSVGElement => {
+      const svgNs = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNs, "svg");
+      svg.setAttribute("class", "size-5");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.7");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      const addPath = (d: string) => {
+        const p = document.createElementNS(svgNs, "path");
+        p.setAttribute("d", d);
+        svg.append(p);
+      };
+      if (iconId === "devices") {
+        const rect = document.createElementNS(svgNs, "rect");
+        rect.setAttribute("x", "3");
+        rect.setAttribute("y", "4");
+        rect.setAttribute("width", "18");
+        rect.setAttribute("height", "13");
+        rect.setAttribute("rx", "2");
+        svg.append(rect);
+        addPath("M8 21h8m-4-4v4");
+      } else if (iconId === "target") {
+        for (const r of ["8", "3"]) {
+          const c = document.createElementNS(svgNs, "circle");
+          c.setAttribute("cx", "12");
+          c.setAttribute("cy", "12");
+          c.setAttribute("r", r);
+          svg.append(c);
+        }
+        addPath("m14.5 9.5 5-5m-4 0h4v4");
+      } else if (iconId === "manage") {
+        addPath("M4 6h16M4 12h16M4 18h16");
+        for (const [cx, cy] of [["8", "6"], ["15", "12"], ["10", "18"]]) {
+          const c = document.createElementNS(svgNs, "circle");
+          c.setAttribute("cx", cx);
+          c.setAttribute("cy", cy);
+          c.setAttribute("r", "1.5");
+          svg.append(c);
+        }
+      } else if (iconId === "bolt") {
+        addPath("M13 2L4 14h7l-1 8 9-12h-7l1-8Z");
+      } else if (iconId === "shield") {
+        addPath("M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z");
+        addPath("m9.5 12 1.8 1.8 3.5-3.6");
+      } else {
+        addPath("M20 11.5a8 8 0 0 1-8 8 8.8 8.8 0 0 1-4-.9L4 20l1.4-3.5a8 8 0 1 1 14.6-5Z");
+        addPath("M8.5 9.5c.5 2.5 2 4 4.5 5");
+      }
+      return svg;
+    };
+
+    const cards = parsedFeatures.map((feature, idx) => {
+      const tone = tones[idx % tones.length]!;
+      const article = document.createElement("article");
+      article.className =
+        "group rounded-2xl border border-stone-200/90 bg-canvas p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg sm:p-6";
+      const top = document.createElement("div");
+      top.className = "flex items-center justify-between gap-2";
+      const badge = document.createElement("span");
+      badge.className = `grid size-11 place-items-center rounded-xl border transition-all duration-300 group-hover:scale-105 ${tone.badge}`;
+      badge.setAttribute("aria-hidden", "true");
+      badge.append(featureIconSvg(feature.icon));
+      const num = document.createElement("span");
+      num.className = `font-mono text-xs font-bold ${tone.num}`;
+      num.textContent = String(idx + 1).padStart(2, "0");
+      top.append(badge, num);
+
+      const h3 = document.createElement("h3");
+      h3.className = "mt-4 text-base font-bold leading-snug tracking-[-0.01em] text-brand-dark";
+      h3.textContent = feature.title;
+      const p = document.createElement("p");
+      p.className = "mt-2 text-sm leading-relaxed text-ink-soft";
+      p.textContent = feature.description;
+      article.append(top, h3, p);
+      return article;
+    });
+    featuresList.replaceChildren(...cards);
+  }
+
+  const parsedSteps = parseAboutSteps(settings.aboutStepsJson);
+  const stepsWrap = document.querySelector<HTMLElement>("#about-steps-wrap");
+  const stepsList = document.querySelector<HTMLElement>("#about-steps-list");
+  if (parsedSteps && stepsList) {
+    if (stepsWrap) stepsWrap.hidden = parsedSteps.length === 0;
+    const stepTones = [
+      "border-sky-200 bg-sky-50 text-brand group-hover:border-brand group-hover:bg-brand group-hover:text-canvas",
+      "border-teal-200 bg-teal-50 text-teal-700 group-hover:border-teal-600 group-hover:bg-teal-600 group-hover:text-canvas",
+      "border-amber-200 bg-amber-50 text-amber-700 group-hover:border-amber-600 group-hover:bg-amber-600 group-hover:text-canvas",
+      "border-indigo-200 bg-indigo-50 text-indigo-700 group-hover:border-indigo-600 group-hover:bg-indigo-600 group-hover:text-canvas",
+    ];
+    const lgColsClass =
+      parsedSteps.length <= 1
+        ? "lg:grid-cols-1 max-w-md mx-auto"
+        : parsedSteps.length === 2
+          ? "lg:grid-cols-2"
+          : parsedSteps.length === 3
+            ? "lg:grid-cols-3"
+            : "lg:grid-cols-4";
+    stepsList.className = `relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 ${lgColsClass}`;
+
+    const stepNodes: HTMLElement[] = [];
+    if (parsedSteps.length >= 2) {
+      const line = document.createElement("div");
+      line.className =
+        "absolute left-[12.5%] right-[12.5%] top-11 hidden h-px bg-gradient-to-r from-sky-400/40 via-teal-400/50 via-amber-400/50 to-indigo-400/40 lg:block";
+      line.setAttribute("aria-hidden", "true");
+      stepNodes.push(line);
+    }
+    parsedSteps.forEach((step, idx) => {
+      const article = document.createElement("article");
+      article.className =
+        "group relative z-10 flex flex-col items-center rounded-2xl border border-stone-200/90 bg-canvas p-5 text-center shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-md sm:p-6";
+      const badge = document.createElement("span");
+      badge.className = `grid size-11 place-items-center rounded-full border text-sm font-bold tracking-wide shadow-xs transition-colors duration-300 ${stepTones[idx % stepTones.length]!}`;
+      badge.textContent = String(idx + 1).padStart(2, "0");
+      const h4 = document.createElement("h4");
+      h4.className = "mt-4 text-base font-bold leading-snug text-brand-dark";
+      h4.textContent = step.title;
+      const p = document.createElement("p");
+      p.className = "mt-2 text-sm leading-relaxed text-ink-soft";
+      p.textContent = step.description;
+      article.append(badge, h4, p);
+      stepNodes.push(article);
+    });
+    stepsList.replaceChildren(...stepNodes);
+  }
+
+  const parsedSolutions = parseFooterSolutions(settings.footerSolutionsJson);
+  const footerSolutionsEl = document.querySelector<HTMLElement>("#footer-solutions");
+  if (parsedSolutions && footerSolutionsEl) {
+    const items = parsedSolutions.map((sol) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.className = "transition-colors hover:text-canvas";
+      a.href = safeSectionHref(sol.href) ?? "#portofolio";
+      a.textContent = sol.label;
+      if (a.href.startsWith("http")) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      li.append(a);
+      return li;
+    });
+    footerSolutionsEl.replaceChildren(...items);
+  }
+
+  const mainEl = document.querySelector<HTMLElement>("#main-content");
+  if (mainEl) {
+    mainEl.querySelectorAll("[data-cms-custom-section]").forEach((n) => n.remove());
+    document.querySelectorAll("[data-cms-custom-nav]").forEach((n) => n.remove());
+
+    const customSections = parseCustomSections(settings.customSectionsJson).filter(
+      (s) => s.active,
+    );
+    const desktopNav = document.querySelector<HTMLElement>('header nav[aria-label="Navigasi utama"]');
+    const mobileNavList = document.querySelector<HTMLElement>("#mobile-nav-menu > div");
+    const mobileNavPopover = document.querySelector<HTMLElement>("#mobile-nav-menu");
+    const footerNav = document.querySelector<HTMLElement>("#footer-nav");
+
+    const buildCustomSection = (sec: CustomSection): HTMLElement => {
+      const isBrand = sec.theme === "brand";
+      const sectionBg =
+        sec.theme === "tint"
+          ? "border-b border-line/70 bg-[#F4F7FB]"
+          : sec.theme === "warm"
+            ? "border-b border-stone-200/80 bg-[#FAF8F4]"
+            : sec.theme === "brand"
+              ? "cta-surface border-b border-canvas/10 text-canvas"
+              : "border-b border-line/70 bg-canvas";
+      const sectionEl = document.createElement("section");
+      sectionEl.id = `bagian-${sec.id}`;
+      sectionEl.dataset.cmsCustomSection = sec.id;
+      sectionEl.className = `${sectionBg} py-12 sm:py-16 lg:py-24`;
+
+      const container = document.createElement("div");
+      container.className = "mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8";
+
+      const head = document.createElement("div");
+      head.className = "mb-7 grid gap-4 sm:mb-10 sm:gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6";
+      const titleCol = document.createElement("div");
+      titleCol.className = "lg:col-span-7";
+      if (sec.eyebrow) {
+        const ey = document.createElement("p");
+        ey.className = `inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] ${isBrand ? "text-sky-200" : "text-brand"}`;
+        const line = document.createElement("span");
+        line.className = `h-px w-6 ${isBrand ? "bg-sky-300" : "bg-brand"}`;
+        line.setAttribute("aria-hidden", "true");
+        ey.append(line, document.createTextNode(sec.eyebrow));
+        titleCol.append(ey);
+      }
+      const h2 = document.createElement("h2");
+      h2.className = `mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.025em] sm:text-4xl ${isBrand ? "text-canvas" : "text-brand-dark"}`;
+      h2.textContent = sec.title;
+      titleCol.append(h2);
+      head.append(titleCol);
+
+      if (sec.description) {
+        const desc = document.createElement("p");
+        desc.className = `max-w-xl text-sm leading-relaxed sm:text-base lg:col-span-5 lg:justify-self-end ${isBrand ? "text-blue-100/85" : "text-ink-soft"}`;
+        desc.textContent = sec.description;
+        head.append(desc);
+      }
+      container.append(head);
+
+      if (sec.items.length > 0) {
+        const grid = document.createElement("div");
+        const colsClass =
+          sec.items.length === 1
+            ? "grid-cols-1 max-w-2xl"
+            : sec.items.length === 2
+              ? "grid-cols-1 md:grid-cols-2"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+        grid.className = `grid gap-5 sm:gap-6 ${colsClass}`;
+        for (const cardData of sec.items) {
+          const card = document.createElement("article");
+          card.className = isBrand
+            ? "rounded-2xl border border-canvas/15 bg-canvas/10 p-6 backdrop-blur-sm"
+            : "rounded-2xl border border-line bg-canvas p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md";
+          if (cardData.meta) {
+            const meta = document.createElement("span");
+            meta.className = isBrand
+              ? "inline-block rounded-full border border-canvas/20 bg-canvas/10 px-2.5 py-0.5 text-[11px] font-bold text-sky-200"
+              : "inline-block rounded-full border border-brand/15 bg-brand/[0.06] px-2.5 py-0.5 text-[11px] font-bold text-brand";
+            meta.textContent = cardData.meta;
+            card.append(meta);
+          }
+          if (cardData.title) {
+            const h3 = document.createElement("h3");
+            h3.className = `${cardData.meta ? "mt-3" : ""} text-lg font-bold leading-snug ${isBrand ? "text-canvas" : "text-brand-dark"}`;
+            h3.textContent = cardData.title;
+            card.append(h3);
+          }
+          if (cardData.description) {
+            const p = document.createElement("p");
+            p.className = `mt-2 text-sm leading-relaxed ${isBrand ? "text-blue-100/85" : "text-ink-soft"}`;
+            p.textContent = cardData.description;
+            card.append(p);
+          }
+          grid.append(card);
+        }
+        container.append(grid);
+      }
+
+      sectionEl.append(container);
+      return sectionEl;
+    };
+
+    for (const sec of customSections) {
+      const sectionNode = buildCustomSection(sec);
+      const ctaNode = mainEl.querySelector("#cta-banner");
+      if (ctaNode) mainEl.insertBefore(sectionNode, ctaNode);
+      else mainEl.append(sectionNode);
+
+      if (sec.navLabel) {
+        const href = `#bagian-${sec.id}`;
+        if (desktopNav) {
+          const a = document.createElement("a");
+          a.className = "nav-link rounded-md px-2 py-2";
+          a.href = href;
+          a.dataset.cmsCustomNav = sec.id;
+          a.textContent = sec.navLabel;
+          desktopNav.append(a);
+        }
+        if (mobileNavList) {
+          const a = document.createElement("a");
+          a.className = "nav-link rounded-lg px-4 py-3 text-canvas/85";
+          a.href = href;
+          a.dataset.cmsCustomNav = sec.id;
+          a.textContent = sec.navLabel;
+          a.addEventListener("click", () => {
+            if (mobileNavPopover?.matches(":popover-open")) {
+              mobileNavPopover.hidePopover();
+            }
+          });
+          const mobileCta = mobileNavList.querySelector("[data-wa-link]");
+          if (mobileCta) mobileNavList.insertBefore(a, mobileCta);
+          else mobileNavList.append(a);
+        }
+        if (footerNav) {
+          const li = document.createElement("li");
+          li.dataset.cmsCustomNav = sec.id;
+          const a = document.createElement("a");
+          a.className = "transition-colors hover:text-canvas";
+          a.href = href;
+          a.textContent = sec.navLabel;
+          li.append(a);
+          footerNav.append(li);
+        }
+      }
+    }
+
+    const order = parseSectionOrder(settings.sectionOrderJson);
+    const fixedAfterOrder: HTMLElement[] = [];
+    for (const id of order) {
+      const target =
+        mainEl.querySelector<HTMLElement>(`#${CSS.escape(id)}`) ??
+        mainEl.querySelector<HTMLElement>(`#bagian-${CSS.escape(id)}`);
+      if (target && target.id !== "beranda") {
+        fixedAfterOrder.push(target);
+      }
+    }
+    for (const custom of Array.from(
+      mainEl.querySelectorAll<HTMLElement>("[data-cms-custom-section]"),
+    )) {
+      if (!fixedAfterOrder.includes(custom)) {
+        const ctaIdx = fixedAfterOrder.findIndex((el) => el.id === "cta-banner");
+        if (ctaIdx >= 0) fixedAfterOrder.splice(ctaIdx, 0, custom);
+        else fixedAfterOrder.push(custom);
+      }
+    }
+    for (const node of fixedAfterOrder) {
+      mainEl.append(node);
+    }
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  const sectionToggleMap: Array<[string, string, string | null]> = [
+    ["showTrustBar", "trustBar", null],
+    ["showServices", "services", "#layanan"],
+    ["showPortfolio", "portfolio", "#portofolio"],
+    ["showAbout", "about", "#tentang"],
+    ["showCtaBanner", "ctaBanner", null],
+  ];
+  for (const [settingKey, sectionName, navHref] of sectionToggleMap) {
+    const isHidden = settings[settingKey] === "0";
+    document
+      .querySelectorAll<HTMLElement>(`[data-cms-section="${sectionName}"]`)
+      .forEach((node) => {
+        node.hidden = isHidden;
+      });
+    if (navHref) {
+      document
+        .querySelectorAll<HTMLAnchorElement>(`header nav a[href="${navHref}"]`)
+        .forEach((link) => {
+          link.hidden = isHidden;
+        });
+    }
   }
 
   if (/^628\d{8,12}$/.test(settings.whatsappNumber ?? "")) {
@@ -97,342 +536,7 @@ export async function applySettings(): Promise<PublicSettings> {
   return settings;
 }
 
-interface Project {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  imageUrl: string | null;
-  demoUrl: string | null;
-}
-
-function h<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className = "",
-  text = "",
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-}
-
-function deriveDomainLabel(project: Project, brand: string): string {
-  if (project.demoUrl) {
-    if (project.demoUrl.startsWith("/demo/")) {
-      const slug = project.demoUrl.replace(/^\/demo\/|\/$/g, "");
-      if (slug) return `${slug}.wirocode.id`;
-    } else {
-      try {
-        return new URL(project.demoUrl).hostname;
-      } catch {
-        // fallback below
-      }
-    }
-  }
-  return `${brand.toLowerCase().replace(/[^a-z0-9]+/g, "")}.id`;
-}
-
-function deriveMobileImage(imageUrl: string): string | null {
-  if (/^\/portfolio\/[^/]+\.(?:webp|png|jpe?g)$/i.test(imageUrl)) {
-    return imageUrl.replace(/(\.(?:webp|png|jpe?g))$/i, "-mobile$1");
-  }
-  return null;
-}
-
-function createArchitecturalFallback(brand: string, category: string): HTMLElement {
-  const wrap = h(
-    "div",
-    "flex size-full flex-col justify-between bg-gradient-to-br from-brand-dark via-[#1b316b] to-brand p-4 text-canvas",
-  );
-  const top = h("div", "flex items-center justify-between");
-  top.append(
-    h("span", "rounded-md border border-canvas/15 bg-canvas/10 px-2 py-0.5 text-[10px] font-semibold text-accent", category),
-    h("span", "size-2 rounded-full bg-emerald-400"),
-  );
-  const mid = h("div", "my-auto space-y-2");
-  mid.append(
-    h("p", "text-sm font-bold tracking-tight text-canvas", brand),
-    h("div", "h-1.5 w-2/3 rounded-full bg-canvas/20"),
-    h("div", "h-1.5 w-1/2 rounded-full bg-canvas/15"),
-  );
-  const bottom = h("div", "grid grid-cols-3 gap-2 border-t border-canvas/10 pt-3");
-  bottom.append(
-    h("div", "h-6 rounded bg-canvas/10"),
-    h("div", "h-6 rounded bg-accent/20"),
-    h("div", "h-6 rounded bg-canvas/10"),
-  );
-  wrap.append(top, mid, bottom);
-  return wrap;
-}
-
-function categoryPillClass(category: string): string {
-  const normalized = category.toLowerCase();
-  if (normalized.includes("company")) return "border-amber-200/80 bg-amber-50 text-amber-800";
-  if (normalized.includes("desa")) return "border-emerald-200/80 bg-emerald-50 text-emerald-800";
-  if (normalized.includes("cafe") || normalized.includes("f&b")) return "border-orange-200/80 bg-orange-50 text-orange-800";
-  if (normalized.includes("travel")) return "border-teal-200/80 bg-teal-50 text-teal-800";
-  return "border-sky-200/80 bg-sky-50 text-brand";
-}
-
-function createProjectCard(
-  project: Project,
-  viewLabel: string,
-  whatsappNumber?: string,
-): HTMLElement {
-  const [brandRaw, ...rest] = project.title.split(" — ");
-  const brand = brandRaw || project.title;
-  const subtitle = rest.join(" — ");
-
-  const internal = project.demoUrl?.startsWith("/") && !project.demoUrl.startsWith("//");
-  const demo = internal ? project.demoUrl : project.demoUrl ? safeHttpUrl(project.demoUrl) : null;
-  const imageUrl = project.imageUrl ? safeAssetUrl(project.imageUrl) : null;
-
-  const card = h(
-    "article",
-    "project-card group flex flex-col overflow-hidden rounded-2xl border border-line bg-canvas shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-14px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/35 hover:shadow-[0_24px_48px_-16px_rgba(23,37,84,0.18)]",
-  );
-  card.dataset.category = project.category;
-
-  // Color Isolation Stage
-  const stage = h(
-    "div",
-    "portfolio-stage-pattern relative border-b border-line/80 p-5 pb-8 sm:p-6 sm:pb-8",
-  );
-
-  // Top Stage Badges
-  const stageMeta = h("div", "mb-4 flex items-center justify-between gap-2");
-  const liveBadge = h(
-    "span",
-    "inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas/95 px-2.5 py-1 text-[11px] font-semibold text-brand-dark shadow-xs",
-  );
-  liveBadge.append(
-    h("span", "size-1.5 rounded-full bg-emerald-500"),
-    document.createTextNode(demo ? "Live Demo" : "Showcase"),
-  );
-  const hoverHint = h(
-    "span",
-    "hidden items-center gap-1 rounded-full border border-line/80 bg-canvas/85 px-2.5 py-1 text-[11px] font-medium text-ink-soft transition-all duration-300 group-hover:translate-y-1 group-hover:opacity-0 sm:inline-flex",
-    "Hover untuk scroll ↕",
-  );
-  stageMeta.append(liveBadge, hoverHint);
-  stage.append(stageMeta);
-
-  // Dual-Device Mockup Container
-  const mockupWrap = h("div", "relative pr-5 sm:pr-9");
-
-  // Desktop Browser Frame
-  const browserFrame = h(
-    "div",
-    "overflow-hidden rounded-xl border border-slate-300/80 bg-canvas shadow-[0_18px_40px_-15px_rgba(23,37,84,0.28)]",
-  );
-  const browserBar = h(
-    "div",
-    "flex h-7 items-center justify-between border-b border-line bg-surface px-3",
-  );
-  const dots = h("div", "flex items-center gap-1.5");
-  dots.append(
-    h("span", "size-2 rounded-full bg-slate-300"),
-    h("span", "size-2 rounded-full bg-slate-300"),
-    h("span", "size-2 rounded-full bg-slate-300"),
-  );
-  const domainPill = h(
-    "span",
-    "max-w-[11rem] truncate rounded border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-soft",
-    deriveDomainLabel(project, brand),
-  );
-  browserBar.append(dots, domainPill, h("span", "w-5"));
-
-  const viewport = h("div", "h-[220px] overflow-hidden bg-brand-dark sm:h-[245px]");
-  if (imageUrl) {
-    const img = h("img", "portfolio-scroll-img block size-full object-cover object-top");
-    img.src = imageUrl;
-    img.alt = `Pratinjau desktop ${brand}`;
-    img.loading = "lazy";
-    viewport.append(img);
-  } else {
-    viewport.append(createArchitecturalFallback(brand, project.category));
-  }
-  browserFrame.append(browserBar, viewport);
-
-  if (demo) {
-    const stageLink = h(
-      "a",
-      "block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
-    );
-    stageLink.href = demo;
-    stageLink.setAttribute("aria-label", `Buka demo ${brand}`);
-    if (!internal) {
-      stageLink.target = "_blank";
-      stageLink.rel = "noopener noreferrer";
-    }
-    stageLink.append(browserFrame);
-    mockupWrap.append(stageLink);
-  } else {
-    mockupWrap.append(browserFrame);
-  }
-
-  // Overlapping Floating Mobile Phone Mockup
-  const phone = h(
-    "div",
-    "pointer-events-none absolute -bottom-3 right-0 w-[76px] rounded-[16px] border border-slate-700/80 bg-slate-950 p-1.5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1.5 sm:w-[92px]",
-    "",
-  );
-  phone.setAttribute("aria-hidden", "true");
-  phone.append(h("div", "mx-auto mb-1 h-1 w-7 rounded-full bg-slate-800"));
-  const phoneScreen = h(
-    "div",
-    "h-[126px] overflow-hidden rounded-[10px] bg-brand-dark sm:h-[146px]",
-  );
-  const mobileSrc = imageUrl ? deriveMobileImage(imageUrl) : null;
-  if (mobileSrc || imageUrl) {
-    const mImg = h("img", "block size-full object-cover object-top");
-    mImg.src = mobileSrc ?? imageUrl!;
-    mImg.alt = "";
-    mImg.loading = "lazy";
-    if (mobileSrc && imageUrl) {
-      mImg.addEventListener("error", () => {
-        if (mImg.dataset.fallbackDone) return;
-        mImg.dataset.fallbackDone = "1";
-        mImg.src = imageUrl;
-      });
-    }
-    phoneScreen.append(mImg);
-  } else {
-    const miniFallback = h("div", "flex size-full flex-col gap-1.5 bg-gradient-to-b from-brand-dark to-brand p-2");
-    miniFallback.append(
-      h("div", "h-2 w-8 rounded-full bg-accent/60"),
-      h("div", "h-6 rounded bg-canvas/15"),
-      h("div", "h-4 rounded bg-canvas/10"),
-      h("div", "mt-auto h-3 rounded bg-canvas/80"),
-    );
-    phoneScreen.append(miniFallback);
-  }
-  phone.append(phoneScreen);
-  mockupWrap.append(phone);
-  stage.append(mockupWrap);
-
-  // Card Body
-  const info = h("div", "flex flex-1 flex-col p-6 sm:p-7");
-  info.append(
-    h(
-      "span",
-      `inline-flex w-fit rounded-full border px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] ${categoryPillClass(project.category)}`,
-      project.category,
-    ),
-    h("h3", "mt-3 text-lg font-bold leading-snug tracking-[-0.02em] text-brand-dark sm:text-xl", brand),
-  );
-  if (subtitle) {
-    info.append(h("p", "mt-1 text-sm font-medium text-ink-soft", subtitle));
-  }
-  info.append(
-    h("p", "mb-6 mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink-soft", project.description),
-  );
-
-  // Card Footer Actions
-  const footer = h(
-    "div",
-    "mt-auto flex flex-wrap items-center gap-3 border-t border-line/80 pt-5",
-  );
-  if (demo) {
-    const link = h(
-      "a",
-      "inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-dark px-5 text-sm font-semibold text-canvas transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-    );
-    link.href = demo;
-    if (!internal) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
-    link.append(document.createTextNode(`${viewLabel} `));
-    link.append(
-      h(
-        "span",
-        "transition-transform duration-200 group-hover:translate-x-0.5",
-        internal ? "→" : "↗",
-      ),
-    );
-    footer.append(link);
-  }
-
-  const validWa = /^628\d{8,12}$/.test(whatsappNumber ?? "") ? whatsappNumber : null;
-  const orderMsg = `Halo Wirocode, saya tertarik membuat website serupa dengan ${brand} (${project.category}).`;
-  const orderBtn = h(
-    "a",
-    "inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-canvas px-4 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-    "Pesan Serupa",
-  );
-  if (validWa) {
-    orderBtn.href = `https://wa.me/${validWa}?text=${encodeURIComponent(orderMsg)}`;
-    orderBtn.target = "_blank";
-    orderBtn.rel = "noopener noreferrer";
-  } else {
-    orderBtn.href = "#kontak";
-  }
-  footer.append(orderBtn);
-
-  info.append(footer);
-  card.append(stage, info);
-  return card;
-}
-
-function createFilters(list: HTMLElement, projects: Project[]): HTMLElement | null {
-  const categories = [...new Set(projects.map((p) => p.category))];
-  if (categories.length < 2) return null;
-  const bar = h("div", "mb-8 flex flex-wrap gap-2.5");
-  bar.setAttribute("role", "group");
-  bar.setAttribute("aria-label", "Filter kategori portofolio");
-  const buttons: HTMLButtonElement[] = [];
-  const apply = (selected: string) => {
-    list.querySelectorAll<HTMLElement>(".project-card").forEach((card) => {
-      card.hidden = selected !== "" && card.dataset.category !== selected;
-    });
-    buttons.forEach((b) => {
-      const active = (b.dataset.value ?? "") === selected;
-      b.setAttribute("aria-pressed", String(active));
-      b.className = `min-h-11 rounded-full border px-4 text-xs font-semibold transition-all sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-        active
-          ? "border-brand-dark bg-brand-dark text-canvas shadow-sm"
-          : "border-line bg-canvas text-ink-soft hover:border-brand-dark hover:text-brand-dark"
-      }`;
-    });
-  };
-  for (const [label, value] of [["Semua", ""], ...categories.map((c) => [c, c])] as [string, string][]) {
-    const b = h("button", "", label);
-    b.type = "button";
-    b.dataset.value = value;
-    b.addEventListener("click", () => apply(value));
-    buttons.push(b);
-    bar.append(b);
-  }
-  apply("");
-  return bar;
-}
-
-export async function renderPortfolio(whatsappNumber?: string): Promise<void> {
-  const list = document.querySelector<HTMLElement>("#portfolio-list");
-  if (!list) return;
-  const message = (text: string) => {
-    const box = h("div", "md:col-span-2 rounded-2xl border border-dashed border-line bg-canvas px-6 py-10 sm:px-8 sm:py-12");
-    box.append(h("p", "max-w-prose text-sm leading-relaxed text-ink-soft", text));
-    list.replaceChildren(box);
-  };
-  try {
-    const projects = await fetchJson<Project[]>("/api/portfolio");
-    if (projects.length === 0) return message(list.dataset.emptyMessage ?? "");
-    const view = list.dataset.viewLabel ?? "Lihat Live Demo";
-    list.replaceChildren(...projects.map((p) => createProjectCard(p, view, whatsappNumber)));
-    const existingFilter = list.previousElementSibling;
-    if (existingFilter?.getAttribute("role") === "group") {
-      existingFilter.remove();
-    }
-    const filters = createFilters(list, projects);
-    if (filters) list.before(filters);
-  } catch (error) {
-    console.error("Portofolio tidak dapat dimuat", error);
-    message(list.dataset.emptyMessage ?? "");
-  }
-}
+export { renderPortfolio } from "../portfolio/renderer";
 
 interface Testimonial {
   id: string;
@@ -450,36 +554,39 @@ export async function renderTestimonials(): Promise<void> {
     if (items.length === 0) return;
     list.replaceChildren(
       ...items.map((t) => {
-        const card = h(
-          "blockquote",
-          "flex flex-col justify-between rounded-2xl border border-line bg-canvas p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] sm:p-7",
-        );
-        const body = h("div");
-        const quoteMark = h(
-          "span",
-          "block font-serif text-4xl font-bold leading-none text-brand/30",
-          "“",
-        );
-        quoteMark.setAttribute("aria-hidden", "true");
-        const p = h("p", "mt-2 text-sm leading-relaxed text-ink sm:text-base", t.content);
-        body.append(quoteMark, p);
+      const card = document.createElement("blockquote");
+      card.className =
+        "flex flex-col justify-between rounded-2xl border border-line bg-canvas p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] sm:p-7";
+      const body = document.createElement("div");
+      const quoteMark = document.createElement("span");
+      quoteMark.className = "block font-serif text-4xl font-bold leading-none text-brand/30";
+      quoteMark.textContent = "“";
+      quoteMark.setAttribute("aria-hidden", "true");
+      const p = document.createElement("p");
+      p.className = "mt-2 text-sm leading-relaxed text-ink sm:text-base";
+      p.textContent = t.content;
+      body.append(quoteMark, p);
 
-        const author = h("footer", "mt-6 flex items-center gap-3 border-t border-line/80 pt-4");
-        const initial = (t.name.trim()[0] ?? "W").toUpperCase();
-        const avatar = h(
-          "span",
-          "grid size-10 shrink-0 place-items-center rounded-full bg-brand/10 text-sm font-bold text-brand",
-          initial,
-        );
-        avatar.setAttribute("aria-hidden", "true");
-        const meta = h("div", "min-w-0");
-        meta.append(
-          h("p", "truncate text-sm font-bold text-brand-dark", t.name),
-          h("p", "truncate text-xs text-ink-soft", t.company),
-        );
-        author.append(avatar, meta);
-        card.append(body, author);
-        return card;
+      const author = document.createElement("footer");
+      author.className = "mt-6 flex items-center gap-3 border-t border-line/80 pt-4";
+      const initial = (t.name.trim()[0] ?? "W").toUpperCase();
+      const avatar = document.createElement("span");
+      avatar.className =
+        "grid size-10 shrink-0 place-items-center rounded-full bg-brand/10 text-sm font-bold text-brand";
+      avatar.textContent = initial;
+      avatar.setAttribute("aria-hidden", "true");
+      const meta = document.createElement("div");
+      meta.className = "min-w-0";
+      const nameEl = document.createElement("p");
+      nameEl.className = "truncate text-sm font-bold text-brand-dark";
+      nameEl.textContent = t.name;
+      const companyEl = document.createElement("p");
+      companyEl.className = "truncate text-xs text-ink-soft";
+      companyEl.textContent = t.company;
+      meta.append(nameEl, companyEl);
+      author.append(avatar, meta);
+      card.append(body, author);
+      return card;
       }),
     );
     section.hidden = false;

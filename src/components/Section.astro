@@ -3,11 +3,17 @@ interface Props {
   id?: string;
   className?: string;
   labelledBy?: string;
+  dataCmsSection?: string;
 }
 
-const { id, className = "", labelledBy } = Astro.props;
+const { id, className = "", labelledBy, dataCmsSection } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={labelledBy} class:list={["scroll-mt-24", className]}>
+<section
+  id={id}
+  aria-labelledby={labelledBy}
+  data-cms-section={dataCmsSection}
+  class={className}
+>
   <slot />
 </section>

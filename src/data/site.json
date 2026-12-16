@@ -3,8 +3,8 @@
   "description": "Profil layanan IT Wirocode.",
   "url": null,
   "contact": {
-    "whatsappNumber": null,
-    "whatsappTemplate": null,
+    "whatsappNumber": "6281234567890",
+    "whatsappTemplate": "Halo Wirocode, saya ingin konsultasi mengenai {context}.",
     "email": null
   },
   "social": {}

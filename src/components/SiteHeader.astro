@@ -1,30 +1,29 @@
 ---
+import BrandMark from "./BrandMark.astro";
+import BrandWordmark from "./BrandWordmark.astro";
 import Container from "./Container.astro";
 import ConsultationLink from "./ConsultationLink.astro";
 import { site } from "../lib/site";
 import { ui } from "../i18n/ui";
 ---
 
-<header class="fixed inset-x-0 top-0 z-50 border-b border-canvas/10 bg-[#060D1F]/88 text-canvas backdrop-blur-xl">
-  <Container className="flex min-h-[72px] items-center gap-4 sm:min-h-20">
-    <a class="group inline-flex shrink-0 items-center gap-3" href="#beranda" aria-label={`${site.name}, beranda`}>
-      <span class="grid size-9 place-items-center rounded-lg border border-canvas/20 bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 text-base font-extrabold text-canvas shadow-sm transition-transform duration-200 group-hover:scale-105">
-        W
-      </span>
-      <span class="text-xl font-bold tracking-tight">
-        <span data-cms="siteName">{site.name}</span><span class="text-accent">.</span>
-      </span>
+<header class="fixed inset-x-0 top-0 z-50 border-b border-canvas/10 bg-brand text-canvas shadow-sm">
+  <Container className="flex min-h-16 items-center justify-between gap-4 sm:min-h-20">
+    <a class="group inline-flex shrink-0 items-center gap-2" href="#beranda" aria-label={`${site.name}, beranda`}>
+      <BrandMark variant="light" />
+      <BrandWordmark name={site.name} variant="light" />
     </a>
 
-    <nav aria-label="Navigasi utama" class="ml-auto hidden items-center gap-3 text-sm font-medium text-canvas/75 lg:flex xl:gap-5">
+    <nav aria-label="Navigasi utama" class="hidden items-center gap-8 text-sm font-medium text-blue-100/85 lg:flex">
+      <a class="nav-link rounded-md px-2 py-2" href="#beranda">{ui.nav.home}</a>
       <a class="nav-link rounded-md px-2 py-2" href="#layanan">{ui.nav.services}</a>
       <a class="nav-link rounded-md px-2 py-2" href="#portofolio">{ui.nav.portfolio}</a>
       <a class="nav-link rounded-md px-2 py-2" href="#tentang">{ui.nav.about}</a>
     </nav>
 
     <ConsultationLink
-      className="ml-6 hidden min-h-9 rounded-full border border-canvas/20 bg-canvas/10 px-4 py-2 text-[13px] font-medium text-canvas hover:border-canvas hover:bg-canvas hover:text-brand-dark lg:inline-flex"
-      iconClassName="text-[#4ADE80]"
+      className="hidden min-h-10 rounded-lg bg-canvas px-4 py-2 text-sm font-semibold text-brand-dark shadow-sm hover:bg-blue-50 lg:inline-flex"
+      iconClassName="text-whatsapp"
     >
       Konsultasi
     </ConsultationLink>
@@ -35,7 +34,7 @@ import { ui } from "../i18n/ui";
       popovertargetaction="toggle"
       aria-controls="mobile-nav-menu"
       aria-label={`${ui.nav.menu} navigasi`}
-      class="ml-auto flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-canvas/20 px-4 text-sm font-semibold text-canvas lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-canvas/20 px-4 text-sm font-semibold text-canvas lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {ui.nav.menu}
     </button>
@@ -44,9 +43,10 @@ import { ui } from "../i18n/ui";
       id="mobile-nav-menu"
       popover="auto"
       aria-label="Navigasi utama"
-      class="fixed left-auto right-4 top-20 m-0 min-w-56 rounded-xl border border-canvas/15 bg-brand-dark p-2 text-sm font-medium text-canvas shadow-2xl backdrop:bg-brand-dark/40 lg:hidden"
+      class="fixed inset-x-4 top-[4.75rem] m-0 w-auto rounded-2xl border border-canvas/15 bg-brand/98 p-3 text-sm font-medium text-canvas shadow-2xl backdrop-blur-xl backdrop:bg-black/50 sm:left-auto sm:right-4 sm:w-64 lg:hidden"
     >
       <div class="flex flex-col gap-1">
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/85" href="#beranda">{ui.nav.home}</a>
         <a class="nav-link rounded-lg px-4 py-3 text-canvas/85" href="#layanan">{ui.nav.services}</a>
         <a class="nav-link rounded-lg px-4 py-3 text-canvas/85" href="#portofolio">{ui.nav.portfolio}</a>
         <a class="nav-link rounded-lg px-4 py-3 text-canvas/85" href="#tentang">{ui.nav.about}</a>
@@ -71,51 +71,107 @@ import { ui } from "../i18n/ui";
     });
   }
 
-  const navLinks = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="#"]'),
-  );
-  const sectionIds = ["layanan", "portofolio", "tentang"];
+  const header = document.querySelector<HTMLElement>("header");
+
+  const getActiveLinks = () =>
+    Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="#"]'),
+    ).filter((link) => !link.hidden);
+
+  const getTrackedSections = (links: HTMLAnchorElement[]) => {
+    const ids = Array.from(
+      new Set(
+        links
+          .map((link) => link.getAttribute("href")?.slice(1) ?? "")
+          .filter(Boolean),
+      ),
+    );
+    return ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null && !el.hidden)
+      .sort((a, b) =>
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+      );
+  };
+
   const setActiveNav = (id: string) => {
-    for (const link of navLinks) {
-      if (link.getAttribute("href") === `#${id}`) {
-        link.setAttribute("aria-current", "location");
-      } else {
+    for (const link of getActiveLinks()) {
+      const isCurrent = link.getAttribute("href") === `#${id}`;
+      if (isCurrent) {
+        if (link.getAttribute("aria-current") !== "location") {
+          link.setAttribute("aria-current", "location");
+        }
+      } else if (link.hasAttribute("aria-current")) {
         link.removeAttribute("aria-current");
       }
     }
   };
-  if ("IntersectionObserver" in window && navLinks.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveNav(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
-    for (const id of sectionIds) {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
+
+  const updateActiveNav = () => {
+    const links = getActiveLinks();
+    const sections = getTrackedSections(links);
+    if (sections.length === 0 || links.length === 0) return;
+
+    if (window.scrollY <= 24) {
+      setActiveNav(sections[0].id);
+      return;
     }
+
+    if (
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 24
+    ) {
+      setActiveNav(sections[sections.length - 1].id);
+      return;
+    }
+
+    const headerHeight = header?.getBoundingClientRect().height ?? 80;
+    const probeY = Math.min(
+      Math.max(headerHeight + 64, Math.round(window.innerHeight * 0.25)),
+      240,
+    );
+    let currentId = sections[0].id;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= probeY) {
+        currentId = section.id;
+      }
+    }
+    setActiveNav(currentId);
+  };
+
+  let rafId = 0;
+  const scheduleUpdate = () => {
+    if (rafId !== 0) return;
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0;
+      updateActiveNav();
+    });
+  };
+
+  updateActiveNav();
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("scrollend", updateActiveNav, { passive: true });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  window.addEventListener("hashchange", updateActiveNav);
+  window.addEventListener("load", updateActiveNav);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(scheduleUpdate).observe(document.body);
   }
 </script>
 
 <style>
-  .nav-link:hover {
-    color: var(--color-canvas);
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+  .nav-link {
     transition: color 150ms ease;
   }
 
   .nav-link[aria-current="location"] {
     color: var(--color-canvas);
+  }
+
+  .nav-link:hover {
+    color: var(--color-canvas);
     text-decoration: underline;
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-canvas);
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
   }
