@@ -2,29 +2,77 @@
 import { site } from "../lib/site";
 import { ui } from "../i18n/ui";
 import Container from "./Container.astro";
+import ConsultationLink from "./ConsultationLink.astro";
 ---
 
-<footer class="bg-brand-dark py-10 text-canvas" id="kontak">
+<footer class="border-t border-canvas/10 bg-[#060D1F] pb-10 pt-16 text-canvas" id="kontak">
   <Container>
-    <div class="grid gap-5 border-b border-canvas/15 pb-8 sm:grid-cols-2 sm:items-center lg:grid-cols-3">
-      <a
-        class="inline-flex min-h-11 w-fit items-center gap-3 text-lg font-bold tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        href="#beranda"
-        aria-label={`${site.name}, kembali ke atas`}
-      >
-        <span
-          class="grid size-9 place-items-center rounded-lg border border-canvas/15 bg-brand text-base font-extrabold text-canvas"
-          aria-hidden="true"
-        >W</span>
-        <span>{site.name}<span class="text-accent">.</span></span>
-      </a>
-      <p class="m-0 max-w-sm text-sm leading-relaxed text-canvas/75">{ui.footer}</p>
-      <span class="text-sm leading-relaxed text-canvas/75 lg:text-right">
-        Informasi kontak akan ditampilkan setelah dikonfirmasi.
-      </span>
+    <div class="grid gap-10 border-b border-canvas/10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a
+          class="group inline-flex min-h-11 w-fit items-center gap-3 text-lg font-bold tracking-[-0.02em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          href="#beranda"
+          aria-label={`${site.name}, kembali ke atas`}
+        >
+          <span
+            class="grid size-9 place-items-center rounded-lg border border-canvas/20 bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 text-base font-extrabold text-canvas shadow-sm transition-transform duration-200 group-hover:scale-105"
+            aria-hidden="true"
+          >W</span>
+          <span><span data-cms="siteName">{site.name}</span><span class="text-amber-400">.</span></span>
+        </a>
+        <p data-cms="footerDescription" class="mt-4 max-w-xs text-sm leading-relaxed text-canvas/70">
+          {ui.footer.description}
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-canvas">
+          Navigasi
+        </h2>
+        <ul class="mt-4 grid gap-3 text-sm text-canvas/70">
+          <li><a class="transition-colors hover:text-canvas" href="#layanan">{ui.nav.services}</a></li>
+          <li><a class="transition-colors hover:text-canvas" href="#portofolio">{ui.nav.portfolio}</a></li>
+          <li><a class="transition-colors hover:text-canvas" href="#tentang">{ui.nav.about}</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-canvas">
+          Solusi Digital
+        </h2>
+        <ul class="mt-4 grid gap-3 text-sm text-canvas/70">
+          <li><a class="transition-colors hover:text-canvas" href="#portofolio">Website Company Profile</a></li>
+          <li><a class="transition-colors hover:text-canvas" href="#portofolio">Portal Profil Desa</a></li>
+          <li><a class="transition-colors hover:text-canvas" href="#portofolio">Website Cafe &amp; UMKM</a></li>
+          <li><a class="transition-colors hover:text-canvas" href="#portofolio">Website Travel &amp; Tour</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-canvas">
+          {ui.footer.contactTitle}
+        </h2>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-canvas/70">
+          {ui.footer.contactDescription}
+        </p>
+        <ConsultationLink
+          className="mt-4 inline-flex min-h-11 w-fit rounded-xl border border-canvas/20 bg-canvas/10 px-4 py-2 font-semibold text-canvas hover:border-canvas hover:bg-canvas hover:text-brand-dark"
+          iconClassName="text-[#4ADE80]"
+        >
+          {ui.footer.consultation}
+        </ConsultationLink>
+        <ul id="footer-contact" class="mt-4 grid gap-2 text-sm text-canvas/70" hidden></ul>
+      </div>
     </div>
-    <div class="pt-5 text-sm text-canvas/65">
-      <span>© {new Date().getFullYear()} {site.name}</span>
+
+    <div class="flex flex-col items-start justify-between gap-3 pt-7 text-xs text-canvas/60 sm:flex-row sm:items-center">
+      <span>© {new Date().getFullYear()} <span data-cms="siteName">{site.name}</span>. Hak cipta dilindungi.</span>
+      <a
+        href="#beranda"
+        class="inline-flex items-center gap-1.5 font-medium text-canvas/75 transition-colors hover:text-canvas"
+      >
+        Kembali ke atas <span aria-hidden="true">↑</span>
+      </a>
     </div>
   </Container>
 </footer>

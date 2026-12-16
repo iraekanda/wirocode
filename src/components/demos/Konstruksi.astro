@@ -1,0 +1,339 @@
+---
+const services = [
+  {
+    n: "01",
+    icon: "fa-building",
+    title: "Konstruksi Gedung",
+    desc: "Pembangunan kantor korporat, ruko komersial, dan fasilitas usaha dari fondasi hingga serah terima.",
+    bullets: ["Struktur beton bertulang SNI", "Manajemen proyek & pengawasan harian"],
+  },
+  {
+    n: "02",
+    icon: "fa-industry",
+    title: "Struktur Baja",
+    desc: "Gudang logistik, hanggar, dan pabrik skala industri dengan fabrikasi baja presisi tinggi.",
+    bullets: ["Bentang lebar efisien & kokoh", "Ketepatan fabrikasi & ereksi lapangan"],
+  },
+  {
+    n: "03",
+    icon: "fa-bolt",
+    title: "Renovasi & MEP",
+    desc: "Instalasi mekanikal, elektrikal, plumbing, serta revitalisasi gedung berstandar keselamatan kerja.",
+    bullets: ["Sistem kelistrikan & HVAC teruji", "Audit keamanan & efisiensi energi"],
+  },
+];
+
+const projects = [
+  {
+    city: "Balikpapan",
+    spec: "4.500 m² · Balikpapan",
+    tag: "Struktur Baja",
+    title: "Gudang Logistik Terpadu",
+    desc: "Fasilitas distribusi bentang lebar dengan lantai beton heavy-duty dan 8 dock loading otomatis.",
+    image: "/demo-assets/konstruksi-warehouse.webp",
+    alt: "Gudang logistik industri modern dengan struktur baja presisi",
+  },
+  {
+    city: "Samarinda",
+    spec: "5 Lantai · Samarinda",
+    tag: "Konstruksi Gedung",
+    title: "Gedung Perkantoran Korporat",
+    desc: "Kompleks perkantoran modern dengan fasad kaca hemat energi dan sistem MEP terintegrasi.",
+    image: "/demo-assets/konstruksi-office.webp",
+    alt: "Gedung perkantoran modern lima lantai dengan fasad kaca dan beton",
+  },
+];
+
+const steps = [
+  { n: "01", title: "Survei & Kajian", desc: "Peninjauan lokasi, studi kelayakan teknis, dan pemetaan kebutuhan bangunan." },
+  { n: "02", title: "Desain & RAB", desc: "Penyusunan gambar kerja DED, jadwal pelaksanaan, dan anggaran transparan." },
+  { n: "03", title: "Konstruksi Terjadwal", desc: "Pekerjaan lapangan diawasi ketat dengan standar mutu ISO 9001 & K3." },
+  { n: "04", title: "Serah Terima & Garansi", desc: "Uji fungsi menyeluruh, dokumentasi as-built, dan garansi pemeliharaan." },
+];
+---
+
+<div class="relative overflow-x-clip bg-[#0B0F17] font-sans text-slate-100">
+  <header class="border-b border-white/10 bg-[#0B0F17]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="#beranda-demo" class="flex items-center gap-3 text-sm font-bold tracking-[0.18em]">
+        <span class="grid size-9 place-items-center rounded-md bg-amber-500 text-slate-950">
+          <i class="fa-solid fa-helmet-safety text-sm"></i>
+        </span>
+        <span>NUSANTARA <span class="text-amber-400">KONSTRUKSI</span></span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex" aria-label="Navigasi demo">
+        <a class="cursor-pointer transition hover:text-amber-400" href="#layanan">Layanan</a>
+        <a class="cursor-pointer transition hover:text-amber-400" href="#proyek">Proyek</a>
+        <a class="cursor-pointer transition hover:text-amber-400" href="#proses">Proses</a>
+        <button
+          type="button"
+          data-demo-cta="Minta Penawaran"
+          class="cursor-pointer rounded-md bg-amber-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-950 transition hover:bg-amber-400"
+        >
+          Minta Penawaran
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="beranda-demo" class="relative isolate overflow-hidden pb-20 pt-14 sm:pb-24 sm:pt-20">
+    <div class="pointer-events-none absolute inset-0 -z-10 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_75%_30%,black,transparent_75%)]"></div>
+    <div class="pointer-events-none absolute -right-32 top-0 -z-10 size-[30rem] rounded-full bg-amber-500/10 blur-[130px]"></div>
+
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <p class="reveal inline-flex items-center gap-2.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">
+          <span class="size-1.5 rounded-full bg-amber-400"></span>
+          ISO 9001:2015 · Kontraktor Sipil &amp; Baja
+        </p>
+
+        <h1 class="reveal mt-6 text-balance text-4xl font-bold leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.5rem]" style="--d:80ms">
+          Membangun Infrastruktur Industri Berstandar Tinggi.
+        </h1>
+
+        <p class="reveal mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" style="--d:160ms">
+          Lebih dari 12 tahun menangani proyek gedung komersial, gudang logistik, dan konstruksi sipil dengan ketepatan jadwal serta pengawasan mutu ketat.
+        </p>
+
+        <div class="reveal mt-8 flex flex-wrap gap-3.5" style="--d:240ms">
+          <button
+            type="button"
+            data-demo-cta="Minta Penawaran"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md bg-amber-500 px-6 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+          >
+            Minta Penawaran <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+          <button
+            type="button"
+            data-demo-cta="Unduh Profil"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md border border-white/20 bg-white/[0.03] px-6 text-sm font-semibold text-white transition hover:border-amber-400/50 hover:bg-white/[0.07]"
+          >
+            <i class="fa-solid fa-file-arrow-down text-amber-400"></i> Unduh Profil
+          </button>
+        </div>
+
+        <div class="reveal mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-7" style="--d:320ms">
+          <div>
+            <p class="text-2xl font-bold tracking-tight text-amber-400 sm:text-3xl">120+</p>
+            <p class="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">Proyek Selesai</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold tracking-tight text-white sm:text-3xl">ISO 9001</p>
+            <p class="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">Sertifikasi Mutu</p>
+          </div>
+          <div>
+            <p class="text-2xl font-bold tracking-tight text-white sm:text-3xl">12 Tahun</p>
+            <p class="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">Pengalaman</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal relative lg:col-span-5" style="--d:200ms">
+        <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl">
+          <img
+            src="/demo-assets/konstruksi-hero.webp"
+            alt="Konstruksi gedung komersial baja dan kaca saat senja"
+            class="aspect-[4/5] w-full object-cover"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F17]/90 via-transparent to-transparent"></div>
+          <div class="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-[#0B0F17]/80 p-4 backdrop-blur-md">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Status Lapangan</p>
+                <p class="mt-0.5 text-sm font-bold text-white">14 Proyek Aktif</p>
+              </div>
+              <div class="h-8 w-px bg-white/15"></div>
+              <div class="text-right">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Standar K3</p>
+                <p class="mt-0.5 text-sm font-bold text-emerald-400">0 Insiden K3</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan (Warm Ivory) -->
+  <section id="layanan" class="scroll-mt-16 bg-[#F8F7F4] py-20 text-slate-900 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="reveal text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Layanan Utama</p>
+          <h2 class="reveal mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
+            Satu tim teknik untuk seluruh tahap pekerjaan.
+          </h2>
+        </div>
+        <p class="reveal text-sm leading-relaxed text-slate-600 lg:col-span-5 lg:justify-self-end">
+          Ditangani langsung oleh insinyur bersertifikat dengan pengawasan material, waktu, dan anggaran yang terukur.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {services.map((s, i) => (
+          <article
+            class="reveal group flex flex-col rounded-2xl border border-stone-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-500/50 hover:shadow-xl hover:shadow-slate-900/5"
+            style={`--d:${i * 100}ms`}
+          >
+            <div class="flex items-center justify-between">
+              <span class="grid size-11 place-items-center rounded-lg border border-amber-200/80 bg-amber-50 text-lg text-amber-700 transition group-hover:bg-amber-500 group-hover:text-slate-950">
+                <i class={`fa-solid ${s.icon}`}></i>
+              </span>
+              <span class="font-mono text-xs font-semibold text-stone-400">{s.n}</span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold tracking-tight text-slate-950">{s.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{s.desc}</p>
+            <ul class="mt-5 space-y-2 border-t border-stone-100 pt-4 text-xs font-medium text-slate-700">
+              {s.bullets.map((b) => (
+                <li class="flex items-center gap-2">
+                  <span class="size-1.5 rounded-full bg-amber-600"></span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              data-demo-cta={`Konsultasi ${s.title}`}
+              class="mt-auto inline-flex cursor-pointer items-center gap-2 pt-6 text-sm font-bold text-amber-700 transition hover:text-amber-600"
+            >
+              Konsultasi Layanan <i class="fa-solid fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
+            </button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyek (Dark Charcoal) -->
+  <section id="proyek" class="scroll-mt-16 bg-[#0B0F17] py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="reveal text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Katalog Proyek Terbaru</p>
+          <h2 class="reveal mt-3 text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+            Rekam jejak proyek teruji di lapangan.
+          </h2>
+        </div>
+        <button
+          type="button"
+          data-demo-cta="Daftar Portofolio Konstruksi"
+          class="cursor-pointer text-sm font-semibold text-amber-400 transition hover:text-amber-300"
+        >
+          Semua proyek →
+        </button>
+      </div>
+
+      <div class="mt-12 grid gap-7 md:grid-cols-2">
+        {projects.map((p, i) => (
+          <article
+            class="reveal group overflow-hidden rounded-2xl border border-white/10 bg-[#121826] transition duration-300 hover:border-amber-500/40"
+            style={`--d:${i * 120}ms`}
+          >
+            <div class="relative overflow-hidden">
+              <img
+                src={p.image}
+                alt={p.alt}
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <span class="absolute left-4 top-4 rounded-md bg-[#0B0F17]/85 px-3 py-1 text-xs font-semibold text-amber-400 backdrop-blur-sm">
+                {p.spec}
+              </span>
+            </div>
+            <div class="p-6 sm:p-7">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-400">{p.tag}</p>
+              <h3 class="mt-2 text-xl font-bold text-white">{p.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-400">{p.desc}</p>
+              <button
+                type="button"
+                data-demo-cta={`Spesifikasi ${p.title}`}
+                class="mt-5 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-amber-400 transition hover:text-amber-300"
+              >
+                Lihat Spesifikasi <i class="fa-solid fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Proses (Crisp White) -->
+  <section id="proses" class="scroll-mt-16 bg-white py-20 text-slate-900 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="text-center">
+        <p class="reveal text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Alur Kerja Teknik</p>
+        <h2 class="reveal mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
+          Terstruktur dari kajian hingga serah terima
+        </h2>
+      </div>
+
+      <div class="relative mt-14 grid gap-6 md:grid-cols-4">
+        <div class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-6 hidden h-px bg-stone-200 md:block"></div>
+        {steps.map((s, i) => (
+          <div class="reveal relative rounded-2xl border border-stone-200 bg-[#F8F7F4] p-6" style={`--d:${i * 90}ms`}>
+            <span class="relative z-10 grid size-12 place-items-center rounded-full border border-amber-300 bg-white font-mono text-sm font-bold text-amber-700 shadow-xs">
+              {s.n}
+            </span>
+            <h3 class="mt-5 text-base font-bold text-slate-950">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tender CTA Banner -->
+  <section class="bg-[#F8F7F4] px-5 py-16 text-slate-900">
+    <div class="reveal relative mx-auto max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F17] p-8 text-white shadow-2xl sm:p-12">
+      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600"></div>
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Konsultasi &amp; Tender</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+            Siap berdiskusi untuk tender atau proyek konstruksi Anda?
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            Kirimkan gambar kerja atau ringkasan kebutuhan Anda. Tim teknik kami siap merespons dengan estimasi awal dalam 2 hari kerja.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-demo-cta="Hubungi Tim Tender"
+          class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md bg-amber-500 px-7 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+        >
+          Hubungi Tim Tender <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#0B0F17] px-5 py-12 text-sm text-slate-400">
+    <div class="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
+      <div>
+        <p class="font-bold tracking-[0.16em] text-white">
+          NUSANTARA <span class="text-amber-400">KONSTRUKSI</span>
+        </p>
+        <p class="mt-3 max-w-xs text-xs leading-relaxed text-slate-400">
+          Mitra konstruksi gedung komersial, struktur baja, dan MEP berstandar ISO 9001.
+        </p>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-white">Navigasi</p>
+        <ul class="mt-3 space-y-2 text-xs">
+          <li><a class="hover:text-amber-400" href="#layanan">Layanan Utama</a></li>
+          <li><a class="hover:text-amber-400" href="#proyek">Katalog Proyek</a></li>
+          <li><a class="hover:text-amber-400" href="#proses">Alur Kerja</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-white">Kantor Pusat</p>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          Kawasan Industri &amp; Bisnis Kalimantan Timur · Demo oleh Wirocode
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

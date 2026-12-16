@@ -1,56 +1,106 @@
 ---
 import Container from "./Container.astro";
-import WhatsAppLink from "./WhatsAppLink.astro";
+import ConsultationLink from "./ConsultationLink.astro";
 import { site } from "../lib/site";
 import { ui } from "../i18n/ui";
 ---
 
-<header class="fixed inset-x-0 top-0 z-50 border-b border-canvas/10 bg-brand-dark text-canvas">
-  <Container className="flex min-h-[72px] items-center justify-between gap-4 sm:min-h-20">
-    <a class="inline-flex shrink-0 items-center gap-3" href="#beranda" aria-label={`${site.name}, beranda`}>
-      <span class="grid size-9 place-items-center rounded-lg border border-canvas/15 bg-brand text-base font-extrabold text-canvas">
+<header class="fixed inset-x-0 top-0 z-50 border-b border-canvas/10 bg-[#060D1F]/88 text-canvas backdrop-blur-xl">
+  <Container className="flex min-h-[72px] items-center gap-4 sm:min-h-20">
+    <a class="group inline-flex shrink-0 items-center gap-3" href="#beranda" aria-label={`${site.name}, beranda`}>
+      <span class="grid size-9 place-items-center rounded-lg border border-canvas/20 bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 text-base font-extrabold text-canvas shadow-sm transition-transform duration-200 group-hover:scale-105">
         W
       </span>
       <span class="text-xl font-bold tracking-tight">
-        {site.name}<span class="text-accent">.</span>
+        <span data-cms="siteName">{site.name}</span><span class="text-accent">.</span>
       </span>
     </a>
 
-    <nav aria-label="Navigasi utama" class="hidden items-center gap-7 text-sm font-medium text-canvas/75 md:flex lg:gap-9">
+    <nav aria-label="Navigasi utama" class="ml-auto hidden items-center gap-3 text-sm font-medium text-canvas/75 lg:flex xl:gap-5">
       <a class="nav-link rounded-md px-2 py-2" href="#layanan">{ui.nav.services}</a>
       <a class="nav-link rounded-md px-2 py-2" href="#portofolio">{ui.nav.portfolio}</a>
       <a class="nav-link rounded-md px-2 py-2" href="#tentang">{ui.nav.about}</a>
-      <a class="nav-link rounded-md px-2 py-2" href="#kontak">{ui.nav.contact}</a>
     </nav>
 
-    <div class="hidden items-center md:flex">
-      <WhatsAppLink context={ui.hero.whatsappContext} className="px-4">
-        {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
-      </WhatsAppLink>
-    </div>
+    <ConsultationLink
+      className="ml-6 hidden min-h-9 rounded-full border border-canvas/20 bg-canvas/10 px-4 py-2 text-[13px] font-medium text-canvas hover:border-canvas hover:bg-canvas hover:text-brand-dark lg:inline-flex"
+      iconClassName="text-[#4ADE80]"
+    >
+      Konsultasi
+    </ConsultationLink>
 
-    <details class="relative md:hidden">
-      <summary
-        aria-label={`${ui.nav.menu} navigasi`}
-        class="flex min-h-11 cursor-pointer list-none items-center justify-center rounded-lg border border-canvas/20 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        {ui.nav.menu}
-      </summary>
-      <nav
-        aria-label="Navigasi utama"
-        class="absolute right-0 top-[calc(100%+0.75rem)] z-20 flex min-w-48 flex-col gap-1 rounded-xl border border-canvas/15 bg-brand-dark p-2 text-sm font-medium shadow-lg"
-      >
-        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#layanan">{ui.nav.services}</a>
-        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#portofolio">{ui.nav.portfolio}</a>
-        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#tentang">{ui.nav.about}</a>
-        <a class="nav-link rounded-lg px-4 py-3 text-canvas/80" href="#kontak">{ui.nav.contact}</a>
-        <WhatsAppLink context={ui.hero.whatsappContext} className="mt-1 px-4">
-          {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
-        </WhatsAppLink>
-      </nav>
-    </details>
+    <button
+      type="button"
+      popovertarget="mobile-nav-menu"
+      popovertargetaction="toggle"
+      aria-controls="mobile-nav-menu"
+      aria-label={`${ui.nav.menu} navigasi`}
+      class="ml-auto flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-canvas/20 px-4 text-sm font-semibold text-canvas lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      {ui.nav.menu}
+    </button>
+
+    <nav
+      id="mobile-nav-menu"
+      popover="auto"
+      aria-label="Navigasi utama"
+      class="fixed left-auto right-4 top-20 m-0 min-w-56 rounded-xl border border-canvas/15 bg-brand-dark p-2 text-sm font-medium text-canvas shadow-2xl backdrop:bg-brand-dark/40 lg:hidden"
+    >
+      <div class="flex flex-col gap-1">
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/85" href="#layanan">{ui.nav.services}</a>
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/85" href="#portofolio">{ui.nav.portfolio}</a>
+        <a class="nav-link rounded-lg px-4 py-3 text-canvas/85" href="#tentang">{ui.nav.about}</a>
+        <ConsultationLink className="mt-1 inline-flex min-h-11 w-full bg-canvas px-4 py-3 font-semibold text-brand-dark hover:bg-surface">
+          Konsultasi
+        </ConsultationLink>
+      </div>
+    </nav>
   </Container>
+  <div class="scroll-progress" aria-hidden="true"></div>
 </header>
+
+<script>
+  const mobileNav = document.querySelector<HTMLElement>("#mobile-nav-menu");
+  if (mobileNav) {
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (mobileNav.matches(":popover-open")) {
+          mobileNav.hidePopover();
+        }
+      });
+    });
+  }
+
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="#"]'),
+  );
+  const sectionIds = ["layanan", "portofolio", "tentang"];
+  const setActiveNav = (id: string) => {
+    for (const link of navLinks) {
+      if (link.getAttribute("href") === `#${id}`) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  };
+  if ("IntersectionObserver" in window && navLinks.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+  }
+</script>
 
 <style>
   .nav-link:hover {
@@ -60,5 +110,13 @@ import { ui } from "../i18n/ui";
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
     transition: color 150ms ease;
+  }
+
+  .nav-link[aria-current="location"] {
+    color: var(--color-canvas);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 </style>

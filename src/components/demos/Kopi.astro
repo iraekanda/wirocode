@@ -1,0 +1,235 @@
+---
+const menu = [
+  { name: "Senja Aren Latte", note: "Espresso house blend & gula aren organik", price: "28k" },
+  { name: "Manual Brew V60", note: "Single origin Gayo & Toraja pilihan", price: "32k" },
+  { name: "Cold Brew Citrus", note: "Seduhan dingin 18 jam dengan sentuhan jeruk segar", price: "34k" },
+  { name: "Matcha Oat Cream", note: "Ceremonial Uji matcha & susu oat lembut", price: "36k" },
+  { name: "Butter Croissant", note: "Dipanggang hangat setiap pagi dengan mentega Prancis", price: "26k" },
+  { name: "Almond Pain au Chocolat", note: "Pastry renyah berlapis cokelat hitam & almond panggang", price: "32k" },
+];
+
+const pillars = [
+  "Single Origin Nusantara",
+  "Slow Bar V60",
+  "Fresh Morning Pastry",
+  "Ruang Kerja Nyaman",
+  "Reservasi Meja",
+];
+---
+
+<div class="relative overflow-x-clip bg-[#FAF6F0] text-[#2A1810]">
+  <header class="border-b border-white/10 bg-[#140E0B]/95 text-[#FAF6F0] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="#beranda-kopi" class="font-serif text-xl font-bold tracking-tight text-[#FAF6F0]">
+        KOPI SENJA<span class="text-[#C26D3A]">.</span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-[#FAF6F0]/80 md:flex" aria-label="Navigasi demo kopi">
+        <a class="cursor-pointer transition hover:text-[#E2A87E]" href="#menu">Menu</a>
+        <a class="cursor-pointer transition hover:text-[#E2A87E]" href="#cerita">Suasana</a>
+        <a class="cursor-pointer transition hover:text-[#E2A87E]" href="#lokasi">Lokasi</a>
+        <button
+          type="button"
+          data-demo-cta="Reservasi Meja"
+          class="cursor-pointer rounded-full border border-[#C26D3A]/60 bg-[#C26D3A]/15 px-5 py-2 text-xs font-semibold tracking-wide text-[#F3CBAF] transition hover:bg-[#C26D3A] hover:text-white"
+        >
+          Reservasi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Split Moody Editorial Hero -->
+  <section id="beranda-kopi" class="relative isolate overflow-hidden bg-[#140E0B] pb-20 pt-14 text-[#FAF6F0] sm:pb-24 sm:pt-20">
+    <div class="pointer-events-none absolute -right-24 top-0 -z-10 size-[32rem] rounded-full bg-[#B45309]/15 blur-[130px]"></div>
+
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.28em] text-[#C26D3A]">
+          Artisan Coffee &amp; Slow Bar
+        </p>
+
+        <h1 class="reveal mt-5 font-serif text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#FAF6F0] sm:text-6xl" style="--d:80ms">
+          Seduhan Hangat dari Biji Pilihan Nusantara.
+        </h1>
+
+        <p class="reveal mt-6 max-w-md text-base leading-relaxed text-[#D6C7BA]" style="--d:160ms">
+          Ruang seduh yang tenang dengan single origin sangrai segar, pastry hangat setiap pagi, dan reservasi meja tanpa antre.
+        </p>
+
+        <div class="reveal mt-9 flex flex-wrap gap-3.5" style="--d:240ms">
+          <a
+            href="#menu"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-[#C26D3A] px-7 text-sm font-semibold text-white transition hover:bg-[#B45309]"
+          >
+            Lihat Menu Digital
+          </a>
+          <button
+            type="button"
+            data-demo-cta="Pesan Meja WA"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-[#FAF6F0]/25 px-7 text-sm font-semibold text-[#FAF6F0] transition hover:border-[#C26D3A] hover:bg-white/5"
+          >
+            <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> Pesan Meja WA
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6" style="--d:180ms">
+        <div class="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-[#C26D3A]/30 bg-[#1D1410] p-2.5 shadow-2xl">
+          <img
+            src="/demo-assets/kopi-hero.webp"
+            alt="Barista menuangkan latte art di cangkir keramik gelap Kopi Senja"
+            class="aspect-[4/5] w-full rounded-2xl object-cover"
+          />
+          <div class="mt-2.5 flex items-center justify-between rounded-2xl border border-white/10 bg-[#140E0B]/80 px-4 py-3 text-xs">
+            <span class="font-medium text-[#E8D8C8]">Single Origin Gayo &amp; Toraja</span>
+            <span class="font-semibold text-[#C26D3A]">08.00 – 22.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Understated Parchment Editorial Strip -->
+  <div class="border-y border-[#E6DACB] bg-[#F2E9DD] px-5 py-4">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5C3D28]">
+      {pillars.map((item, idx) => (
+        <>
+          <span>{item}</span>
+          {idx < pillars.length - 1 && <span class="hidden text-[#C26D3A] sm:inline" aria-hidden="true">·</span>}
+        </>
+      ))}
+    </div>
+  </div>
+
+  <!-- Asymmetric Luxury Menu -->
+  <section id="menu" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 lg:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.24em] text-[#B45309]">Menu Unggulan</p>
+        <h2 class="reveal mt-2 font-serif text-3xl font-bold tracking-tight text-[#2A1810] sm:text-5xl">
+          Pilihan favorit di slow bar kami
+        </h2>
+
+        <ul class="mt-10 space-y-6">
+          {menu.map((item, i) => (
+            <li class="reveal group" style={`--d:${i * 70}ms`}>
+              <div class="flex items-baseline gap-3">
+                <h3 class="font-serif text-lg font-bold text-[#2A1810] transition group-hover:text-[#B45309] sm:text-xl">
+                  {item.name}
+                </h3>
+                <span class="min-w-6 flex-1 border-b border-dotted border-[#2A1810]/25"></span>
+                <span class="font-serif text-lg font-bold text-[#B45309] sm:text-xl">{item.price}</span>
+              </div>
+              <p class="mt-1 text-sm text-[#6B4F3B]">{item.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="reveal lg:col-span-5" style="--d:160ms">
+        <div class="overflow-hidden rounded-3xl border border-[#E6DACB] bg-white p-3 shadow-xl shadow-[#2A1810]/5">
+          <img
+            src="/demo-assets/kopi-pourover.webp"
+            alt="Seduhan manual V60 dan butter croissant hangat di Kopi Senja"
+            loading="lazy"
+            class="aspect-[16/10] w-full rounded-2xl object-cover"
+          />
+          <div class="p-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B45309]">Profil Sangrai</p>
+            <p class="mt-1 font-serif text-lg font-bold text-[#2A1810]">
+              Medium-Light Roast · Dipanggang Segar Mingguan
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#6B4F3B]">
+              Menjaga karakter floral, karamel, dan keasaman buah yang seimbang di setiap cangkir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Space & Location -->
+  <section id="lokasi" class="scroll-mt-16 px-5 pb-20 lg:pb-24">
+    <div id="cerita" class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-12">
+      <div class="reveal flex flex-col justify-between rounded-3xl border border-[#E6DACB] bg-white p-8 shadow-sm sm:p-10 lg:col-span-7">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#B45309]">Suasana &amp; Ruang</p>
+          <h3 class="mt-2 font-serif text-2xl font-bold text-[#2A1810] sm:text-3xl">
+            Nyaman untuk bekerja maupun berdiskusi
+          </h3>
+          <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#6B4F3B]">
+            Dirancang dengan pencahayaan hangat, akustik yang tenang, dan tata meja ergonomis agar Anda betah menyelesaikan pekerjaan atau berbincang santai.
+          </p>
+
+          <div class="mt-7 grid gap-4 sm:grid-cols-2">
+            {[
+              { icon: "fa-wifi", title: "Wi-Fi Kencang", desc: "Koneksi simetris stabil untuk rapat daring" },
+              { icon: "fa-plug", title: "Stopkontak Tiap Meja", desc: "Akses daya mudah di seluruh area duduk" },
+              { icon: "fa-users", title: "Ruang Diskusi Privat", desc: "Area tenang untuk tim kecil 4–6 orang" },
+              { icon: "fa-square-parking", title: "Parkir Luas", desc: "Akses kendaraan nyaman & aman" },
+            ].map((item) => (
+              <div class="flex items-start gap-3 rounded-2xl border border-[#EFE6DA] bg-[#FAF6F0]/70 p-4">
+                <span class="grid size-9 shrink-0 place-items-center rounded-xl border border-[#E6DACB] bg-[#FAF6F0] text-sm text-[#B45309]">
+                  <i class={`fa-solid ${item.icon}`}></i>
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-[#2A1810]">{item.title}</p>
+                  <p class="mt-0.5 text-xs text-[#6B4F3B]">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <blockquote class="mt-8 border-t border-[#EFE6DA] pt-6">
+          <p class="font-serif text-lg font-bold italic leading-snug text-[#2A1810]">
+            “Seduhan V60 dan aren latte terbaik di kota, dengan suasana tenang untuk bekerja seharian.”
+          </p>
+          <footer class="mt-2.5 text-xs font-semibold uppercase tracking-wider text-[#6B4F3B]">
+            — Pengunjung Kopi Senja
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="reveal flex flex-col justify-between rounded-3xl bg-[#140E0B] p-8 text-[#FAF6F0] sm:p-10 lg:col-span-5" style="--d:120ms">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#C26D3A]">Kunjungi Kami</p>
+          <h3 class="mt-3 font-serif text-3xl font-bold leading-snug">Jl. Jenderal Sudirman No. 48</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#D6C7BA]">
+            Buka setiap hari pukul 08.00 – 22.00. Tersedia area indoor sejuk, slow bar interaktif, dan teras sore.
+          </p>
+          <dl class="mt-6 space-y-3 border-t border-white/10 pt-5 text-xs">
+            <div class="flex justify-between">
+              <dt class="text-[#D6C7BA]/70">Senin – Jumat</dt>
+              <dd class="font-semibold text-[#FAF6F0]">08.00 – 22.00</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[#D6C7BA]/70">Sabtu – Minggu</dt>
+              <dd class="font-semibold text-[#FAF6F0]">07.30 – 23.00</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button
+            type="button"
+            data-demo-cta="Rute di Maps"
+            class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#C26D3A] px-5 text-xs font-bold text-white transition hover:bg-[#B45309]"
+          >
+            Rute di Maps <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+          <button
+            type="button"
+            data-demo-cta="Reservasi Meja"
+            class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/25 px-5 text-xs font-semibold text-white transition hover:bg-white/10"
+          >
+            Reservasi Meja
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#140E0B] px-5 py-8 text-center text-xs tracking-wide text-[#D6C7BA]/70">
+    KOPI SENJA ROASTERY · Demo Website F&amp;B oleh Wirocode
+  </footer>
+</div>

@@ -1,0 +1,275 @@
+---
+const packages = [
+  {
+    tag: "3H 2M",
+    location: "Derawan & Maratua",
+    title: "Derawan – Maratua Signature Escape",
+    desc: "Snorkeling bersama penyu hijau, jelajah laguna Kakaban, dan menginap di water villa tepi karang.",
+    price: "Rp 2.450.000",
+    inclusions: ["Speedboat PP", "Water Villa", "Snorkeling", "Dokumentasi"],
+    image: "/demo-assets/travel-derawan.webp",
+    alt: "Dermaga kayu di atas laut biru jernih Kepulauan Derawan",
+  },
+  {
+    tag: "4H 3M",
+    location: "Biduk-Biduk & Derawan",
+    title: "Labuan Cermin & Reef Explorer",
+    desc: "Menjelajahi danau dua rasa sebening kaca di Biduk-Biduk dipadu wisata bahari Kepulauan Derawan.",
+    price: "Rp 3.150.000",
+    inclusions: ["Private Transport", "Resort Pilihan", "Drone", "Pemandu Lokal"],
+    image: "/demo-assets/travel-labuan.webp",
+    alt: "Danau Labuan Cermin yang jernih dikelilingi hutan hujan tropis Kalimantan",
+  },
+];
+
+const days = [
+  { day: "Hari 01", title: "Penjemputan Bandara & Speedboat Pulau Derawan", desc: "Tiba di Bandara Kalimarau, perjalanan darat menuju Tanjung Batu, dan check-in resort atas air." },
+  { day: "Hari 02", title: "Island Hopping Sangalaki, Kakaban & Kehe Daing", desc: "Berenang di danau ubur-ubur tanpa sengat, melihat pari manta, dan sesi foto drone di laguna." },
+  { day: "Hari 03", title: "Sunrise Dermaga & Kepulangan", desc: "Sarapan santai menghadap laut, belanja oleh-oleh khas pesisir, dan pengantaran kembali ke bandara." },
+];
+
+const included = [
+  "Speedboat antar-pulau & BBM penuh",
+  "Penginapan AC tepi pantai / water villa",
+  "Makan 3x sehari menu hidangan laut segar",
+  "Alat snorkeling lengkap, pelampung & drone",
+  "Pemandu wisata lokal berlisensi",
+];
+---
+
+<div class="relative overflow-x-clip bg-[#F7FAFC] text-[#061A2E]">
+  <header class="border-b border-white/10 bg-[#061A2E]/90 text-white backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="#beranda-travel" class="flex items-center gap-2.5 text-base font-bold tracking-tight">
+        <i class="fa-solid fa-compass text-teal-400"></i>
+        <span>BORNEO <span class="text-teal-300">EXPLORE</span></span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-white/80 md:flex" aria-label="Navigasi demo travel">
+        <a class="cursor-pointer transition hover:text-white" href="#paket">Paket Trip</a>
+        <a class="cursor-pointer transition hover:text-white" href="#itinerary">Itinerary</a>
+        <a class="cursor-pointer transition hover:text-white" href="#kontak">Kontak</a>
+        <button
+          type="button"
+          data-demo-cta="Booking Trip"
+          class="cursor-pointer rounded-full bg-teal-500 px-5 py-2 text-xs font-bold text-white transition hover:bg-teal-400"
+        >
+          Booking
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Full-bleed Aerial Hero -->
+  <section id="beranda-travel" class="relative isolate overflow-hidden pb-20 pt-20 text-white sm:pb-24 sm:pt-28">
+    <img
+      src="/demo-assets/travel-hero.webp"
+      alt="Foto udara pulau tropis Derawan dan laguna biru toska Kalimantan Timur"
+      class="absolute inset-0 -z-20 size-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#061A2E]/85 via-[#061A2E]/70 to-[#061A2E]/90"></div>
+
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="max-w-3xl">
+        <p class="reveal inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-200 backdrop-blur-md">
+          <i class="fa-solid fa-location-dot text-amber-400"></i>
+          Kalimantan Timur · Open Trip &amp; Private Charter
+        </p>
+
+        <h1 class="reveal mt-6 text-balance text-4xl font-bold leading-[1.06] tracking-[-0.025em] sm:text-6xl" style="--d:80ms">
+          Jelajahi Surga Bahari Derawan &amp; Labuan Cermin.
+        </h1>
+
+        <p class="reveal mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg" style="--d:160ms">
+          Paket perjalanan laut terkurasi dengan itinerary terstruktur, dokumentasi udara, dan pendamping lokal berpengalaman.
+        </p>
+
+        <div class="reveal mt-8 flex flex-wrap gap-3.5" style="--d:240ms">
+          <a
+            href="#paket"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-amber-500 px-7 text-sm font-bold text-[#061A2E] shadow-lg transition hover:bg-amber-400"
+          >
+            Pilih Paket Trip <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+          <button
+            type="button"
+            data-demo-cta="Tanya Admin"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
+          >
+            <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> Tanya Admin
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal mt-14 grid gap-3 rounded-2xl border border-white/15 bg-[#061A2E]/60 p-4 backdrop-blur-xl sm:grid-cols-3 sm:p-5" style="--d:300ms">
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-500/20 text-teal-300">
+            <i class="fa-solid fa-ship"></i>
+          </span>
+          <div>
+            <p class="text-sm font-bold text-white">Private &amp; Open Trip</p>
+            <p class="text-xs text-slate-300">Jadwal fleksibel grup atau keluarga</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-amber-500/20 text-amber-300">
+            <i class="fa-solid fa-camera"></i>
+          </span>
+          <div>
+            <p class="text-sm font-bold text-white">Dokumentasi Drone</p>
+            <p class="text-xs text-slate-300">Foto &amp; video underwater disertakan</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-500/20 text-teal-300">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+          <div>
+            <p class="text-sm font-bold text-white">Pemandu Tersertifikasi</p>
+            <p class="text-xs text-slate-300">Pendamping lokal berpengalaman</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Wisata -->
+  <section id="paket" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 lg:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="reveal text-xs font-bold uppercase tracking-[0.2em] text-teal-700">Paket Wisata Populer</p>
+        <h2 class="reveal mt-2 text-3xl font-bold tracking-[-0.02em] text-[#061A2E] sm:text-4xl">
+          Pilihan perjalanan terfavorit
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-600">
+        Harga transparan per peserta sudah termasuk akomodasi, transportasi laut, konsumsi, dan dokumentasi.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      {packages.map((p, i) => (
+        <article
+          class="reveal group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          style={`--d:${i * 120}ms`}
+        >
+          <div class="relative overflow-hidden">
+            <img
+              src={p.image}
+              alt={p.alt}
+              loading="lazy"
+              class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute left-4 top-4 rounded-full bg-[#061A2E]/90 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
+              {p.tag}
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <p class="text-xs font-bold uppercase tracking-[0.15em] text-teal-700">{p.location}</p>
+            <h3 class="mt-1.5 text-xl font-bold text-[#061A2E] sm:text-2xl">{p.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{p.desc}</p>
+
+            <div class="mb-6 mt-4 flex flex-wrap gap-2">
+              {p.inclusions.map((inc) => (
+                <span class="rounded-md bg-[#F0F7F8] px-2.5 py-1 text-xs font-medium text-teal-900">
+                  {inc}
+                </span>
+              ))}
+            </div>
+
+            <div class="mt-auto flex flex-wrap items-end justify-between gap-4 border-t border-slate-100 pt-5">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Mulai dari</p>
+                <p class="text-2xl font-bold text-[#061A2E]">{p.price}</p>
+              </div>
+              <button
+                type="button"
+                data-demo-cta={`Booking ${p.title}`}
+                class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#061A2E] px-6 text-sm font-semibold text-white transition hover:bg-teal-700"
+              >
+                Booking Paket <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Itinerary + Fasilitas Termasuk -->
+  <section id="itinerary" class="scroll-mt-16 bg-white py-20 lg:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="reveal text-xs font-bold uppercase tracking-[0.2em] text-teal-700">Cuplikan Itinerary</p>
+          <h2 class="reveal mt-2 text-3xl font-bold tracking-[-0.02em] text-[#061A2E] sm:text-4xl">
+            Rencana perjalanan rapi hari demi hari
+          </h2>
+
+          <ol class="relative mt-10 space-y-6 border-l-2 border-teal-200 pl-7">
+            {days.map((d, i) => (
+              <li class="reveal relative" style={`--d:${i * 90}ms`}>
+                <span class="absolute -left-[2.2rem] top-1 grid size-5 place-items-center rounded-full bg-teal-600 ring-4 ring-white">
+                  <span class="size-2 rounded-full bg-white"></span>
+                </span>
+                <div class="rounded-2xl border border-slate-200 bg-[#F7FAFC] p-5">
+                  <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{d.day}</p>
+                  <h3 class="mt-1 text-base font-bold text-[#061A2E]">{d.title}</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{d.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="reveal lg:col-span-5" style="--d:140ms">
+          <div class="rounded-3xl border border-slate-200 bg-[#F7FAFC] p-7 sm:p-8 lg:sticky lg:top-20">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">Fasilitas Termasuk</p>
+            <h3 class="mt-2 text-2xl font-bold text-[#061A2E]">Semua kebutuhan trip sudah disiapkan</h3>
+            <ul class="mt-6 space-y-3.5 text-sm text-slate-700">
+              {included.map((item) => (
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check mt-0.5 text-teal-600"></i>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              data-demo-cta="Konsultasi Jadwal Trip"
+              class="mt-8 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-700 px-6 text-sm font-bold text-white transition hover:bg-teal-600"
+            >
+              Konsultasi Jadwal <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section id="kontak" class="scroll-mt-16 px-5 py-16">
+    <div class="reveal mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-[#061A2E] via-[#0B2E46] to-teal-900 p-8 text-white shadow-2xl sm:p-12">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Reservasi Keberangkatan</p>
+          <h2 class="mt-2 text-2xl font-bold sm:text-4xl">Amankan jadwal liburan Anda sekarang.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+            Kuota kapal dan penginapan terbatas setiap akhir pekan. Hubungi admin untuk jadwal open trip maupun penawaran private grup.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-demo-cta="Booking via WhatsApp"
+          class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-white px-7 text-sm font-bold text-[#061A2E] transition hover:bg-slate-100"
+        >
+          <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i> Booking via WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 bg-white px-5 py-8 text-center text-xs text-slate-500">
+    © Borneo Explore Travel · Demo Website Wisata oleh Wirocode
+  </footer>
+</div>

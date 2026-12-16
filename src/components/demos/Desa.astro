@@ -1,0 +1,300 @@
+---
+const tiles = [
+  { icon: "fa-file-signature", title: "Surat Menyurat", desc: "Ajukan surat keterangan & domisili secara daring." },
+  { icon: "fa-users", title: "Data Penduduk", desc: "Ringkasan statistik demografi warga yang terbarui." },
+  { icon: "fa-store", title: "UMKM Desa", desc: "Direktori produk unggulan pelaku usaha warga." },
+  { icon: "fa-hand-holding-dollar", title: "Transparansi APBDes", desc: "Laporan realisasi anggaran terbuka untuk publik." },
+];
+
+const apbdes = [
+  { label: "Pembangunan Infrastruktur Desa", pct: "48%", width: "w-[48%]", bar: "bg-emerald-700" },
+  { label: "Pemberdayaan UMKM & Ekonomi Warga", pct: "30%", width: "w-[30%]", bar: "bg-amber-600" },
+  { label: "Layanan Kesehatan & Administrasi Publik", pct: "22%", width: "w-[22%]", bar: "bg-emerald-500" },
+];
+
+const news = [
+  {
+    date: "08 Des 2026",
+    category: "Pemerintahan",
+    title: "Musyawarah Perencanaan Pembangunan 2026",
+    summary: "Warga dan perangkat desa menyepakati prioritas jalan tani, sanitasi lingkungan, dan dukungan UMKM.",
+    image: "/demo-assets/desa-community.webp",
+    alt: "Balai desa modern dengan arsitektur kayu dan taman tropis",
+  },
+  {
+    date: "02 Des 2026",
+    category: "Potensi Desa",
+    title: "Pengembangan Ekowisata Sungai & Kebun",
+    summary: "Jalur wisata kayu ramah lingkungan resmi dibuka untuk mendukung pendapatan kelompok sadar wisata.",
+    image: "/demo-assets/desa-ecotourism.webp",
+    alt: "Jalur wisata kayu di tepi sungai jernih dan hutan hijau desa",
+  },
+];
+---
+
+<div class="relative overflow-x-clip bg-[#F6F9F7] text-emerald-950">
+  <header class="border-b border-white/10 bg-emerald-950/90 text-white backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="#beranda-desa" class="flex items-center gap-3 font-bold">
+        <span class="grid size-9 place-items-center rounded-xl border border-white/20 bg-emerald-800">
+          <i class="fa-solid fa-leaf text-sm text-amber-300"></i>
+        </span>
+        <span class="text-base tracking-tight">Desa Sebidai <span class="font-normal text-emerald-200">Mandiri</span></span>
+      </a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-emerald-100 md:flex" aria-label="Navigasi demo desa">
+        <a class="cursor-pointer transition hover:text-white" href="#layanan">Layanan</a>
+        <a class="cursor-pointer transition hover:text-white" href="#potensi">Potensi &amp; APBDes</a>
+        <a class="cursor-pointer transition hover:text-white" href="#berita">Berita</a>
+        <button
+          type="button"
+          data-demo-cta="Layanan Warga"
+          class="cursor-pointer rounded-full bg-white px-5 py-2 text-xs font-bold text-emerald-950 transition hover:bg-emerald-50"
+        >
+          Layanan Warga
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Full-bleed Landscape Hero -->
+  <section id="beranda-desa" class="relative isolate overflow-hidden pb-32 pt-16 text-white sm:pb-36 sm:pt-24">
+    <img
+      src="/demo-assets/desa-hero.webp"
+      alt="Pemandangan pagi desa tropis di Kalimantan dengan sungai tenang dan perbukitan hijau"
+      class="absolute inset-0 -z-20 size-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-emerald-950/90 via-emerald-950/70 to-emerald-900/45"></div>
+
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="reveal inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-emerald-100 backdrop-blur-md">
+          <i class="fa-solid fa-circle-check text-amber-300"></i>
+          Portal Resmi Pemerintah Desa Sebidai Mandiri
+        </p>
+
+        <h1 class="reveal mt-6 text-balance text-4xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[3.35rem]" style="--d:80ms">
+          Transparansi Informasi &amp; Kemajuan Potensi Desa.
+        </h1>
+
+        <p class="reveal mt-5 max-w-xl text-base leading-relaxed text-emerald-50/90 sm:text-lg" style="--d:160ms">
+          Pusat informasi resmi pemerintahan desa untuk mempermudah layanan administrasi warga, keterbukaan anggaran, dan promosi potensi lokal.
+        </p>
+
+        <div class="reveal mt-8 flex flex-wrap gap-3.5" style="--d:240ms">
+          <a
+            href="#layanan"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-amber-400 px-6 text-sm font-bold text-emerald-950 shadow-lg transition hover:bg-amber-300"
+          >
+            Layanan Warga <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+          <a
+            href="#potensi"
+            class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
+          >
+            <i class="fa-solid fa-map-location-dot text-amber-300"></i> Peta Potensi
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-5" style="--d:200ms">
+        <div class="rounded-2xl border border-white/20 bg-emerald-950/65 p-6 shadow-2xl backdrop-blur-xl">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">Data Ringkas Desa</span>
+            <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-100">Tahun 2026</span>
+          </div>
+          <dl class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
+              <dt class="text-xs font-medium text-emerald-100/85">Total Penduduk</dt>
+              <dd class="text-xl font-bold text-white">3.420</dd>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
+              <dt class="text-xs font-medium text-emerald-100/85">UMKM Binaan</dt>
+              <dd class="text-xl font-bold text-amber-300">48</dd>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
+              <dt class="text-xs font-medium text-emerald-100/85">APBDes Terbuka</dt>
+              <dd class="text-xl font-bold text-emerald-300">100%</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlapping 4 Civic Service Cards -->
+  <section id="layanan" class="relative z-10 mx-auto -mt-16 max-w-6xl scroll-mt-24 px-5">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {tiles.map((t, i) => (
+        <article
+          class="reveal group flex flex-col rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-lg shadow-emerald-950/5 transition duration-300 hover:-translate-y-1 hover:border-emerald-700/30 hover:shadow-xl"
+          style={`--d:${i * 80}ms`}
+        >
+          <span class="grid size-11 place-items-center rounded-xl border border-emerald-200 bg-emerald-50 text-lg text-emerald-800 transition group-hover:bg-emerald-800 group-hover:text-white">
+            <i class={`fa-solid ${t.icon}`}></i>
+          </span>
+          <h2 class="mt-5 text-base font-bold text-emerald-950">{t.title}</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-emerald-900/70">{t.desc}</p>
+          <button
+            type="button"
+            data-demo-cta={t.title}
+            class="mt-auto inline-flex cursor-pointer items-center gap-1.5 pt-4 text-xs font-bold text-emerald-800 transition hover:text-emerald-600"
+          >
+            Akses layanan <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Potensi & APBDes Bento Showcase -->
+  <section id="potensi" class="mx-auto max-w-6xl scroll-mt-16 px-5 py-20 lg:py-24">
+    <div class="mb-10">
+      <p class="reveal text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Potensi &amp; Transparansi</p>
+      <h2 class="reveal mt-2 text-3xl font-bold tracking-[-0.02em] text-emerald-950 sm:text-4xl">
+        Pembangunan terbuka &amp; ekonomi berkelanjutan
+      </h2>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-12">
+      <article class="reveal group overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm lg:col-span-7">
+        <div class="relative overflow-hidden">
+          <img
+            src="/demo-assets/desa-ecotourism.webp"
+            alt="Potensi ekowisata sungai dan hutan hijau Desa Sebidai Mandiri"
+            loading="lazy"
+            class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-emerald-900 shadow-xs">
+            Potensi Unggulan
+          </span>
+        </div>
+        <div class="p-6 sm:p-7">
+          <h3 class="text-xl font-bold text-emerald-950">Ekowisata Sungai &amp; Sentra UMKM Warga</h3>
+          <p class="mt-2 text-sm leading-relaxed text-emerald-900/75">
+            Sinergi wisata alam berbasis masyarakat dengan 48 unit usaha olahan pangan, kerajinan bambu, dan hasil perkebunan warga.
+          </p>
+          <button
+            type="button"
+            data-demo-cta="Peta Potensi & Direktori UMKM"
+            class="mt-5 inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-emerald-800 hover:text-emerald-600"
+          >
+            Jelajahi direktori UMKM <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </article>
+
+      <div class="reveal flex flex-col justify-between rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-sm sm:p-8 lg:col-span-5" style="--d:120ms">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">Transparansi APBDes 2026</span>
+            <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">Terpublikasi</span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-emerald-950">Alokasi Prioritas Anggaran Desa</h3>
+          <p class="mt-2 text-sm text-emerald-900/70">
+            Ringkasan pos utama anggaran yang dapat dipantau langsung oleh seluruh warga desa.
+          </p>
+
+          <div class="mt-7 space-y-5">
+            {apbdes.map((item) => (
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-emerald-950">
+                  <span>{item.label}</span>
+                  <span class="font-bold text-emerald-800">{item.pct}</span>
+                </div>
+                <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-emerald-100">
+                  <div class={`h-full rounded-full ${item.width} ${item.bar}`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-demo-cta="Unduh Laporan APBDes"
+          class="mt-8 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-emerald-900/15 bg-[#F6F9F7] px-4 text-sm font-bold text-emerald-900 transition hover:bg-emerald-50"
+        >
+          Lihat Rincian Anggaran <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Berita & Pengumuman -->
+  <section id="berita" class="mx-auto max-w-6xl scroll-mt-16 px-5 pb-20 lg:pb-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="reveal text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Kabar Desa</p>
+        <h2 class="reveal mt-2 text-3xl font-bold tracking-[-0.02em] text-emerald-950 sm:text-4xl">
+          Berita &amp; Pengumuman Terbaru
+        </h2>
+      </div>
+      <button
+        type="button"
+        data-demo-cta="Semua Berita Desa"
+        class="cursor-pointer text-sm font-bold text-emerald-800 hover:underline"
+      >
+        Semua berita →
+      </button>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {news.map((n, i) => (
+        <article
+          class="reveal group overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+          style={`--d:${i * 100}ms`}
+        >
+          <div class="relative overflow-hidden">
+            <img
+              src={n.image}
+              alt={n.alt}
+              loading="lazy"
+              class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-emerald-900 shadow-xs">
+              {n.category}
+            </span>
+          </div>
+          <div class="p-6">
+            <p class="text-xs font-semibold text-emerald-700">{n.date}</p>
+            <h3 class="mt-2 text-xl font-bold leading-snug text-emerald-950">{n.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-emerald-900/75">{n.summary}</p>
+            <button
+              type="button"
+              data-demo-cta={n.title}
+              class="mt-5 inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-emerald-800 transition hover:text-emerald-600"
+            >
+              Baca selengkapnya <i class="fa-solid fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Balai Desa CTA -->
+  <section id="kontak" class="scroll-mt-16 px-5 pb-20">
+    <div class="reveal mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 to-emerald-950 p-8 text-white shadow-xl sm:p-12">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">Pelayanan Publik</p>
+          <h2 class="mt-2 text-2xl font-bold sm:text-3xl">Butuh bantuan administrasi warga?</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-emerald-100/90 sm:text-base">
+            Kunjungi Balai Desa Sebidai Mandiri atau hubungi perangkat desa. Jam layanan resmi: Senin–Jumat, 08.00–15.00 WITA.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-demo-cta="Kontak Balai Desa"
+          class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-white px-7 text-sm font-bold text-emerald-950 transition hover:bg-emerald-50"
+        >
+          <i class="fa-solid fa-phone text-emerald-700"></i> Kontak Balai Desa
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-emerald-900/10 bg-white px-5 py-8 text-center text-xs text-emerald-900/70">
+    Pemerintah Desa Sebidai Mandiri · Demo Portal Resmi oleh Wirocode
+  </footer>
+</div>

@@ -115,6 +115,10 @@ export function localAdminSessionCookie(token: string): string {
   return `${sessionCookieName}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${sessionLifetimeSeconds}`;
 }
 
+export function clearLocalAdminSessionCookie(): string {
+  return `${sessionCookieName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`;
+}
+
 export async function verifyLocalAdminPassword(
   password: string,
   expectedPassword: string,

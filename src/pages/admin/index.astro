@@ -1,354 +1,639 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Container from "../../components/Container.astro";
 ---
 
-<Base title="Kelola layanan — Wirocode">
-  <main class="min-h-screen bg-surface py-10 sm:py-14">
-    <Container>
-      <a class="text-sm font-semibold text-brand hover:underline" href="/">← Kembali ke situs</a>
-      <div class="mt-8">
-        <h1 class="text-3xl font-bold tracking-tight text-brand-dark">Kelola layanan</h1>
-        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Tambahkan atau ubah informasi layanan. Perubahan disimpan ke database dan langsung tampil di situs.
-        </p>
-        <p id="notice" class="mt-4 min-h-6 text-sm font-medium text-brand-dark" role="status" aria-live="polite"></p>
+<Base title="Panel admin — Wirocode">
+  <div class="min-h-screen bg-surface text-ink lg:grid lg:grid-cols-[16rem_1fr]">
+    <aside class="flex flex-col bg-brand-dark p-4 text-canvas lg:sticky lg:top-0 lg:h-screen lg:p-6">
+      <div class="flex items-center justify-between lg:block">
+        <p class="text-lg font-bold">Wirocode<span class="text-accent">.</span> <span class="text-xs font-medium text-canvas/60">CMS</span></p>
+        <a class="text-xs text-canvas/70 hover:text-canvas lg:mt-1 lg:inline-block" href="/" target="_blank" rel="noopener">Lihat situs ↗</a>
       </div>
+      <nav id="tabs" aria-label="Menu admin" class="mt-4 flex gap-2 overflow-x-auto lg:mt-8 lg:flex-col"></nav>
+      <div class="mt-4 border-t border-canvas/10 pt-4 lg:mt-auto">
+        <button
+          id="logout-btn"
+          type="button"
+          class="min-h-11 w-full rounded-lg border border-canvas/20 px-4 text-left text-sm font-semibold text-canvas/85 transition-colors hover:border-canvas/40 hover:bg-canvas/10 hover:text-canvas focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          Keluar
+        </button>
+      </div>
+    </aside>
 
-      <section class="mt-6 rounded-2xl border border-line bg-canvas p-5 sm:p-8" aria-labelledby="form-title">
-        <h2 id="form-title" class="text-xl font-semibold text-brand-dark">Informasi layanan</h2>
-        <form id="service-form" class="mt-6 grid gap-5 md:grid-cols-2">
-          <input id="service-id" type="hidden" />
+    <main class="p-4 sm:p-8">
+      <p id="notice" class="sticky top-2 z-10 mb-4 hidden rounded-lg border px-4 py-3 text-sm font-medium" role="status" aria-live="polite"></p>
+      <div id="view"></div>
+    </main>
+  </div>
 
-          <label class="grid gap-2 text-sm font-semibold text-ink">
-            Nama layanan
-            <input id="name" name="name" required maxlength="100" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
-          </label>
-
-          <label class="grid gap-2 text-sm font-semibold text-ink">
-            Ikon atau simbol
-            <input id="icon" name="icon" required maxlength="20" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
-          </label>
-
-          <label class="grid gap-2 text-sm font-semibold text-ink md:col-span-2">
-            Deskripsi
-            <textarea id="summary" name="summary" required maxlength="1000" rows="4" class="rounded-lg border border-line p-3 font-normal focus-visible:outline-2 focus-visible:outline-accent"></textarea>
-          </label>
-
-          <label class="grid gap-2 text-sm font-semibold text-ink">
-            Harga mulai (Rp, opsional)
-            <input id="starting-price" name="startingPrice" type="number" min="1" step="1" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
-          </label>
-
-          <label class="grid gap-2 text-sm font-semibold text-ink">
-            Urutan tampil
-            <input id="order" name="order" type="number" min="0" max="99999" step="1" value="0" required class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
-          </label>
-
-          <label class="grid gap-2 text-sm font-semibold text-ink">
-            Judul SEO (opsional, maks. 60 karakter)
-            <input id="meta-title" name="metaTitle" maxlength="60" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
-          </label>
-
-          <label class="grid gap-2 text-sm font-semibold text-ink">
-            Deskripsi SEO (opsional, maks. 155 karakter)
-            <input id="meta-description" name="metaDescription" maxlength="155" class="min-h-11 rounded-lg border border-line px-3 font-normal focus-visible:outline-2 focus-visible:outline-accent" />
-          </label>
-
-          <label class="flex min-h-11 items-center gap-3 text-sm font-semibold text-ink md:col-span-2">
-            <input id="active" name="active" type="checkbox" checked class="size-4 accent-brand" />
-            Tampilkan layanan di situs
-          </label>
-
-          <div class="flex flex-wrap gap-3 md:col-span-2">
-            <button id="submit-button" type="submit" class="min-h-11 rounded-lg bg-brand px-5 font-semibold text-canvas hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Simpan layanan
-            </button>
-            <button id="cancel-button" type="button" class="hidden min-h-11 rounded-lg border border-line px-5 font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-              Batal mengubah
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <section class="mt-8" aria-labelledby="list-title">
-        <h2 id="list-title" class="text-xl font-semibold text-brand-dark">Daftar layanan</h2>
-        <div id="service-list" class="mt-4 grid gap-4" aria-live="polite">
-          <p class="text-sm text-ink-soft" role="status">Memuat daftar layanan…</p>
-        </div>
-      </section>
-    </Container>
-  </main>
+  <dialog
+    id="confirm-dialog"
+    closedby="any"
+    aria-labelledby="confirm-title"
+    class="m-auto w-[min(100%-2rem,26rem)] rounded-2xl border border-line bg-canvas p-6 text-ink shadow-2xl backdrop:bg-brand-dark/50 backdrop:backdrop-blur-xs"
+  >
+    <h2 id="confirm-title" class="text-lg font-bold text-brand-dark">Konfirmasi hapus</h2>
+    <p id="confirm-message" class="mt-2 text-sm leading-relaxed text-ink-soft"></p>
+    <div class="mt-6 flex justify-end gap-3">
+      <button
+        id="confirm-cancel"
+        type="button"
+        class="min-h-11 rounded-lg border border-line bg-canvas px-4 text-sm font-semibold text-brand-dark hover:bg-surface"
+      >
+        Batal
+      </button>
+      <button
+        id="confirm-ok"
+        type="button"
+        class="min-h-11 rounded-lg bg-red-600 px-5 text-sm font-semibold text-canvas hover:bg-red-700"
+      >
+        Hapus
+      </button>
+    </div>
+  </dialog>
 </Base>
 
 <script>
-  interface Service {
+  import { sanitizeIconHtml } from "../../lib/icon";
+
+  type FieldType = "text" | "textarea" | "number" | "url" | "checkbox";
+  interface Field {
+    key: string;
+    label: string;
+    type: FieldType;
+    required?: boolean;
+    max?: number;
+    help?: string;
+    full?: boolean;
+  }
+  interface Resource {
     id: string;
-    name: string;
-    summary: string;
-    icon: string;
-    startingPrice: number | null;
-    order: number;
-    active: boolean;
-    metaTitle: string;
-    metaDescription: string;
+    title: string;
+    endpoint: string;
+    description: string;
+    fields: Field[];
+    summary: (item: Item) => string;
+    primary: string;
+  }
+  type Item = Record<string, unknown> & { id: string };
+
+  const orderField: Field = { key: "order", label: "Urutan tampil (kecil = awal)", type: "number", required: true };
+  const activeField: Field = { key: "active", label: "Tampilkan di situs", type: "checkbox" };
+
+  const resources: Resource[] = [
+    {
+      id: "services",
+      title: "Layanan",
+      endpoint: "/api/admin/services",
+      description: "Layanan yang tampil di bagian Layanan beranda.",
+      primary: "name",
+      summary: (i) => String(i.summary ?? ""),
+      fields: [
+        { key: "name", label: "Nama layanan", type: "text", required: true, max: 100 },
+        { key: "icon", label: "Ikon atau kode HTML", type: "textarea", required: true, max: 1000, help: 'Emoji/simbol atau HTML aman, mis. <i class="fa-solid fa-code"></i>.' },
+        { key: "summary", label: "Deskripsi", type: "textarea", required: true, max: 1000, full: true },
+        { key: "startingPrice", label: "Harga mulai (Rp, opsional)", type: "number" },
+        orderField,
+        { key: "metaTitle", label: "Judul SEO (opsional)", type: "text", max: 60 },
+        { key: "metaDescription", label: "Deskripsi SEO (opsional)", type: "text", max: 155 },
+        activeField,
+      ],
+    },
+    {
+      id: "portfolio",
+      title: "Portofolio",
+      endpoint: "/api/admin/portfolio",
+      description: "Proyek yang tampil di bagian Portofolio.",
+      primary: "title",
+      summary: (i) => `${i.category ?? ""} — ${i.description ?? ""}`,
+      fields: [
+        { key: "title", label: "Judul proyek", type: "text", required: true, max: 120 },
+        { key: "category", label: "Kategori", type: "text", required: true, max: 60 },
+        { key: "description", label: "Deskripsi", type: "textarea", required: true, max: 600, full: true },
+        { key: "imageUrl", label: "URL gambar (opsional)", type: "text", max: 500, help: "Tempel tautan https://… atau path internal seperti /portfolio/nama.png. Kosongkan untuk tampilan bawaan." },
+        { key: "demoUrl", label: "URL demo (opsional)", type: "text", max: 500, help: "Isi tautan https://… atau halaman demo internal seperti /demo/nama/." },
+        orderField,
+        activeField,
+      ],
+    },
+    {
+      id: "testimonials",
+      title: "Testimoni",
+      endpoint: "/api/admin/testimonials",
+      description: "Testimoni klien. Hanya tampilkan yang sudah disetujui klien.",
+      primary: "name",
+      summary: (i) => `${i.company ?? ""} — “${i.content ?? ""}”`,
+      fields: [
+        { key: "name", label: "Nama", type: "text", required: true, max: 100 },
+        { key: "company", label: "Perusahaan/instansi", type: "text", required: true, max: 100 },
+        { key: "content", label: "Isi testimoni", type: "textarea", required: true, max: 600, full: true },
+        orderField,
+        activeField,
+      ],
+    },
+  ];
+
+  const settingGroups: { title: string; fields: Field[] }[] = [
+    {
+      title: "Identitas situs",
+      fields: [
+        { key: "siteName", label: "Nama situs", type: "text", max: 60 },
+        { key: "siteDescription", label: "Deskripsi situs (SEO)", type: "textarea", max: 160, full: true },
+      ],
+    },
+    {
+      title: "Kontak",
+      fields: [
+        { key: "whatsappNumber", label: "Nomor WhatsApp", type: "text", max: 15, help: "Format 628xxxxxxxxxx, tanpa +, spasi, atau 0 di depan." },
+        { key: "whatsappMessage", label: "Pesan WhatsApp default", type: "textarea", max: 300 },
+        { key: "email", label: "Email", type: "text", max: 120 },
+        { key: "address", label: "Alamat", type: "textarea", max: 300 },
+      ],
+    },
+    {
+      title: "Teks beranda",
+      fields: [
+        { key: "heroTitle", label: "Judul hero", type: "text", max: 120, full: true },
+        { key: "heroDescription", label: "Deskripsi hero", type: "textarea", max: 300, full: true },
+        { key: "aboutTitle", label: "Judul tentang", type: "text", max: 160, full: true },
+        { key: "aboutDescription", label: "Deskripsi tentang", type: "textarea", max: 800, full: true },
+        { key: "footerDescription", label: "Deskripsi footer", type: "text", max: 200, full: true },
+      ],
+    },
+    {
+      title: "Media sosial",
+      fields: [
+        { key: "instagram", label: "Instagram (URL)", type: "url" },
+        { key: "facebook", label: "Facebook (URL)", type: "url" },
+        { key: "linkedin", label: "LinkedIn (URL)", type: "url" },
+        { key: "tiktok", label: "TikTok (URL)", type: "url" },
+        { key: "youtube", label: "YouTube (URL)", type: "url" },
+      ],
+    },
+  ];
+
+  const tabsEl = document.querySelector<HTMLElement>("#tabs")!;
+  const viewEl = document.querySelector<HTMLElement>("#view")!;
+  const noticeEl = document.querySelector<HTMLElement>("#notice")!;
+  const inputClass =
+    "min-h-11 w-full rounded-lg border border-line bg-canvas px-3 py-2 font-normal focus-visible:outline-2 focus-visible:outline-accent";
+  const btnPrimary =
+    "min-h-11 rounded-lg bg-brand px-5 font-semibold text-canvas hover:bg-brand-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  const btnGhost =
+    "min-h-11 rounded-lg border border-line bg-canvas px-4 text-sm font-semibold text-brand-dark hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent";
+
+  function el<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className = "",
+    text = "",
+  ): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
   }
 
-  const form = document.querySelector<HTMLFormElement>("#service-form");
-  const notice = document.querySelector<HTMLElement>("#notice");
-  const serviceList = document.querySelector<HTMLElement>("#service-list");
-  const idField = document.querySelector<HTMLInputElement>("#service-id");
-  const submitButton = document.querySelector<HTMLButtonElement>("#submit-button");
-  const cancelButton = document.querySelector<HTMLButtonElement>("#cancel-button");
-
-  if (!form || !notice || !serviceList || !idField || !submitButton || !cancelButton) {
-    throw new Error("Elemen panel layanan tidak ditemukan.");
+  let noticeTimer: number | undefined;
+  function notify(message: string, isError = false): void {
+    window.clearTimeout(noticeTimer);
+    noticeEl.textContent = message;
+    noticeEl.className = `sticky top-2 z-10 mb-4 rounded-lg border px-4 py-3 text-sm font-medium ${
+      isError ? "border-red-300 bg-red-50 text-red-800" : "border-green-300 bg-green-50 text-green-800"
+    }`;
+    if (!message) noticeEl.classList.add("hidden");
+    else noticeTimer = window.setTimeout(() => noticeEl.classList.add("hidden"), 6000);
   }
 
-  const serviceForm = form;
-  const noticeElement = notice;
-  const serviceListElement = serviceList;
-  const serviceIdField = idField;
-  const submitControl = submitButton;
-  const cancelControl = cancelButton;
-
-  function setNotice(message: string, isError = false): void {
-    noticeElement.textContent = message;
-    noticeElement.classList.toggle("text-red-700", isError);
-    noticeElement.classList.toggle("text-brand-dark", !isError);
-  }
-
-  async function request(url: string, init?: RequestInit): Promise<unknown> {
+  async function api<T = unknown>(url: string, method = "GET", body?: unknown): Promise<T> {
     const response = await fetch(url, {
-      ...init,
-      headers: {
-        ...(init?.headers ?? {}),
-        ...(init?.body ? { "Content-Type": "application/json" } : {}),
-      },
+      method,
+      ...(body !== undefined
+        ? { body: JSON.stringify(body), headers: { "Content-Type": "application/json" } }
+        : {}),
     });
-
+    if (response.status === 401 || response.redirected) {
+      location.href = "/admin/login";
+      throw new Error("Sesi berakhir. Silakan login kembali.");
+    }
     let payload: unknown;
     try {
       payload = await response.json();
     } catch {
-      throw new Error(
-        `Endpoint tidak tersedia (${response.status}). Jalankan aplikasi dengan npm run dev, bukan astro dev.`,
-      );
+      throw new Error(`Endpoint tidak tersedia (${response.status}). Jalankan dengan npm run dev, bukan astro dev.`);
     }
-
     if (!response.ok) {
-      const message =
-        typeof payload === "object" &&
-        payload !== null &&
-        "error" in payload &&
-        typeof payload.error === "string"
-          ? payload.error
-          : "Permintaan tidak dapat diproses.";
-      throw new Error(message);
+      const message = (payload as { error?: unknown })?.error;
+      throw new Error(typeof message === "string" ? message : "Permintaan tidak dapat diproses.");
     }
-    return payload;
+    return payload as T;
   }
 
-  function isService(value: unknown): value is Service {
-    if (typeof value !== "object" || value === null) return false;
-    const service = value as Record<string, unknown>;
-    return (
-      typeof service.id === "string" &&
-      typeof service.name === "string" &&
-      typeof service.summary === "string" &&
-      typeof service.icon === "string" &&
-      (service.startingPrice === null ||
-        (typeof service.startingPrice === "number" &&
-          Number.isSafeInteger(service.startingPrice))) &&
-      typeof service.order === "number" &&
-      typeof service.active === "boolean" &&
-      typeof service.metaTitle === "string" &&
-      typeof service.metaDescription === "string"
-    );
-  }
+  function buildField(field: Field, value: unknown): HTMLElement {
+    const label = el("label", `grid gap-2 text-sm font-semibold text-ink ${field.full ? "md:col-span-2" : ""}`);
+    if (field.type === "checkbox") {
+      label.className = "flex min-h-11 items-center gap-3 text-sm font-semibold text-ink md:col-span-2";
+      const box = el("input");
+      box.type = "checkbox";
+      box.name = field.key;
+      box.className = "size-5 accent-[#1e3a8a]";
+      box.checked = value === undefined ? true : value === true;
+      label.append(box, document.createTextNode(field.label));
+      return label;
+    }
+    label.append(document.createTextNode(field.label + (field.required ? " *" : "")));
+    const input: HTMLInputElement | HTMLTextAreaElement =
+      field.type === "textarea" ? el("textarea") : el("input");
+    input.name = field.key;
+    input.className = inputClass;
+    if (input instanceof HTMLTextAreaElement) input.rows = 3;
+    if (input instanceof HTMLInputElement) {
+      input.type = field.type === "number" ? "number" : field.type === "url" ? "url" : "text";
+      if (field.type === "number") input.step = "1";
+    }
+    if (field.max) input.maxLength = field.max;
+    input.required = Boolean(field.required);
+    input.value = value === null || value === undefined ? (field.key === "order" ? "0" : "") : String(value);
+    label.append(input);
 
-  function createServiceItem(service: Service): HTMLElement {
-    const article = document.createElement("article");
-    article.className = "rounded-xl border border-line bg-canvas p-5 sm:p-6";
-
-    const headingRow = document.createElement("div");
-    headingRow.className = "flex flex-wrap items-start justify-between gap-3";
-    const heading = document.createElement("h3");
-    heading.className = "text-lg font-semibold text-brand-dark";
-    heading.textContent = `${service.icon} ${service.name}`;
-    headingRow.appendChild(heading);
-
-    const state = document.createElement("span");
-    state.className = "rounded-full bg-surface px-3 py-1 text-xs font-semibold text-ink-soft";
-    state.textContent = service.active ? "Aktif" : "Disembunyikan";
-    headingRow.appendChild(state);
-    article.appendChild(headingRow);
-
-    const summary = document.createElement("p");
-    summary.className = "mt-3 text-sm leading-relaxed text-ink-soft";
-    summary.textContent = service.summary;
-    article.appendChild(summary);
-
-    const details = document.createElement("p");
-    details.className = "mt-3 text-sm font-medium text-brand-dark";
-    details.textContent = `Urutan ${service.order} · ${
-      service.startingPrice === null
-        ? "Harga berdasarkan penawaran"
-        : `Mulai Rp${service.startingPrice.toLocaleString("id-ID")}`
-    }`;
-    article.appendChild(details);
-
-    const actions = document.createElement("div");
-    actions.className = "mt-4 flex gap-3";
-    const editButton = document.createElement("button");
-    editButton.type = "button";
-    editButton.className = "min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-    editButton.textContent = "Ubah";
-    editButton.addEventListener("click", () => editService(service));
-    actions.appendChild(editButton);
-
-    const deleteButton = document.createElement("button");
-    deleteButton.type = "button";
-    deleteButton.className = "min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-    deleteButton.textContent = "Hapus";
-    deleteButton.addEventListener("click", () => void deleteService(service));
-    actions.appendChild(deleteButton);
-    article.appendChild(actions);
-    return article;
-  }
-
-  async function loadServices(): Promise<void> {
-    try {
-      const payload = await request("/api/admin/services");
-      if (!Array.isArray(payload) || !payload.every(isService)) {
-        throw new Error("Data layanan yang diterima tidak valid.");
-      }
-
-      if (payload.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "rounded-xl border border-dashed border-line bg-canvas px-6 py-8 text-sm text-ink-soft";
-        empty.textContent = "Belum ada layanan. Tambahkan layanan pertama melalui formulir di atas.";
-        serviceListElement.replaceChildren(empty);
-        return;
-      }
-      serviceListElement.replaceChildren(...payload.map(createServiceItem));
-    } catch (error) {
-      console.error("Unable to load admin services", error);
-      serviceListElement.replaceChildren();
-      setNotice(
-        error instanceof Error ? error.message : "Daftar layanan tidak dapat dimuat.",
-        true,
+    if (field.key === "icon") {
+      const wrap = el("div", "flex items-center gap-3");
+      const preview = el(
+        "span",
+        "grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-surface text-xl text-brand-dark [&_i]:leading-none [&_svg]:size-6",
       );
-    }
-  }
-
-  function getField<T extends HTMLElement>(selector: string): T {
-    const field = serviceForm.querySelector<T>(selector);
-    if (!field) throw new Error(`Kolom ${selector} tidak ditemukan.`);
-    return field;
-  }
-
-  function editService(service: Service): void {
-    serviceIdField.value = service.id;
-    getField<HTMLInputElement>("#name").value = service.name;
-    getField<HTMLInputElement>("#icon").value = service.icon;
-    getField<HTMLTextAreaElement>("#summary").value = service.summary;
-    getField<HTMLInputElement>("#starting-price").value =
-      service.startingPrice?.toString() ?? "";
-    getField<HTMLInputElement>("#order").value = service.order.toString();
-    getField<HTMLInputElement>("#meta-title").value = service.metaTitle;
-    getField<HTMLInputElement>("#meta-description").value =
-      service.metaDescription;
-    getField<HTMLInputElement>("#active").checked = service.active;
-    submitControl.textContent = "Perbarui layanan";
-    cancelControl.classList.remove("hidden");
-    setNotice(`Mengubah layanan: ${service.name}`);
-    getField<HTMLInputElement>("#name").focus();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function resetForm(): void {
-    serviceForm.reset();
-    serviceIdField.value = "";
-    submitControl.textContent = "Simpan layanan";
-    cancelControl.classList.add("hidden");
-  }
-
-  async function deleteService(service: Service): Promise<void> {
-    if (!window.confirm(`Hapus layanan "${service.name}"?`)) return;
-    try {
-      await request("/api/admin/services", {
-        method: "DELETE",
-        body: JSON.stringify({ id: service.id }),
-      });
-      setNotice("Layanan berhasil dihapus.");
-      await loadServices();
-    } catch (error) {
-      setNotice(
-        error instanceof Error ? error.message : "Layanan tidak dapat dihapus.",
-        true,
-      );
-    }
-  }
-
-  serviceForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const name = serviceForm.querySelector<HTMLInputElement>("#name");
-    const summary = serviceForm.querySelector<HTMLTextAreaElement>("#summary");
-    const icon = serviceForm.querySelector<HTMLInputElement>("#icon");
-    const startingPrice = serviceForm.querySelector<HTMLInputElement>("#starting-price");
-    const order = serviceForm.querySelector<HTMLInputElement>("#order");
-    const active = serviceForm.querySelector<HTMLInputElement>("#active");
-    const metaTitle = serviceForm.querySelector<HTMLInputElement>("#meta-title");
-    const metaDescription = serviceForm.querySelector<HTMLInputElement>("#meta-description");
-    if (
-      !name ||
-      !summary ||
-      !icon ||
-      !startingPrice ||
-      !order ||
-      !active ||
-      !metaTitle ||
-      !metaDescription
-    ) {
-      setNotice("Form layanan tidak lengkap.", true);
-      return;
-    }
-
-    submitControl.disabled = true;
-    try {
-      const service = {
-        ...(serviceIdField.value ? { id: serviceIdField.value } : {}),
-        name: name.value,
-        summary: summary.value,
-        icon: icon.value,
-        startingPrice: startingPrice.value ? Number(startingPrice.value) : null,
-        order: Number(order.value),
-        active: active.checked,
-        metaTitle: metaTitle.value,
-        metaDescription: metaDescription.value,
+      preview.setAttribute("aria-hidden", "true");
+      const updateIconPreview = () => {
+        preview.innerHTML = sanitizeIconHtml(input.value) ?? "";
       };
-      await request("/api/admin/services", {
-        method: serviceIdField.value ? "PUT" : "POST",
-        body: JSON.stringify(service),
+      updateIconPreview();
+      input.addEventListener("input", updateIconPreview);
+      wrap.append(preview);
+      if (field.help) wrap.append(el("span", "text-xs font-normal text-ink-soft", field.help));
+      label.append(wrap);
+      return label;
+    }
+
+    if (field.key === "imageUrl") {
+      if (field.help) label.append(el("span", "text-xs font-normal text-ink-soft", field.help));
+      const previewWrap = el("div", "hidden overflow-hidden rounded-xl border border-line bg-surface p-2");
+      const previewImg = el("img", "h-28 w-full rounded-lg object-cover object-top");
+      previewImg.alt = "Pratinjau gambar portofolio";
+      previewWrap.append(previewImg);
+      const isAllowedAsset = (val: string) => {
+        const trimmed = val.trim();
+        if (!trimmed) return false;
+        if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return true;
+        try {
+          const parsed = new URL(trimmed);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+          return false;
+        }
+      };
+      const updateImagePreview = () => {
+        const val = input.value.trim();
+        if (!isAllowedAsset(val)) {
+          previewWrap.classList.add("hidden");
+          previewImg.removeAttribute("src");
+          return;
+        }
+        previewImg.src = val;
+        previewWrap.classList.remove("hidden");
+      };
+      previewImg.addEventListener("error", () => previewWrap.classList.add("hidden"));
+      input.addEventListener("input", updateImagePreview);
+      updateImagePreview();
+      label.append(previewWrap);
+      return label;
+    }
+
+    if (field.help) label.append(el("span", "text-xs font-normal text-ink-soft", field.help));
+    return label;
+  }
+
+  function readForm(form: HTMLFormElement, fields: Field[]): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    for (const field of fields) {
+      const input = form.elements.namedItem(field.key) as HTMLInputElement | HTMLTextAreaElement;
+      if (field.type === "checkbox") out[field.key] = (input as HTMLInputElement).checked;
+      else if (field.type === "number") out[field.key] = input.value === "" ? null : Number(input.value);
+      else out[field.key] = input.value;
+    }
+    return out;
+  }
+
+  // ---------- Ringkasan ----------
+  async function renderDashboard(): Promise<void> {
+    viewEl.replaceChildren(el("h1", "text-2xl font-bold text-brand-dark", "Ringkasan"));
+    const grid = el("div", "mt-6 grid gap-4 sm:grid-cols-3");
+    viewEl.append(grid);
+    const results = await Promise.all(
+      resources.map(async (r) => {
+        try {
+          const items = await api<Item[]>(r.endpoint);
+          return { r, total: items.length, active: items.filter((i) => i.active === true).length };
+        } catch {
+          return { r, total: 0, active: 0 };
+        }
+      }),
+    );
+    for (const { r, total, active } of results) {
+      const card = el("button", "rounded-2xl border border-line bg-canvas p-5 text-left hover:border-brand focus-visible:outline-2 focus-visible:outline-accent");
+      card.type = "button";
+      card.append(el("p", "text-sm text-ink-soft", r.title), el("p", "mt-1 text-3xl font-bold text-brand-dark", String(total)), el("p", "text-xs text-ink-soft", `${active} aktif tampil di situs`));
+      card.addEventListener("click", () => show(r.id));
+      grid.append(card);
+    }
+    const tips = el("div", "mt-8 rounded-2xl border border-line bg-canvas p-5 text-sm leading-relaxed text-ink-soft");
+    tips.append(
+      el("h2", "font-semibold text-brand-dark", "Mulai dari sini"),
+      el("p", "mt-2", "1) Lengkapi Pengaturan (nomor WhatsApp, email, sosial media). 2) Isi Layanan. 3) Tambahkan Portofolio dan Testimoni yang sudah disetujui. Perubahan langsung tampil di situs tanpa deploy ulang."),
+    );
+    viewEl.append(tips);
+  }
+
+  const confirmDialog = document.querySelector<HTMLDialogElement>("#confirm-dialog");
+  const confirmMessage = document.querySelector<HTMLElement>("#confirm-message");
+  const confirmCancel = document.querySelector<HTMLButtonElement>("#confirm-cancel");
+  const confirmOk = document.querySelector<HTMLButtonElement>("#confirm-ok");
+
+  function confirmDelete(message: string): Promise<boolean> {
+    if (!confirmDialog || !confirmMessage || !confirmCancel || !confirmOk) {
+      return Promise.resolve(window.confirm(message));
+    }
+    confirmMessage.textContent = message;
+    return new Promise((resolve) => {
+      const cleanup = () => {
+        confirmCancel.removeEventListener("click", onCancel);
+        confirmOk.removeEventListener("click", onOk);
+        confirmDialog.removeEventListener("cancel", onCancel);
+        confirmDialog.removeEventListener("click", onBackdrop);
+      };
+      const finish = (ok: boolean) => {
+        cleanup();
+        if (confirmDialog.open) confirmDialog.close();
+        resolve(ok);
+      };
+      const onCancel = () => finish(false);
+      const onOk = () => finish(true);
+      const onBackdrop = (event: MouseEvent) => {
+        if (event.target === confirmDialog) finish(false);
+      };
+      confirmCancel.addEventListener("click", onCancel);
+      confirmOk.addEventListener("click", onOk);
+      confirmDialog.addEventListener("cancel", onCancel);
+      confirmDialog.addEventListener("click", onBackdrop);
+      confirmDialog.showModal();
+    });
+  }
+
+  // ---------- CRUD ----------
+  async function renderResource(r: Resource): Promise<void> {
+    viewEl.replaceChildren();
+    viewEl.append(el("h1", "text-2xl font-bold text-brand-dark", r.title), el("p", "mt-1 text-sm text-ink-soft", r.description));
+
+    const formWrap = el("section", "mt-6 rounded-2xl border border-line bg-canvas p-5 sm:p-6");
+    const listWrap = el("section", "mt-6");
+    viewEl.append(formWrap, listWrap);
+
+    let editing: Item | null = null;
+
+    function renderForm(): void {
+      formWrap.replaceChildren();
+      formWrap.append(el("h2", "text-lg font-semibold text-brand-dark", editing ? `Ubah: ${String(editing[r.primary] ?? "")}` : `Tambah ${r.title.toLowerCase()} baru`));
+      const form = el("form", "mt-4 grid gap-4 md:grid-cols-2");
+      for (const f of r.fields) form.append(buildField(f, editing ? editing[f.key] : undefined));
+      const actions = el("div", "flex flex-wrap gap-3 md:col-span-2");
+      const submit = el("button", btnPrimary, "Simpan");
+      submit.type = "submit";
+      actions.append(submit);
+      if (editing) {
+        const cancel = el("button", btnGhost, "Batal");
+        cancel.type = "button";
+        cancel.addEventListener("click", () => { editing = null; renderForm(); });
+        actions.append(cancel);
+      }
+      form.append(actions);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        submit.disabled = true;
+        try {
+          const data = readForm(form, r.fields);
+          if (editing) data.id = editing.id;
+          await api(r.endpoint, editing ? "PUT" : "POST", data);
+          notify("Berhasil disimpan.");
+          editing = null;
+          renderForm();
+          await loadList();
+        } catch (error) {
+          notify(error instanceof Error ? error.message : "Gagal menyimpan.", true);
+        } finally {
+          submit.disabled = false;
+        }
       });
-      resetForm();
-      setNotice("Informasi layanan berhasil disimpan.");
-      await loadServices();
+      formWrap.append(form);
+    }
+
+    async function loadList(): Promise<void> {
+      listWrap.replaceChildren(el("p", "text-sm text-ink-soft", "Memuat…"));
+      try {
+        const items = await api<Item[]>(r.endpoint);
+        listWrap.replaceChildren();
+        if (items.length === 0) {
+          listWrap.append(el("p", "rounded-xl border border-dashed border-line bg-canvas p-6 text-sm text-ink-soft", `Belum ada ${r.title.toLowerCase()}.`));
+          return;
+        }
+        const ul = el("ul", "grid gap-3");
+        const rows: { li: HTMLLIElement; text: string }[] = [];
+
+        if (items.length >= 2) {
+          const searchWrap = el("div", "mb-4");
+          const searchInput = el("input", inputClass);
+          searchInput.type = "search";
+          searchInput.placeholder = `Cari ${r.title.toLowerCase()}…`;
+          searchInput.setAttribute("aria-label", `Cari ${r.title.toLowerCase()}`);
+          searchInput.addEventListener("input", () => {
+            const q = searchInput.value.trim().toLowerCase();
+            for (const row of rows) {
+              row.li.hidden = q !== "" && !row.text.includes(q);
+            }
+          });
+          searchWrap.append(searchInput);
+          listWrap.append(searchWrap);
+        }
+
+        const swapOrder = async (idx: number, targetIdx: number) => {
+          const current = items[idx];
+          const neighbor = items[targetIdx];
+          if (!current || !neighbor) return;
+          const aOrder = Number(current.order ?? idx);
+          const bOrder = Number(neighbor.order ?? targetIdx);
+          try {
+            if (aOrder !== bOrder) {
+              await Promise.all([
+                api(r.endpoint, "PUT", { ...current, order: bOrder }),
+                api(r.endpoint, "PUT", { ...neighbor, order: aOrder }),
+              ]);
+            } else {
+              const reordered = [...items];
+              reordered[idx] = neighbor;
+              reordered[targetIdx] = current;
+              await Promise.all(
+                reordered.map((entry, newOrder) =>
+                  api(r.endpoint, "PUT", { ...entry, order: newOrder }),
+                ),
+              );
+            }
+            notify("Urutan diperbarui.");
+            await loadList();
+          } catch (error) {
+            notify(error instanceof Error ? error.message : "Gagal mengubah urutan.", true);
+          }
+        };
+
+        for (let idx = 0; idx < items.length; idx++) {
+          const item = items[idx]!;
+          const li = el("li", "flex flex-wrap items-start justify-between gap-3 rounded-xl border border-line bg-canvas p-4");
+          const info = el("div", "min-w-0 flex-1");
+          const primaryText = String(item[r.primary] ?? "");
+          const head = el("p", "font-semibold text-brand-dark", primaryText);
+          const badge = el("span", `ml-2 rounded-full px-2 py-0.5 text-xs font-medium ${item.active ? "bg-green-100 text-green-800" : "bg-slate-200 text-slate-700"}`, item.active ? "Aktif" : "Disembunyikan");
+          head.append(badge);
+          const sum = r.summary(item);
+          info.append(head, el("p", "mt-1 line-clamp-2 text-sm text-ink-soft", sum), el("p", "mt-1 text-xs text-ink-soft", `Urutan ${String(item.order)}`));
+          const buttons = el("div", "flex flex-wrap gap-2");
+
+          if (items.length >= 2) {
+            const up = el("button", `${btnGhost} px-3 disabled:opacity-40`, "↑");
+            up.type = "button";
+            up.disabled = idx === 0;
+            up.setAttribute("aria-label", "Naikkan urutan");
+            up.addEventListener("click", () => { void swapOrder(idx, idx - 1); });
+
+            const down = el("button", `${btnGhost} px-3 disabled:opacity-40`, "↓");
+            down.type = "button";
+            down.disabled = idx === items.length - 1;
+            down.setAttribute("aria-label", "Turunkan urutan");
+            down.addEventListener("click", () => { void swapOrder(idx, idx + 1); });
+
+            buttons.append(up, down);
+          }
+
+          const edit = el("button", btnGhost, "Ubah");
+          edit.type = "button";
+          edit.addEventListener("click", () => { editing = item; renderForm(); formWrap.scrollIntoView({ behavior: "smooth" }); });
+          const toggle = el("button", btnGhost, item.active ? "Sembunyikan" : "Tampilkan");
+          toggle.type = "button";
+          toggle.addEventListener("click", async () => {
+            try {
+              await api(r.endpoint, "PUT", { ...item, active: !item.active });
+              notify(item.active ? "Disembunyikan dari situs." : "Ditampilkan di situs.");
+              await loadList();
+            } catch (error) { notify(error instanceof Error ? error.message : "Gagal.", true); }
+          });
+          const del = el("button", "min-h-11 rounded-lg border border-red-200 bg-canvas px-4 text-sm font-semibold text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-accent", "Hapus");
+          del.type = "button";
+          del.addEventListener("click", async () => {
+            const ok = await confirmDelete(`Hapus "${primaryText}"? Tindakan ini tidak dapat dibatalkan.`);
+            if (!ok) return;
+            try {
+              await api(r.endpoint, "DELETE", { id: item.id });
+              notify("Dihapus.");
+              if (editing?.id === item.id) { editing = null; renderForm(); }
+              await loadList();
+            } catch (error) { notify(error instanceof Error ? error.message : "Gagal menghapus.", true); }
+          });
+          buttons.append(edit, toggle, del);
+          li.append(info, buttons);
+          ul.append(li);
+          rows.push({ li, text: `${primaryText} ${sum}`.toLowerCase() });
+        }
+        listWrap.append(ul);
+      } catch (error) {
+        listWrap.replaceChildren(el("p", "text-sm text-red-700", error instanceof Error ? error.message : "Gagal memuat."));
+      }
+    }
+
+    renderForm();
+    await loadList();
+  }
+
+  // ---------- Pengaturan ----------
+  async function renderSettings(): Promise<void> {
+    viewEl.replaceChildren(el("h1", "text-2xl font-bold text-brand-dark", "Pengaturan situs"), el("p", "mt-1 text-sm text-ink-soft", "Kolom yang dikosongkan akan memakai teks bawaan situs."));
+    let values: Record<string, unknown> = {};
+    try {
+      values = await api<Record<string, unknown>>("/api/admin/settings");
     } catch (error) {
-      setNotice(
-        error instanceof Error ? error.message : "Layanan tidak dapat disimpan.",
-        true,
-      );
+      notify(error instanceof Error ? error.message : "Gagal memuat.", true);
+    }
+    const form = el("form", "mt-6 grid gap-6");
+    const all: Field[] = [];
+    for (const group of settingGroups) {
+      const section = el("section", "rounded-2xl border border-line bg-canvas p-5 sm:p-6");
+      section.append(el("h2", "text-lg font-semibold text-brand-dark", group.title));
+      const grid = el("div", "mt-4 grid gap-4 md:grid-cols-2");
+      for (const f of group.fields) { grid.append(buildField(f, values[f.key])); all.push(f); }
+      section.append(grid);
+      form.append(section);
+    }
+    const submit = el("button", `${btnPrimary} w-fit`, "Simpan pengaturan");
+    submit.type = "submit";
+    form.append(submit);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      try {
+        await api("/api/admin/settings", "PUT", readForm(form, all));
+        notify("Pengaturan disimpan.");
+      } catch (error) {
+        notify(error instanceof Error ? error.message : "Gagal menyimpan.", true);
+      } finally { submit.disabled = false; }
+    });
+    viewEl.append(form);
+  }
+
+  // ---------- Navigasi ----------
+  const tabs = [
+    { id: "dashboard", title: "Ringkasan" },
+    ...resources.map((r) => ({ id: r.id, title: r.title })),
+    { id: "settings", title: "Pengaturan" },
+  ];
+
+  function show(id: string): void {
+    notify("");
+    history.replaceState(null, "", `#${id}`);
+    tabsEl.querySelectorAll("button").forEach((b) => {
+      const active = b.dataset.tab === id;
+      b.setAttribute("aria-current", active ? "page" : "false");
+      b.className = `min-h-11 shrink-0 rounded-lg px-4 text-left text-sm font-semibold ${active ? "bg-canvas text-brand-dark" : "text-canvas/80 hover:bg-canvas/10"}`;
+    });
+    const resource = resources.find((r) => r.id === id);
+    const run = resource ? renderResource(resource) : id === "settings" ? renderSettings() : renderDashboard();
+    run.catch((error) => notify(error instanceof Error ? error.message : "Terjadi kesalahan.", true));
+  }
+
+  for (const tab of tabs) {
+    const button = el("button", "", tab.title);
+    button.type = "button";
+    button.dataset.tab = tab.id;
+    button.addEventListener("click", () => show(tab.id));
+    tabsEl.append(button);
+  }
+  show(tabs.some((t) => `#${t.id}` === location.hash) ? location.hash.slice(1) : "dashboard");
+
+  const logoutBtn = document.querySelector<HTMLButtonElement>("#logout-btn");
+  logoutBtn?.addEventListener("click", async () => {
+    logoutBtn.disabled = true;
+    try {
+      await fetch("/api/admin/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
     } finally {
-      submitControl.disabled = false;
+      location.href = "/admin/login";
     }
   });
-
-  cancelControl.addEventListener("click", () => {
-    resetForm();
-    setNotice("");
-  });
-
-  void loadServices();
 </script>

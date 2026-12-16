@@ -1,4 +1,5 @@
 @import "@fontsource-variable/plus-jakarta-sans";
+@import "@fortawesome/fontawesome-free/css/all.css";
 @import "tailwindcss";
 
 @theme {
@@ -25,6 +26,13 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 * {
@@ -36,9 +44,26 @@ body {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  blockquote,
+  li {
+    text-wrap: pretty;
+  }
 }
 
 button,
@@ -46,9 +71,19 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 4px;
+}
+
+input:user-invalid,
+textarea:user-invalid {
+  border-color: #dc2626;
 }
 
 ::selection {
@@ -64,5 +99,86 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.hero-surface {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(14, 165, 233, 0.2), transparent 42%),
+    radial-gradient(circle at 62% 92%, rgba(245, 158, 11, 0.12), transparent 40%),
+    linear-gradient(155deg, #060d1f 0%, #0d1b3e 55%, #13254f 100%);
+}
+
+.cta-surface {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.22), transparent 44%),
+    radial-gradient(circle at 14% 84%, rgba(20, 184, 166, 0.24), transparent 46%),
+    linear-gradient(135deg, #071024 0%, #0c2344 52%, #0d3849 100%);
+}
+
+.hero-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.portfolio-stage-pattern {
+  background-color: #eef2f6;
+  background-image: radial-gradient(rgba(23, 37, 84, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.portfolio-scroll-img {
+  object-position: 50% 0%;
+  transition: object-position 3.8s cubic-bezier(0.37, 0, 0.63, 1);
+  will-change: object-position;
+}
+
+.portfolio-card:hover .portfolio-scroll-img {
+  object-position: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-scroll-img {
+    transition: none;
+  }
+  .portfolio-card:hover .portfolio-scroll-img {
+    object-position: 50% 0%;
+  }
+}
+
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 640px;
+}
+
+.scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), #60a5fa);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: scroll-progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

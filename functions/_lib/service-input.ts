@@ -1,3 +1,5 @@
+import { sanitizeIconHtml } from "../../src/lib/icon";
+
 export interface ServiceInput {
   name: string;
   summary: string;
@@ -61,7 +63,8 @@ export async function readServiceInput(
 
   const name = typeof data.name === "string" ? data.name.trim() : "";
   const summary = typeof data.summary === "string" ? data.summary.trim() : "";
-  const icon = typeof data.icon === "string" ? data.icon.trim() : "";
+  const icon =
+    typeof data.icon === "string" ? sanitizeIconHtml(data.icon) : null;
   const metaTitle =
     typeof data.metaTitle === "string" && data.metaTitle.trim()
       ? data.metaTitle.trim()
@@ -81,8 +84,10 @@ export async function readServiceInput(
   if (!summary || summary.length > 1000) {
     return invalid("Deskripsi wajib diisi dan maksimal 1.000 karakter.");
   }
-  if (!icon || icon.length > 20) {
-    return invalid("Ikon wajib diisi dan maksimal 20 karakter.");
+  if (!icon) {
+    return invalid(
+      "Ikon wajib diisi. Gunakan simbol maksimal 20 karakter atau HTML ikon maksimal 1.000 karakter.",
+    );
   }
   if (
     startingPrice !== null &&

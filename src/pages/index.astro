@@ -1,70 +1,138 @@
 ---
-import { Image } from "astro:assets";
 import BackToTop from "../components/BackToTop.astro";
-import Button from "../components/Button.astro";
 import Container from "../components/Container.astro";
+import ConsultationLink from "../components/ConsultationLink.astro";
 import HeroPreview from "../components/HeroPreview.astro";
 import Section from "../components/Section.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import WhatsAppLink from "../components/WhatsAppLink.astro";
 import Base from "../layouts/Base.astro";
-import { getActivePortfolio, getActiveTestimonials } from "../lib/content";
 import { site } from "../lib/site";
 import { ui } from "../i18n/ui";
 
-const [projects, testimonials] = await Promise.all([
-  getActivePortfolio(),
-  getActiveTestimonials(),
-]);
+const capabilities = [
+  { label: "Mobile-First", dot: "bg-amber-400" },
+  { label: "SEO Optimized", dot: "bg-sky-400" },
+  { label: "Fast Loading", dot: "bg-teal-400" },
+  { label: "Custom UI/UX", dot: "bg-indigo-400" },
+  { label: "Mudah Dikelola", dot: "bg-amber-400" },
+];
+
+const aboutFeatureTones = [
+  {
+    badge: "border-sky-200/80 bg-gradient-to-br from-sky-50 to-blue-100/70 text-brand group-hover:bg-none group-hover:border-brand group-hover:bg-brand group-hover:text-canvas",
+    num: "text-brand/60",
+  },
+  {
+    badge: "border-teal-200/80 bg-gradient-to-br from-teal-50 to-emerald-100/70 text-teal-700 group-hover:bg-none group-hover:border-teal-600 group-hover:bg-teal-600 group-hover:text-canvas",
+    num: "text-teal-700/60",
+  },
+  {
+    badge: "border-amber-200/80 bg-gradient-to-br from-amber-50 to-orange-100/70 text-amber-700 group-hover:bg-none group-hover:border-amber-600 group-hover:bg-amber-600 group-hover:text-canvas",
+    num: "text-amber-700/60",
+  },
+  {
+    badge: "border-indigo-200/80 bg-gradient-to-br from-indigo-50 to-violet-100/70 text-indigo-700 group-hover:bg-none group-hover:border-indigo-600 group-hover:bg-indigo-600 group-hover:text-canvas",
+    num: "text-indigo-700/60",
+  },
+];
+
+const stepTones = [
+  "border-sky-200 bg-sky-50 text-brand group-hover:border-brand group-hover:bg-brand group-hover:text-canvas",
+  "border-teal-200 bg-teal-50 text-teal-700 group-hover:border-teal-600 group-hover:bg-teal-600 group-hover:text-canvas",
+  "border-amber-200 bg-amber-50 text-amber-700 group-hover:border-amber-600 group-hover:bg-amber-600 group-hover:text-canvas",
+  "border-indigo-200 bg-indigo-50 text-indigo-700 group-hover:border-indigo-600 group-hover:bg-indigo-600 group-hover:text-canvas",
+];
 ---
 
 <Base title={`${site.name} — Layanan IT untuk kebutuhan bisnis`}>
   <SiteHeader />
   <BackToTop />
-  <main>
+  <main id="main-content">
     <Section
       id="beranda"
-      className="relative overflow-hidden bg-brand-dark pb-16 pt-28 text-canvas sm:pt-32 lg:pb-20 lg:pt-40"
+      className="hero-surface relative overflow-hidden pb-16 pt-28 text-canvas sm:pt-32 lg:pb-20 lg:pt-36"
     >
+      <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div
-        class="pointer-events-none absolute -right-36 -top-20 size-[26rem] rounded-full bg-accent/10 blur-3xl"
+        class="pointer-events-none absolute -left-24 -top-28 size-[30rem] rounded-full bg-indigo-500/20 blur-[130px]"
         aria-hidden="true"
       >
       </div>
+      <div
+        class="pointer-events-none absolute -right-32 top-8 size-[28rem] rounded-full bg-teal-400/15 blur-[130px]"
+        aria-hidden="true"
+      >
+      </div>
+
       <Container className="relative">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div class="lg:col-span-6">
-            <h1 class="max-w-[40rem] text-balance text-4xl font-bold leading-[1.12] tracking-[-0.02em] text-canvas sm:text-5xl lg:text-[3.45rem]">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-sky-300/20 bg-sky-400/10 px-3.5 py-1.5 backdrop-blur-sm">
+              <span class="size-2 animate-pulse rounded-full bg-amber-400"></span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-200">
+                Partner Teknologi &amp; Web Development
+              </span>
+            </div>
+
+            <h1
+              data-cms="heroTitle"
+              class="mt-6 max-w-[40rem] text-balance text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-canvas sm:text-5xl lg:text-[3.5rem]"
+            >
               {ui.hero.title}
             </h1>
-            <p class="mt-6 max-w-xl text-base leading-relaxed text-canvas/75 sm:text-lg">
+            <p
+              data-cms="heroDescription"
+              class="mt-6 max-w-xl text-base leading-relaxed text-canvas/75 sm:text-lg"
+            >
               {ui.hero.description}
             </p>
             <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <Button href="#layanan" variant="light">
+              <a
+                href="#layanan"
+                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-3 text-sm font-bold text-[#060D1F] shadow-[0_10px_30px_-8px_rgba(245,158,11,0.55)] transition-all duration-200 hover:from-amber-300 hover:to-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
                 {ui.actions.exploreServices}<span aria-hidden="true">→</span>
-              </Button>
-              <Button href="#tentang" variant="outline">
-                {ui.actions.aboutWirocode}<span aria-hidden="true">↗</span>
-              </Button>
-              <WhatsAppLink context={ui.hero.whatsappContext}>
-                {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
-              </WhatsAppLink>
+              </a>
+              <ConsultationLink
+                className="inline-flex min-h-11 rounded-xl border border-canvas/25 bg-canvas/[0.06] px-6 py-2 font-semibold text-canvas backdrop-blur-sm hover:border-teal-300/50 hover:bg-teal-400/10"
+                iconClassName="text-emerald-400"
+              >
+                Konsultasi Gratis
+              </ConsultationLink>
             </div>
           </div>
+
           <div class="lg:col-span-6">
             <HeroPreview />
+          </div>
+        </div>
+
+        <div class="mt-14 flex flex-col justify-between gap-4 border-t border-canvas/10 pt-7 md:flex-row md:items-center">
+          <span class="shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-canvas/55">
+            Standar Pengembangan
+          </span>
+          <div class="flex flex-wrap items-center gap-y-2.5 text-sm font-medium text-canvas/85">
+            {capabilities.map((item, idx) => (
+              <span class:list={["inline-flex items-center gap-2", idx > 0 && "ml-4 border-l border-canvas/10 pl-4 sm:ml-5 sm:pl-5"]}>
+                <span class:list={["size-1.5 rounded-full", item.dot]}></span>
+                {item.label}
+              </span>
+            ))}
           </div>
         </div>
       </Container>
     </Section>
 
-    <Section id="layanan" className="bg-canvas py-16 lg:py-24">
+    <Section id="layanan" className="border-b border-line/70 bg-canvas py-16 lg:py-24">
       <Container>
-        <div class="mb-9 grid gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6">
+        <div class="mb-10 grid gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div class="lg:col-span-7">
-            <h2 class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
+            <p class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-amber-700">
+              <span class="h-px w-6 bg-amber-500" aria-hidden="true"></span>
+              Layanan Kami
+            </p>
+            <h2 class="mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.025em] text-brand-dark sm:text-4xl">
               {ui.sections.servicesTitle}
             </h2>
           </div>
@@ -72,6 +140,7 @@ const [projects, testimonials] = await Promise.all([
             {ui.sections.servicesDescription}
           </p>
         </div>
+
         <div
           id="service-list"
           class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
@@ -84,133 +153,271 @@ const [projects, testimonials] = await Promise.all([
           data-whatsapp-template={site.contact.whatsappTemplate ?? ""}
           data-whatsapp-label={ui.actions.whatsapp}
         >
-          <div class="rounded-xl border border-dashed border-line bg-surface px-6 py-10 sm:px-8 sm:py-12">
-            <p class="max-w-prose text-sm leading-relaxed text-ink-soft" role="status">
-              {ui.sections.servicesLoading}
-            </p>
-          </div>
+          {[0, 1].map(() => (
+            <div
+              class="animate-pulse rounded-2xl border border-line bg-canvas p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-8"
+              aria-hidden="true"
+            >
+              <div class="flex items-center justify-between">
+                <div class="size-12 rounded-xl bg-surface"></div>
+                <div class="h-4 w-6 rounded bg-surface"></div>
+              </div>
+              <div class="mt-6 h-6 w-2/3 rounded-lg bg-surface"></div>
+              <div class="mt-3 h-4 w-full rounded bg-surface"></div>
+              <div class="mt-2 h-4 w-5/6 rounded bg-surface"></div>
+              <div class="mt-8 flex items-center justify-between border-t border-line pt-5">
+                <div class="h-6 w-28 rounded-full bg-surface"></div>
+                <div class="h-9 w-28 rounded-full bg-surface"></div>
+              </div>
+            </div>
+          ))}
+          <span class="sr-only" role="status">{ui.sections.servicesLoading}</span>
         </div>
       </Container>
     </Section>
 
-    <Section id="keunggulan" className="bg-surface py-16 lg:py-24">
+    <Section id="portofolio" labelledBy="portfolio-title" className="border-b border-line/70 bg-[#F4F7FB] py-16 lg:py-24">
       <Container>
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl lg:col-span-6">
-            {ui.sections.advantagesTitle}
-          </h2>
-          <div class="rounded-xl border border-dashed border-line bg-canvas px-6 py-8 lg:col-span-6">
-            <p class="max-w-prose text-sm leading-relaxed text-ink-soft sm:text-base">
-              {ui.sections.advantagesEmpty}
+        <div class="mb-10 grid gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6">
+          <div class="lg:col-span-7">
+            <p class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
+              <span class="h-px w-6 bg-teal-500" aria-hidden="true"></span>
+              Pilihan Karya
             </p>
+            <h2
+              id="portfolio-title"
+              class="mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.025em] text-brand-dark sm:text-4xl"
+            >
+              {ui.sections.portfolioTitle}
+            </h2>
           </div>
-        </div>
-      </Container>
-    </Section>
-
-    <Section id="portofolio" labelledBy="portfolio-title" className="bg-surface py-16 lg:py-24">
-      <Container>
-        <div class="mb-9 grid gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6">
-          <h2 id="portfolio-title" class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl lg:col-span-7">
-            {ui.sections.portfolioTitle}
-          </h2>
           <p class="max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base lg:col-span-5 lg:justify-self-end">
             {ui.sections.portfolioDescription}
           </p>
         </div>
-        {projects.length > 0 ? (
-          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-            {projects.map((project) => (
-              <article class="overflow-hidden rounded-xl border border-line bg-canvas">
-                {project.data.image ? (
-                  <Image
-                    class="block aspect-[1.65] w-full object-cover"
-                    src={project.data.image}
-                    alt={project.data.imageAlt ?? ""}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="grid aspect-[1.65] place-items-center bg-gradient-to-br from-brand-dark to-brand text-canvas" aria-hidden="true">
-                    <span class="rounded-full border border-canvas/30 px-3 py-1.5 text-sm">{project.data.category}</span>
-                  </div>
-                )}
-                <div class="p-5 sm:p-6">
-                  <span class="text-sm font-semibold text-brand">{project.data.category}</span>
-                  <h3 class="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">{project.data.title}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-ink-soft">{project.data.description}</p>
-                  {project.data.demoUrl ? (
-                    <a class="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-brand hover:text-brand-hover" href={project.data.demoUrl} target="_blank" rel="noopener noreferrer">
-                      {ui.actions.viewProject}<span aria-hidden="true">↗</span>
-                    </a>
-                  ) : null}
+
+        <div
+          id="portfolio-list"
+          class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8"
+          aria-live="polite"
+          data-empty-message={ui.sections.portfolioEmpty}
+          data-view-label="Lihat Live Demo"
+        >
+          {[0, 1].map(() => (
+            <div
+              class="animate-pulse overflow-hidden rounded-2xl border border-line bg-canvas shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+              aria-hidden="true"
+            >
+              <div class="h-64 bg-[#EEF2F6] p-6">
+                <div class="flex justify-between">
+                  <div class="h-5 w-20 rounded-full bg-canvas"></div>
+                  <div class="h-5 w-28 rounded-full bg-canvas"></div>
                 </div>
+                <div class="mt-4 h-44 rounded-t-xl bg-canvas"></div>
+              </div>
+              <div class="p-6 sm:p-7">
+                <div class="h-3 w-24 rounded bg-surface"></div>
+                <div class="mt-3 h-6 w-3/4 rounded-lg bg-surface"></div>
+                <div class="mt-3 h-4 w-full rounded bg-surface"></div>
+                <div class="mt-2 h-4 w-4/5 rounded bg-surface"></div>
+                <div class="mt-6 flex gap-3 border-t border-line pt-5">
+                  <div class="h-10 w-36 rounded-xl bg-surface"></div>
+                  <div class="h-10 w-28 rounded-xl bg-surface"></div>
+                </div>
+              </div>
+            </div>
+          ))}
+          <span class="sr-only" role="status">{ui.sections.servicesLoading}</span>
+        </div>
+      </Container>
+    </Section>
+
+    <Section id="tentang" labelledBy="about-title" className="border-b border-stone-200/80 bg-[#FAF8F4] py-16 lg:py-24">
+      <Container>
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
+          <div>
+            <p class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-amber-700 sm:text-sm">
+              <span class="h-px w-6 bg-amber-500" aria-hidden="true"></span>
+              {ui.sections.about.eyebrow}
+            </p>
+            <h2
+              id="about-title"
+              data-cms="aboutTitle"
+              class="mt-4 text-balance text-3xl font-bold leading-tight tracking-[-0.025em] text-brand-dark sm:text-4xl"
+            >
+              {ui.sections.about.title}
+            </h2>
+            <p data-cms="aboutDescription" class="mt-5 max-w-prose text-sm leading-relaxed text-ink-soft sm:text-base">
+              {ui.sections.about.description}
+            </p>
+            <a
+              class="group mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-dark px-5 text-sm font-semibold text-canvas shadow-sm transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              href="#portofolio"
+            >
+              {ui.sections.about.portfolioLink}
+              <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="rounded-3xl border border-stone-200/80 bg-[#F3EFE8]/80 p-4 sm:p-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {ui.sections.about.features.map((feature, idx) => {
+                const tone = aboutFeatureTones[idx % aboutFeatureTones.length]!;
+                return (
+                  <article class="group rounded-2xl border border-stone-200/90 bg-canvas p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg">
+                    <div class="flex items-center justify-between gap-2">
+                      <span
+                        class:list={[
+                          "grid size-11 place-items-center rounded-xl border transition-all duration-300 group-hover:scale-105",
+                          tone.badge,
+                        ]}
+                        aria-hidden="true"
+                      >
+                        {feature.icon === "devices" ? (
+                          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="13" rx="2" />
+                            <path d="M8 21h8m-4-4v4" />
+                          </svg>
+                        ) : feature.icon === "target" ? (
+                          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8" />
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="m14.5 9.5 5-5m-4 0h4v4" />
+                          </svg>
+                        ) : feature.icon === "manage" ? (
+                          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                            <circle cx="8" cy="6" r="1.5" />
+                            <circle cx="15" cy="12" r="1.5" />
+                            <circle cx="10" cy="18" r="1.5" />
+                          </svg>
+                        ) : (
+                          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 11.5a8 8 0 0 1-8 8 8.8 8.8 0 0 1-4-.9L4 20l1.4-3.5a8 8 0 1 1 14.6-5Z" />
+                            <path d="M8.5 9.5c.5 2.5 2 4 4.5 5" />
+                          </svg>
+                        )}
+                      </span>
+                      <span class:list={["font-mono text-xs font-bold", tone.num]}>
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold leading-snug tracking-[-0.01em] text-brand-dark">
+                      {feature.title}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                      {feature.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 border-t border-stone-200/80 pt-14 lg:mt-20">
+          <div class="mb-8 text-center md:mb-10">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
+              Alur Pengerjaan
+            </p>
+            <h3 class="mt-2 text-2xl font-bold tracking-[-0.025em] text-brand-dark md:text-3xl">
+              {ui.sections.about.processTitle}
+            </h3>
+          </div>
+
+          <div class="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="absolute left-[12.5%] right-[12.5%] top-11 hidden h-px bg-gradient-to-r from-sky-400/40 via-teal-400/50 via-amber-400/50 to-indigo-400/40 lg:block" aria-hidden="true"></div>
+            {ui.sections.about.steps.map((step, idx) => (
+              <article
+                class="group relative z-10 flex flex-col items-center rounded-2xl border border-stone-200/90 bg-canvas p-6 text-center shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-md"
+              >
+                <span
+                  class:list={[
+                    "grid size-11 place-items-center rounded-full border text-sm font-bold tracking-wide shadow-xs transition-colors duration-300",
+                    stepTones[idx % stepTones.length],
+                  ]}
+                >
+                  {step.number}
+                </span>
+                <h4 class="mt-4 text-base font-bold leading-snug text-brand-dark">
+                  {step.title}
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                  {step.description}
+                </p>
               </article>
             ))}
           </div>
-        ) : (
-          <div class="rounded-xl border border-dashed border-line bg-canvas px-6 py-10 sm:px-8 sm:py-12">
-            <p class="max-w-prose text-sm leading-relaxed text-ink-soft">
-              {ui.sections.portfolioEmpty}
-            </p>
-          </div>
-        )}
-      </Container>
-    </Section>
-
-    <Section id="tentang" labelledBy="about-title" className="bg-canvas py-16 lg:py-24">
-      <Container>
-        <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
-          <h2 id="about-title" class="!text-brand-dark text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl lg:col-span-5">
-            {ui.sections.aboutTitle}
-          </h2>
-          <div class="rounded-xl border border-dashed border-line bg-surface px-6 py-8 lg:col-span-7">
-            <p class="max-w-prose text-sm leading-relaxed text-ink-soft sm:text-base">
-              {ui.sections.aboutEmpty}
-            </p>
-          </div>
         </div>
       </Container>
     </Section>
 
-    {testimonials.length > 0 ? (
-      <section class="testimonials section-pad" aria-labelledby="testimonials-title">
-        <div class="container">
-          <p class="section-eyebrow">Cerita klien</p>
-          <h2 id="testimonials-title">Dipercaya lewat pengalaman nyata</h2>
-          <div class="testimonial-grid">
-            {testimonials.map((testimonial) => (
-              <blockquote>
-                <p>“{testimonial.data.content}”</p>
-                <footer>{testimonial.data.name} · {testimonial.data.company}</footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
-    ) : null}
-
-    <Section id="cta" labelledBy="contact-title" className="bg-brand-dark py-16 text-canvas lg:py-24">
+    <section id="testimoni" class="border-b border-line/70 bg-[#F4F7FB] py-16 lg:py-24" aria-labelledby="testimonials-title" hidden>
       <Container>
-        <div class="mx-auto max-w-3xl text-center">
-          <h2 id="contact-title" class="!text-canvas text-balance text-3xl font-bold leading-tight tracking-[-0.02em] sm:text-4xl">
-            {ui.sections.contactTitle}
-          </h2>
-          <p class="mx-auto mt-5 max-w-prose text-sm leading-relaxed text-canvas/75 sm:text-base">
-            {ui.sections.contactDescription}
+        <div class="mb-10 lg:mb-12">
+          <p class="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-indigo-700">
+            <span class="h-px w-6 bg-indigo-500" aria-hidden="true"></span>
+            Testimoni Klien
           </p>
-          <div class="mt-7 flex justify-center">
-            <WhatsAppLink context={ui.hero.whatsappContext}>
-              {ui.actions.whatsapp}<span aria-hidden="true">↗</span>
-            </WhatsAppLink>
+          <h2 id="testimonials-title" class="mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.025em] text-brand-dark sm:text-4xl">
+            Dipercaya lewat pengalaman nyata
+          </h2>
+        </div>
+        <div id="testimonial-list" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+      </Container>
+    </section>
+
+    <section id="cta-banner" class="bg-canvas py-14 lg:py-20" aria-labelledby="cta-banner-title">
+      <Container>
+        <div class="cta-surface relative overflow-hidden rounded-3xl border border-canvas/10 px-6 py-12 text-canvas shadow-[0_28px_70px_-20px_rgba(7,16,36,0.65)] sm:px-12 sm:py-16 lg:px-16">
+          <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" aria-hidden="true"></div>
+          <div
+            class="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-amber-400/20 blur-[110px]"
+            aria-hidden="true"
+          >
+          </div>
+          <div
+            class="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-teal-400/20 blur-[110px]"
+            aria-hidden="true"
+          >
+          </div>
+
+          <div class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">
+                Mulai Proyek Anda
+              </p>
+              <h2
+                id="cta-banner-title"
+                class="mt-3 text-balance text-2xl font-bold leading-tight tracking-[-0.025em] text-canvas sm:text-3xl lg:text-4xl"
+              >
+                Siap membangun website profesional untuk bisnis atau instansi Anda?
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-canvas/80 sm:text-base">
+                Konsultasikan kebutuhan website Company Profile, Profil Desa, UMKM, maupun sistem digital Anda secara gratis bersama tim Wirocode.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <ConsultationLink
+                className="inline-flex min-h-12 w-full rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-7 py-3 font-bold text-[#060D1F] shadow-[0_10px_30px_-8px_rgba(245,158,11,0.5)] hover:from-amber-300 hover:to-amber-400 sm:w-auto"
+                iconClassName="text-[#060D1F]"
+              >
+                Konsultasi via WhatsApp
+              </ConsultationLink>
+            </div>
           </div>
         </div>
       </Container>
-    </Section>
+    </section>
   </main>
   <SiteFooter />
 </Base>
 
 <script>
+  import { sanitizeIconHtml } from "../lib/icon";
+  import { applySettings, renderPortfolio, renderTestimonials } from "../lib/cms-client";
+
   interface Service {
     id: string;
     name: string;
@@ -218,6 +425,41 @@ const [projects, testimonials] = await Promise.all([
     icon: string;
     startingPrice: number | null;
   }
+
+  const serviceThemes = [
+    {
+      card: "hover:border-sky-300",
+      hairline: "via-blue-500/60 to-sky-400/70",
+      icon: "border-sky-200/80 bg-gradient-to-br from-sky-50 to-blue-100/70 text-brand group-hover:bg-none group-hover:border-brand group-hover:bg-brand group-hover:text-canvas group-hover:shadow-brand/25",
+      badge: "border-sky-200/80 bg-sky-50 text-brand",
+      price: "text-brand-dark",
+      cta: "hover:border-brand hover:bg-brand hover:text-canvas",
+    },
+    {
+      card: "hover:border-teal-300",
+      hairline: "via-teal-500/60 to-emerald-400/70",
+      icon: "border-teal-200/80 bg-gradient-to-br from-teal-50 to-emerald-100/70 text-teal-700 group-hover:bg-none group-hover:border-teal-600 group-hover:bg-teal-600 group-hover:text-canvas group-hover:shadow-teal-600/25",
+      badge: "border-teal-200/80 bg-teal-50 text-teal-800",
+      price: "text-teal-900",
+      cta: "hover:border-teal-700 hover:bg-teal-700 hover:text-canvas",
+    },
+    {
+      card: "hover:border-amber-300",
+      hairline: "via-amber-500/60 to-orange-400/70",
+      icon: "border-amber-200/80 bg-gradient-to-br from-amber-50 to-orange-100/70 text-amber-700 group-hover:bg-none group-hover:border-amber-600 group-hover:bg-amber-600 group-hover:text-canvas group-hover:shadow-amber-600/25",
+      badge: "border-amber-200/80 bg-amber-50 text-amber-800",
+      price: "text-amber-900",
+      cta: "hover:border-amber-700 hover:bg-amber-700 hover:text-canvas",
+    },
+    {
+      card: "hover:border-indigo-300",
+      hairline: "via-indigo-500/60 to-violet-400/70",
+      icon: "border-indigo-200/80 bg-gradient-to-br from-indigo-50 to-violet-100/70 text-indigo-700 group-hover:bg-none group-hover:border-indigo-600 group-hover:bg-indigo-600 group-hover:text-canvas group-hover:shadow-indigo-600/25",
+      badge: "border-indigo-200/80 bg-indigo-50 text-indigo-800",
+      price: "text-indigo-950",
+      cta: "hover:border-indigo-700 hover:bg-indigo-700 hover:text-canvas",
+    },
+  ];
 
   const serviceList = document.querySelector<HTMLElement>("#service-list");
 
@@ -252,73 +494,100 @@ const [projects, testimonials] = await Promise.all([
     if (!serviceList) return;
     const wrapper = document.createElement("div");
     wrapper.className =
-      "rounded-xl border border-dashed border-line bg-surface px-6 py-10 sm:px-8 sm:py-12";
+      "md:col-span-2 rounded-2xl border border-line bg-surface/60 px-6 py-10 text-center sm:px-8 sm:py-12";
     addTextElement(
       wrapper,
       "p",
-      "max-w-prose text-sm leading-relaxed text-ink-soft",
+      "mx-auto max-w-prose text-sm leading-relaxed text-ink-soft",
       message,
     ).setAttribute("role", "status");
     serviceList.replaceChildren(wrapper);
   }
 
-  function createCard(service: Service): HTMLElement {
+  function createCard(service: Service, index: number): HTMLElement {
+    const theme = serviceThemes[index % serviceThemes.length]!;
     const article = document.createElement("article");
     article.className =
-      "flex h-full flex-col rounded-2xl border border-line bg-canvas p-6 sm:p-8";
-    addTextElement(
-      article,
-      "span",
-      "grid size-12 place-items-center rounded-xl border border-line bg-surface text-lg font-semibold text-brand-dark",
-      service.icon,
-    ).setAttribute("aria-hidden", "true");
+      `group relative flex h-full cursor-default flex-col overflow-hidden rounded-2xl border border-line/90 bg-canvas p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_10px_28px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-16px_rgba(23,37,84,0.16)] sm:p-8 ${theme.card}`;
+
+    const topAccent = document.createElement("div");
+    topAccent.className =
+      `pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${theme.hairline}`;
+    topAccent.setAttribute("aria-hidden", "true");
+    article.append(topAccent);
+
+    const topRow = document.createElement("div");
+    topRow.className = "flex items-center justify-between gap-3";
+
+    const icon = document.createElement("span");
+    icon.className =
+      `grid size-12 place-items-center rounded-xl border text-2xl font-semibold transition-all duration-300 group-hover:scale-105 group-hover:shadow-md [&_i]:leading-none [&_svg]:size-6 ${theme.icon}`;
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = sanitizeIconHtml(service.icon) ?? "";
+
+    const indexBadge = document.createElement("span");
+    indexBadge.className =
+      `rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${theme.badge}`;
+    indexBadge.textContent = String(index + 1).padStart(2, "0");
+
+    topRow.append(icon, indexBadge);
+    article.append(topRow);
+
     addTextElement(
       article,
       "h3",
-      "mt-6 text-balance text-xl font-semibold tracking-[-0.02em] text-brand-dark",
+      "mt-6 text-balance text-xl font-bold tracking-[-0.02em] text-brand-dark",
       service.name,
     );
     addTextElement(
       article,
       "p",
-      "mt-3 text-sm leading-relaxed text-ink-soft sm:text-base",
+      "mb-6 mt-3 text-sm leading-relaxed text-ink-soft sm:text-base",
       service.summary,
     );
 
     const footer = document.createElement("div");
     footer.className =
-      "mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5";
-    const price =
-      service.startingPrice === null
-        ? serviceList?.dataset.quoteLabel ?? ""
-        : `Mulai Rp${service.startingPrice.toLocaleString("id-ID")}`;
-    addTextElement(
-      footer,
-      "span",
-      "text-sm font-semibold text-brand-dark",
-      price,
-    );
-
-    const number = serviceList?.dataset.whatsappNumber;
-    const template = serviceList?.dataset.whatsappTemplate;
-    if (number && template) {
-      const link = document.createElement("a");
-      link.className =
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-      link.href = `https://wa.me/${number}?text=${encodeURIComponent(
-        template.replaceAll("{context}", service.name),
-      )}`;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.append(
-        document.createTextNode(serviceList?.dataset.whatsappLabel ?? ""),
+      "mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-line/80 pt-5";
+    if (service.startingPrice !== null) {
+      const priceWrap = document.createElement("div");
+      addTextElement(
+        priceWrap,
+        "span",
+        "block text-[10px] font-semibold uppercase tracking-wider text-ink-soft",
+        "Mulai dari",
       );
-      const arrow = document.createElement("span");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-      link.append(arrow);
-      footer.append(link);
+      addTextElement(
+        priceWrap,
+        "span",
+        `text-sm font-bold sm:text-base ${theme.price}`,
+        `Rp${service.startingPrice.toLocaleString("id-ID")}`,
+      );
+      footer.append(priceWrap);
     }
+
+    const rawNumber = serviceList?.dataset.whatsappNumber ?? "";
+    const validNumber = /^628\d{8,12}$/.test(rawNumber) ? rawNumber : null;
+    const message = `Halo Wirocode, saya ingin konsultasi mengenai layanan ${service.name}`;
+    const consultation = document.createElement("a");
+    consultation.className =
+      `group/cta ml-auto inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-brand-dark transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${theme.cta}`;
+    if (validNumber) {
+      consultation.href = `https://wa.me/${validNumber}?text=${encodeURIComponent(message)}`;
+      consultation.target = "_blank";
+      consultation.rel = "noopener noreferrer";
+    } else {
+      consultation.href = "#kontak";
+    }
+    consultation.append(
+      document.createTextNode(serviceList?.dataset.quoteLabel ?? "Konsultasi"),
+    );
+    const arrow = document.createElement("span");
+    arrow.className = "transition-transform duration-200 group-hover/cta:translate-x-0.5";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    consultation.append(arrow);
+    footer.append(consultation);
 
     article.append(footer);
     return article;
@@ -339,143 +608,19 @@ const [projects, testimonials] = await Promise.all([
         showMessage(serviceList.dataset.emptyMessage ?? "");
         return;
       }
-      serviceList.replaceChildren(...services.map(createCard));
+      serviceList.replaceChildren(...services.map((s, i) => createCard(s, i)));
     } catch (error) {
       console.error("Unable to load public services", error);
       showMessage(serviceList.dataset.errorMessage ?? "");
     }
   }
 
-  void loadServices();
+  void applySettings().then((settings) => {
+    if (serviceList && settings.whatsappNumber) {
+      serviceList.dataset.whatsappNumber = settings.whatsappNumber;
+    }
+    void renderPortfolio(settings.whatsappNumber);
+    return loadServices();
+  });
+  void renderTestimonials();
 </script>
-
-<style>
-  .container {
-    width: min(100% - 48px, 1200px);
-    margin-inline: auto;
-  }
-
-  .section-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 21px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .section-pad {
-    padding-block: 96px;
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 40px;
-    margin-bottom: 38px;
-  }
-
-  .section-eyebrow {
-    margin-bottom: 13px;
-    color: #1687c5;
-    font-size: 10px;
-  }
-
-  h2 {
-    margin: 0;
-    color: #101f43;
-    font-size: clamp(28px, 3vw, 39px);
-    font-weight: 720;
-    letter-spacing: -0.055em;
-    line-height: 1.2;
-  }
-
-  .section-intro {
-    max-width: 345px;
-    margin: 0 0 3px;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  .testimonial-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .testimonials {
-    background: #f5f8fc;
-  }
-
-  .testimonials h2 {
-    margin-bottom: 34px;
-  }
-
-  blockquote {
-    margin: 0;
-    padding: 24px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    background: #fff;
-  }
-
-  blockquote p {
-    margin: 0 0 20px;
-    color: #334155;
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  blockquote footer {
-    color: #64748b;
-    font-size: 12px;
-    font-weight: 650;
-  }
-
-  @media (max-width: 960px) {
-    .about-grid {
-      gap: 55px;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .section-pad {
-      padding-block: 68px;
-    }
-
-    .section-heading {
-      display: block;
-      margin-bottom: 26px;
-    }
-
-    .section-intro {
-      margin-top: 14px;
-    }
-
-    .testimonial-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-grid {
-      grid-template-columns: 1fr;
-      gap: 30px;
-    }
-
-    .about-visual {
-      min-height: 290px;
-    }
-
-    .visual-card {
-      width: min(82%, 360px);
-    }
-
-    .visual-mark {
-      font-size: 84px;
-    }
-  }
-
-</style>

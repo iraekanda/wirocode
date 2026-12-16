@@ -1,0 +1,37 @@
+---
+import { getGeneralConsultationWhatsAppUrl } from "../lib/whatsapp";
+
+interface Props {
+  className?: string;
+  iconClassName?: string;
+}
+
+const { className = "", iconClassName = "text-whatsapp" } = Astro.props;
+const whatsappUrl = getGeneralConsultationWhatsAppUrl();
+---
+
+<a
+  data-wa-link
+  href={whatsappUrl ?? "#kontak"}
+  target={whatsappUrl ? "_blank" : undefined}
+  rel={whatsappUrl ? "noopener noreferrer" : undefined}
+  class:list={[
+    "items-center justify-center gap-2 rounded-lg text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    className,
+  ]}
+>
+  <svg
+  class:list={["size-5 shrink-0", iconClassName]}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.1 11.7a8.1 8.1 0 0 1-12 7.05L4 20l1.3-3.9A8.1 8.1 0 1 1 20.1 11.7Z" />
+    <path d="M9 8.7c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5 1 1.3 1.7 2.3 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.2 1-.6 1.3-.4.4-1.1.6-1.8.4-1.1-.2-2.4-.9-3.6-2-1.2-1.1-2-2.4-2.3-3.4-.2-.6 0-1.4.5-2Z" />
+  </svg>
+  <slot />
+</a>

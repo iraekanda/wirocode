@@ -1,11 +1,12 @@
 interface D1PreparedStatement {
   bind(...values: Array<string | number | null>): D1PreparedStatement;
-  all<T>(): Promise<{ results: T[] }>;
+  all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
   run(): Promise<{ meta: { changes: number } }>;
 }
 
 interface D1Database {
   prepare(query: string): D1PreparedStatement;
+  batch(statements: D1PreparedStatement[]): Promise<unknown[]>;
 }
 
 interface PagesFunctionContext<Bindings> {
@@ -24,3 +25,5 @@ interface Env {
   CF_ACCESS_AUD?: string;
   LOCAL_ADMIN_PASSWORD?: string;
 }
+
+
