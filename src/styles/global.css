@@ -26,12 +26,12 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 3.75rem;
 }
 
 @media (min-width: 640px) {
   :root {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
 }
 

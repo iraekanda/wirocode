@@ -6,9 +6,9 @@ import { site } from "../../lib/site";
 ---
 
 <Base title={`Panel Admin CMS — ${site.name}`}>
-  <div class="min-h-screen bg-[#F4F7FB] text-ink lg:grid lg:grid-cols-[17rem_1fr]">
+  <div class="min-h-screen bg-[#F4F7FB] text-ink lg:grid lg:grid-cols-[15.5rem_1fr]">
     <aside class="flex flex-col border-b border-canvas/10 bg-gradient-to-b from-brand to-brand-dark text-canvas shadow-lg lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r lg:border-canvas/10">
-      <div class="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:block lg:border-b lg:border-canvas/10 lg:py-5">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 lg:block lg:border-b lg:border-canvas/10 lg:py-4">
         <a href="#dashboard" data-nav-home class="group inline-flex items-center gap-2.5">
           <BrandMark variant="light" className="size-8 sm:size-9" />
           <BrandWordmark name={site.name} variant="light" className="text-lg" />
@@ -66,9 +66,9 @@ import { site } from "../../lib/site";
 
     <div class="flex min-w-0 flex-col">
       <header class="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur-md">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8 sm:py-4">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-3.5">
           <div class="min-w-0">
-            <h1 id="page-title" class="truncate text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
+            <h1 id="page-title" class="truncate text-lg font-bold tracking-tight text-brand-dark sm:text-xl">
               Ringkasan
             </h1>
             <p id="page-subtitle" class="mt-0.5 truncate text-xs text-ink-soft sm:text-sm">
@@ -87,7 +87,7 @@ import { site } from "../../lib/site";
         </div>
       </header>
 
-      <main class="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-8">
+      <main class="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
         <div id="view"></div>
       </main>
     </div>
@@ -384,11 +384,11 @@ import { site } from "../../lib/site";
   const pageSubtitleEl = document.querySelector<HTMLElement>("#page-subtitle")!;
 
   const inputClass =
-    "min-h-11 w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm font-normal text-ink placeholder:text-ink-soft/60 transition-colors focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-accent";
+    "min-h-10 w-full rounded-xl border border-line bg-canvas px-3 py-1.5 text-sm font-normal text-ink placeholder:text-ink-soft/60 transition-colors focus-visible:border-brand focus-visible:outline-2 focus-visible:outline-accent";
   const btnPrimary =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-canvas shadow-sm transition-colors hover:bg-brand-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+    "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-canvas shadow-sm transition-colors hover:bg-brand-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
   const btnGhost =
-    "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-3.5 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/35 hover:bg-surface disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-accent";
+    "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-3 text-sm font-semibold text-brand-dark transition-colors hover:border-brand/35 hover:bg-surface disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-accent";
 
   function el<K extends keyof HTMLElementTagNameMap>(
     tag: K,

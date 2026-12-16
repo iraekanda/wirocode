@@ -104,9 +104,10 @@ export async function applySettings(): Promise<PublicSettings> {
     const svgNs = "http://www.w3.org/2000/svg";
     const nodes = trustBarLabels.map((label) => {
       const row = document.createElement("div");
-      row.className = "flex items-center gap-2";
+      row.className =
+        "inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-canvas px-3 py-1.5 text-xs font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:text-[13px]";
       const svg = document.createElementNS(svgNs, "svg");
-      svg.setAttribute("class", "size-4 shrink-0 text-brand");
+      svg.setAttribute("class", "size-3.5 shrink-0 text-brand");
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
       svg.setAttribute("stroke-width", "2.2");
@@ -206,11 +207,11 @@ export async function applySettings(): Promise<PublicSettings> {
       const tone = tones[idx % tones.length]!;
       const article = document.createElement("article");
       article.className =
-        "group rounded-2xl border border-stone-200/90 bg-canvas p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg sm:p-6";
+        "group rounded-2xl border border-stone-200/90 bg-canvas p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg sm:p-5";
       const top = document.createElement("div");
       top.className = "flex items-center justify-between gap-2";
       const badge = document.createElement("span");
-      badge.className = `grid size-11 place-items-center rounded-xl border transition-all duration-300 group-hover:scale-105 ${tone.badge}`;
+      badge.className = `grid size-10 place-items-center rounded-xl border transition-all duration-300 group-hover:scale-105 ${tone.badge}`;
       badge.setAttribute("aria-hidden", "true");
       badge.append(featureIconSvg(feature.icon));
       const num = document.createElement("span");
@@ -219,10 +220,10 @@ export async function applySettings(): Promise<PublicSettings> {
       top.append(badge, num);
 
       const h3 = document.createElement("h3");
-      h3.className = "mt-4 text-base font-bold leading-snug tracking-[-0.01em] text-brand-dark";
+      h3.className = "mt-3.5 text-[15px] font-bold leading-snug tracking-[-0.01em] text-brand-dark";
       h3.textContent = feature.title;
       const p = document.createElement("p");
-      p.className = "mt-2 text-sm leading-relaxed text-ink-soft";
+      p.className = "mt-1.5 text-sm leading-relaxed text-ink-soft";
       p.textContent = feature.description;
       article.append(top, h3, p);
       return article;
@@ -249,28 +250,28 @@ export async function applySettings(): Promise<PublicSettings> {
           : parsedSteps.length === 3
             ? "lg:grid-cols-3"
             : "lg:grid-cols-4";
-    stepsList.className = `relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 ${lgColsClass}`;
+    stepsList.className = `relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 ${lgColsClass}`;
 
     const stepNodes: HTMLElement[] = [];
     if (parsedSteps.length >= 2) {
       const line = document.createElement("div");
       line.className =
-        "absolute left-[12.5%] right-[12.5%] top-11 hidden h-px bg-gradient-to-r from-sky-400/40 via-teal-400/50 via-amber-400/50 to-indigo-400/40 lg:block";
+        "absolute left-[12.5%] right-[12.5%] top-10 hidden h-px bg-gradient-to-r from-sky-400/40 via-teal-400/50 via-amber-400/50 to-indigo-400/40 lg:block";
       line.setAttribute("aria-hidden", "true");
       stepNodes.push(line);
     }
     parsedSteps.forEach((step, idx) => {
       const article = document.createElement("article");
       article.className =
-        "group relative z-10 flex flex-col items-center rounded-2xl border border-stone-200/90 bg-canvas p-5 text-center shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-md sm:p-6";
+        "group relative z-10 flex flex-col items-center rounded-2xl border border-stone-200/90 bg-canvas p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.03),0_8px_24px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-md sm:p-5";
       const badge = document.createElement("span");
-      badge.className = `grid size-11 place-items-center rounded-full border text-sm font-bold tracking-wide shadow-xs transition-colors duration-300 ${stepTones[idx % stepTones.length]!}`;
+      badge.className = `grid size-10 place-items-center rounded-full border text-xs font-bold tracking-wide shadow-xs transition-colors duration-300 ${stepTones[idx % stepTones.length]!}`;
       badge.textContent = String(idx + 1).padStart(2, "0");
       const h4 = document.createElement("h4");
-      h4.className = "mt-4 text-base font-bold leading-snug text-brand-dark";
+      h4.className = "mt-3.5 text-[15px] font-bold leading-snug text-brand-dark";
       h4.textContent = step.title;
       const p = document.createElement("p");
-      p.className = "mt-2 text-sm leading-relaxed text-ink-soft";
+      p.className = "mt-1.5 text-sm leading-relaxed text-ink-soft";
       p.textContent = step.description;
       article.append(badge, h4, p);
       stepNodes.push(article);
@@ -306,8 +307,7 @@ export async function applySettings(): Promise<PublicSettings> {
       (s) => s.active,
     );
     const desktopNav = document.querySelector<HTMLElement>('header nav[aria-label="Navigasi utama"]');
-    const mobileNavList = document.querySelector<HTMLElement>("#mobile-nav-menu > div");
-    const mobileNavPopover = document.querySelector<HTMLElement>("#mobile-nav-menu");
+    const mobileNavList = document.querySelector<HTMLElement>("#mobile-bottom-nav-list");
     const footerNav = document.querySelector<HTMLElement>("#footer-nav");
 
     const buildCustomSection = (sec: CustomSection): HTMLElement => {
@@ -323,13 +323,13 @@ export async function applySettings(): Promise<PublicSettings> {
       const sectionEl = document.createElement("section");
       sectionEl.id = `bagian-${sec.id}`;
       sectionEl.dataset.cmsCustomSection = sec.id;
-      sectionEl.className = `${sectionBg} py-12 sm:py-16 lg:py-24`;
+      sectionEl.className = `${sectionBg} py-10 sm:py-12 lg:py-16`;
 
       const container = document.createElement("div");
-      container.className = "mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8";
+      container.className = "mx-auto w-full max-w-[1120px] px-4 sm:px-6 lg:px-8";
 
       const head = document.createElement("div");
-      head.className = "mb-7 grid gap-4 sm:mb-10 sm:gap-5 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-6";
+      head.className = "mb-6 grid gap-3 sm:mb-8 sm:gap-4 lg:mb-10 lg:grid-cols-12 lg:items-end lg:gap-6";
       const titleCol = document.createElement("div");
       titleCol.className = "lg:col-span-7";
       if (sec.eyebrow) {
@@ -342,14 +342,14 @@ export async function applySettings(): Promise<PublicSettings> {
         titleCol.append(ey);
       }
       const h2 = document.createElement("h2");
-      h2.className = `mt-3 text-balance text-3xl font-bold leading-tight tracking-[-0.025em] sm:text-4xl ${isBrand ? "text-canvas" : "text-brand-dark"}`;
+      h2.className = `mt-2.5 text-balance text-2xl font-bold leading-tight tracking-[-0.025em] sm:text-3xl ${isBrand ? "text-canvas" : "text-brand-dark"}`;
       h2.textContent = sec.title;
       titleCol.append(h2);
       head.append(titleCol);
 
       if (sec.description) {
         const desc = document.createElement("p");
-        desc.className = `max-w-xl text-sm leading-relaxed sm:text-base lg:col-span-5 lg:justify-self-end ${isBrand ? "text-blue-100/85" : "text-ink-soft"}`;
+        desc.className = `max-w-xl text-sm leading-relaxed sm:text-[15px] lg:col-span-5 lg:justify-self-end ${isBrand ? "text-blue-100/85" : "text-ink-soft"}`;
         desc.textContent = sec.description;
         head.append(desc);
       }
@@ -363,12 +363,12 @@ export async function applySettings(): Promise<PublicSettings> {
             : sec.items.length === 2
               ? "grid-cols-1 md:grid-cols-2"
               : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
-        grid.className = `grid gap-5 sm:gap-6 ${colsClass}`;
+        grid.className = `grid gap-5 sm:gap-5 ${colsClass}`;
         for (const cardData of sec.items) {
           const card = document.createElement("article");
           card.className = isBrand
-            ? "rounded-2xl border border-canvas/15 bg-canvas/10 p-6 backdrop-blur-sm"
-            : "rounded-2xl border border-line bg-canvas p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md";
+            ? "rounded-2xl border border-canvas/15 bg-canvas/10 p-5 backdrop-blur-sm"
+            : "rounded-2xl border border-line bg-canvas p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md";
           if (cardData.meta) {
             const meta = document.createElement("span");
             meta.className = isBrand
@@ -379,7 +379,7 @@ export async function applySettings(): Promise<PublicSettings> {
           }
           if (cardData.title) {
             const h3 = document.createElement("h3");
-            h3.className = `${cardData.meta ? "mt-3" : ""} text-lg font-bold leading-snug ${isBrand ? "text-canvas" : "text-brand-dark"}`;
+            h3.className = `${cardData.meta ? "mt-2.5" : ""} text-base font-bold leading-snug ${isBrand ? "text-canvas" : "text-brand-dark"}`;
             h3.textContent = cardData.title;
             card.append(h3);
           }
@@ -416,18 +416,34 @@ export async function applySettings(): Promise<PublicSettings> {
         }
         if (mobileNavList) {
           const a = document.createElement("a");
-          a.className = "nav-link rounded-lg px-4 py-3 text-canvas/85";
+          a.className =
+            "mobile-nav-link group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] font-medium text-blue-100/75 transition-colors hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
           a.href = href;
           a.dataset.cmsCustomNav = sec.id;
-          a.textContent = sec.navLabel;
-          a.addEventListener("click", () => {
-            if (mobileNavPopover?.matches(":popover-open")) {
-              mobileNavPopover.hidePopover();
-            }
-          });
-          const mobileCta = mobileNavList.querySelector("[data-wa-link]");
-          if (mobileCta) mobileNavList.insertBefore(a, mobileCta);
-          else mobileNavList.append(a);
+          const svgNs = "http://www.w3.org/2000/svg";
+          const icon = document.createElementNS(svgNs, "svg");
+          icon.setAttribute("class", "size-5 shrink-0");
+          icon.setAttribute("viewBox", "0 0 24 24");
+          icon.setAttribute("fill", "none");
+          icon.setAttribute("stroke", "currentColor");
+          icon.setAttribute("stroke-width", "1.8");
+          icon.setAttribute("stroke-linecap", "round");
+          icon.setAttribute("stroke-linejoin", "round");
+          icon.setAttribute("aria-hidden", "true");
+          for (const d of [
+            "M12 3l9 4.5-9 4.5-9-4.5L12 3z",
+            "M3 12l9 4.5 9-4.5",
+            "M3 16.5l9 4.5 9-4.5",
+          ]) {
+            const p = document.createElementNS(svgNs, "path");
+            p.setAttribute("d", d);
+            icon.append(p);
+          }
+          const span = document.createElement("span");
+          span.className = "max-w-full truncate leading-none";
+          span.textContent = sec.navLabel;
+          a.append(icon, span);
+          mobileNavList.append(a);
         }
         if (footerNav) {
           const li = document.createElement("li");
@@ -483,7 +499,7 @@ export async function applySettings(): Promise<PublicSettings> {
       });
     if (navHref) {
       document
-        .querySelectorAll<HTMLAnchorElement>(`header nav a[href="${navHref}"]`)
+        .querySelectorAll<HTMLAnchorElement>(`[data-site-nav] a[href="${navHref}"]`)
         .forEach((link) => {
           link.hidden = isHidden;
         });
@@ -556,23 +572,23 @@ export async function renderTestimonials(): Promise<void> {
       ...items.map((t) => {
       const card = document.createElement("blockquote");
       card.className =
-        "flex flex-col justify-between rounded-2xl border border-line bg-canvas p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] sm:p-7";
+        "flex flex-col justify-between rounded-2xl border border-line bg-canvas p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] sm:p-6";
       const body = document.createElement("div");
       const quoteMark = document.createElement("span");
-      quoteMark.className = "block font-serif text-4xl font-bold leading-none text-brand/30";
+      quoteMark.className = "block font-serif text-3xl font-bold leading-none text-brand/30";
       quoteMark.textContent = "“";
       quoteMark.setAttribute("aria-hidden", "true");
       const p = document.createElement("p");
-      p.className = "mt-2 text-sm leading-relaxed text-ink sm:text-base";
+      p.className = "mt-2 text-sm leading-relaxed text-ink sm:text-[15px]";
       p.textContent = t.content;
       body.append(quoteMark, p);
 
       const author = document.createElement("footer");
-      author.className = "mt-6 flex items-center gap-3 border-t border-line/80 pt-4";
+      author.className = "mt-5 flex items-center gap-3 border-t border-line/80 pt-3.5";
       const initial = (t.name.trim()[0] ?? "W").toUpperCase();
       const avatar = document.createElement("span");
       avatar.className =
-        "grid size-10 shrink-0 place-items-center rounded-full bg-brand/10 text-sm font-bold text-brand";
+        "grid size-9 shrink-0 place-items-center rounded-full bg-brand/10 text-xs font-bold text-brand";
       avatar.textContent = initial;
       avatar.setAttribute("aria-hidden", "true");
       const meta = document.createElement("div");

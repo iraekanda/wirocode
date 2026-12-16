@@ -131,10 +131,10 @@ function createProjectCard(
   // Color Isolation Stage
   const stage = h(
     "div",
-    "portfolio-stage-pattern relative border-b border-line/80 p-3.5 pb-6 sm:p-6 sm:pb-8",
+    "portfolio-stage-pattern relative border-b border-line/80 p-3.5 pb-5 sm:p-5 sm:pb-6",
   );
 
-  const stageMeta = h("div", "mb-3 flex items-center justify-between gap-2 sm:mb-4");
+  const stageMeta = h("div", "mb-2.5 flex items-center justify-between gap-2 sm:mb-3");
   const liveBadge = h(
     "span",
     "inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas/95 px-2.5 py-1 text-[11px] font-semibold text-brand-dark shadow-xs",
@@ -152,7 +152,7 @@ function createProjectCard(
   stage.append(stageMeta);
 
   // Dual-Device Mockup Container
-  const mockupWrap = h("div", "relative pr-3 sm:pr-9");
+  const mockupWrap = h("div", "relative pr-3 sm:pr-7");
 
   const browserFrame = h(
     "div",
@@ -175,7 +175,7 @@ function createProjectCard(
   );
   browserBar.append(dots, domainPill, h("span", "w-5"));
 
-  const viewport = h("div", "h-[185px] overflow-hidden bg-brand-dark sm:h-[245px]");
+  const viewport = h("div", "h-[160px] overflow-hidden bg-brand-dark sm:h-[205px]");
   if (imageUrl) {
     const img = h("img", "portfolio-scroll-img block size-full object-cover object-top");
     img.src = imageUrl;
@@ -207,13 +207,13 @@ function createProjectCard(
   // Overlapping Floating Mobile Phone Mockup
   const phone = h(
     "div",
-    "pointer-events-none absolute -bottom-3 right-0 w-[64px] rounded-[13px] border border-slate-700/80 bg-slate-950 p-1 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1.5 sm:w-[92px] sm:rounded-[16px] sm:p-1.5",
+    "pointer-events-none absolute -bottom-2.5 right-0 w-[60px] rounded-[12px] border border-slate-700/80 bg-slate-950 p-1 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1.5 sm:w-[82px] sm:rounded-[14px] sm:p-1.5",
   );
   phone.setAttribute("aria-hidden", "true");
   phone.append(h("div", "mx-auto mb-1 h-1 w-6 rounded-full bg-slate-800 sm:w-7"));
   const phoneScreen = h(
     "div",
-    "h-[108px] overflow-hidden rounded-[9px] bg-brand-dark sm:h-[146px] sm:rounded-[10px]",
+    "h-[100px] overflow-hidden rounded-[8px] bg-brand-dark sm:h-[130px] sm:rounded-[9px]",
   );
   const mobileSrc = imageUrl ? deriveMobileImage(imageUrl) : null;
   if (mobileSrc || imageUrl) {
@@ -247,7 +247,7 @@ function createProjectCard(
   stage.append(mockupWrap);
 
   // Card Body
-  const info = h("div", "flex flex-1 flex-col p-5 sm:p-7");
+  const info = h("div", "flex flex-1 flex-col p-4 sm:p-5");
   info.append(
     h(
       "span",
@@ -256,7 +256,7 @@ function createProjectCard(
     ),
     h(
       "h3",
-      "mt-3 text-lg font-bold leading-snug tracking-[-0.02em] text-brand-dark sm:text-xl",
+      "mt-2.5 text-base font-bold leading-snug tracking-[-0.02em] text-brand-dark sm:text-lg",
       brand,
     ),
   );
@@ -266,7 +266,7 @@ function createProjectCard(
   info.append(
     h(
       "p",
-      "mb-6 mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink-soft",
+      "mb-4 mt-2 line-clamp-3 text-sm leading-relaxed text-ink-soft",
       project.description,
     ),
   );
@@ -274,12 +274,12 @@ function createProjectCard(
   // Card Footer Actions
   const footer = h(
     "div",
-    "mt-auto grid grid-cols-2 gap-2.5 border-t border-line/80 pt-4 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:pt-5",
+    "mt-auto grid grid-cols-2 gap-2.5 border-t border-line/80 pt-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 sm:pt-4",
   );
   if (demo) {
     const link = h(
       "a",
-      "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand-dark px-3 text-xs font-semibold text-canvas transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-2 sm:px-5 sm:text-sm",
+      "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-brand-dark px-3 text-xs font-semibold text-canvas transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-2 sm:px-4 sm:text-sm",
     );
     link.href = demo;
     if (!internal) {
@@ -301,7 +301,7 @@ function createProjectCard(
   const orderMsg = `Halo Wirocode, saya tertarik membuat website serupa dengan ${brand} (${project.category}).`;
   const orderBtn = h(
     "a",
-    "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-3 text-xs font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4 sm:text-sm",
+    "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl border border-line bg-canvas px-3 text-xs font-semibold text-brand-dark transition-colors hover:border-brand/40 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3.5 sm:text-sm",
     "Pesan Serupa",
   );
   if (validWa) {
@@ -323,7 +323,7 @@ function createFilters(list: HTMLElement, projects: PortfolioProject[]): HTMLEle
   if (categories.length < 2) return null;
   const bar = h(
     "div",
-    "mb-6 flex gap-2 overflow-x-auto pb-1 sm:mb-8 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0",
+    "mb-5 flex gap-2 overflow-x-auto pb-1 sm:mb-6 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0",
   );
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Filter kategori portofolio");
@@ -335,7 +335,7 @@ function createFilters(list: HTMLElement, projects: PortfolioProject[]): HTMLEle
     buttons.forEach((b) => {
       const active = (b.dataset.value ?? "") === selected;
       b.setAttribute("aria-pressed", String(active));
-      b.className = `min-h-10 shrink-0 rounded-full border px-3.5 text-xs font-semibold transition-all sm:min-h-11 sm:px-4 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+      b.className = `min-h-9 shrink-0 rounded-full border px-3.5 text-xs font-semibold transition-all sm:min-h-9 sm:px-3.5 sm:text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
         active
           ? "border-brand-dark bg-brand-dark text-canvas shadow-sm"
           : "border-line bg-canvas text-ink-soft hover:border-brand-dark hover:text-brand-dark"
