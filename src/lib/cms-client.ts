@@ -326,7 +326,7 @@ export async function applySettings(): Promise<PublicSettings> {
       sectionEl.className = `${sectionBg} py-10 sm:py-12 lg:py-16`;
 
       const container = document.createElement("div");
-      container.className = "mx-auto w-full max-w-[1120px] px-4 sm:px-6 lg:px-8";
+      container.className = "mx-auto w-full max-w-[1060px] px-5 sm:px-8 lg:px-10";
 
       const head = document.createElement("div");
       head.className = "mb-6 grid gap-3 sm:mb-8 sm:gap-4 lg:mb-10 lg:grid-cols-12 lg:items-end lg:gap-6";

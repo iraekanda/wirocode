@@ -1,39 +1,39 @@
-﻿---
+---
 const packages = [
   {
     tag: "3H 2M",
-    location: "Derawan & Maratua",
-    title: "Derawan – Maratua Signature Escape",
-    desc: "Snorkeling bersama penyu hijau, jelajah laguna Kakaban, dan menginap di water villa tepi karang.",
-    price: "Rp 2.450.000",
-    inclusions: ["Speedboat PP", "Water Villa", "Snorkeling", "Dokumentasi"],
-    image: "/portfolio/borneo-explore/derawan.webp",
-    alt: "Dermaga kayu di atas laut biru jernih Kepulauan Derawan",
+    location: "Nusa Penida & Uluwatu",
+    title: "Nusa Penida – Uluwatu Signature Escape",
+    desc: "Snorkeling di perairan jernih Manta Bay, menikmati tebing Kelingking Cliff, dan sunset panorama di Uluwatu.",
+    price: "Rp 2.350.000",
+    inclusions: ["Fast Boat PP", "Villa Boutique", "Snorkeling", "Dokumentasi"],
+    image: "/portfolio/bali-horizon/nusa-penida.webp",
+    alt: "Tebing hijau Kelingking Nusa Penida menghadap laut biru jernih Bali",
   },
   {
     tag: "4H 3M",
-    location: "Biduk-Biduk & Derawan",
-    title: "Labuan Cermin & Reef Explorer",
-    desc: "Menjelajahi danau dua rasa sebening kaca di Biduk-Biduk dipadu wisata bahari Kepulauan Derawan.",
-    price: "Rp 3.150.000",
-    inclusions: ["Private Transport", "Resort Pilihan", "Drone", "Pemandu Lokal"],
-    image: "/portfolio/borneo-explore/labuan.webp",
-    alt: "Danau Labuan Cermin yang jernih dikelilingi hutan hujan tropis Kalimantan",
+    location: "Ubud, Kintamani & Canggu",
+    title: "Ubud Highland & Coastal Retreat",
+    desc: "Menjelajahi terasering hijau Tegallalang, panorama kaldera Kintamani, hingga bersantai di pesisir selatan Bali.",
+    price: "Rp 2.950.000",
+    inclusions: ["Private Car + BBM", "Resort Ubud", "Drone", "Pemandu Lokal"],
+    image: "/portfolio/bali-horizon/ubud.webp",
+    alt: "Terasering sawah hijau Tegallalang di Ubud Bali dengan deretan pohon kelapa",
   },
 ];
 
 const days = [
-  { day: "Hari 01", title: "Penjemputan Bandara & Speedboat Pulau Derawan", desc: "Tiba di Bandara Kalimarau, perjalanan darat menuju Tanjung Batu, dan check-in resort atas air." },
-  { day: "Hari 02", title: "Island Hopping Sangalaki, Kakaban & Kehe Daing", desc: "Berenang di danau ubur-ubur tanpa sengat, melihat pari manta, dan sesi foto drone di laguna." },
-  { day: "Hari 03", title: "Sunrise Dermaga & Kepulangan", desc: "Sarapan santai menghadap laut, belanja oleh-oleh khas pesisir, dan pengantaran kembali ke bandara." },
+  { day: "Hari 01", title: "Penjemputan Bandara Ngurah Rai & Sunset Uluwatu", desc: "Tiba di Bandara I Gusti Ngurah Rai, check-in villa area Seminyak atau Jimbaran, lalu menikmati matahari terbenam di Pura Uluwatu." },
+  { day: "Hari 02", title: "Island Tour Nusa Penida & Snorkeling Manta Bay", desc: "Menyeberang dengan fast boat dari Sanur menuju Kelingking Cliff, Broken Beach, Angel's Billabong, dan snorkeling di perairan jernih." },
+  { day: "Hari 03", title: "Terasering Ubud, Oleh-Oleh & Kepulangan", desc: "Sarapan santai, menjelajahi terasering sawah Tegallalang dan pasar seni Ubud, belanja oleh-oleh khas Bali, lalu pengantaran ke bandara." },
 ];
 
 const included = [
-  "Speedboat antar-pulau & BBM penuh",
-  "Penginapan AC tepi pantai / water villa",
-  "Makan 3x sehari menu hidangan laut segar",
-  "Alat snorkeling lengkap, pelampung & drone",
-  "Pemandu wisata lokal berlisensi",
+  "Private transport AC + fast boat PP Sanur–Nusa Penida",
+  "Penginapan villa boutique / resort pilihan di Bali",
+  "Makan 3x sehari menu pilihan kuliner lokal & laut",
+  "Perlengkapan snorkeling, tiket wisata & dokumentasi drone",
+  "Driver-pemandu wisata lokal Bali berpengalaman",
 ];
 ---
 
@@ -42,7 +42,7 @@ const included = [
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
       <a href="#beranda-travel" class="flex items-center gap-2.5 text-base font-bold tracking-tight">
         <i class="fa-solid fa-compass text-teal-400"></i>
-        <span>BORNEO <span class="text-teal-300">EXPLORE</span></span>
+        <span>BALI <span class="text-teal-300">HORIZON</span></span>
       </a>
       <nav class="hidden items-center gap-7 text-sm font-medium text-white/80 md:flex" aria-label="Navigasi demo travel">
         <a class="cursor-pointer transition hover:text-white" href="#paket">Paket Trip</a>
@@ -69,8 +69,8 @@ const included = [
   <!-- Full-bleed Aerial Hero -->
   <section id="beranda-travel" class="relative isolate overflow-hidden pb-16 pt-14 text-white sm:pb-24 sm:pt-28">
     <img
-      src="/portfolio/borneo-explore/hero.webp"
-      alt="Foto udara pulau tropis Derawan dan laguna biru toska Kalimantan Timur"
+      src="/portfolio/bali-horizon/hero.webp"
+      alt="Foto udara pesisir tebing Nusa Penida dan laut biru toska di Pulau Bali"
       class="absolute inset-0 -z-20 size-full object-cover"
     />
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#061A2E]/85 via-[#061A2E]/70 to-[#061A2E]/90"></div>
@@ -79,15 +79,15 @@ const included = [
       <div class="max-w-3xl">
         <p class="reveal inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal-200 backdrop-blur-md">
           <i class="fa-solid fa-location-dot text-amber-400"></i>
-          Kalimantan Timur · Open Trip &amp; Private Charter
+          Pulau Bali · Open Trip &amp; Private Tour
         </p>
 
         <h1 class="reveal mt-5 text-balance text-3xl font-bold leading-[1.1] tracking-[-0.025em] sm:mt-6 sm:text-6xl" style="--d:80ms">
-          Jelajahi Surga Bahari Derawan &amp; Labuan Cermin.
+          Jelajahi Pesona Nusa Penida, Ubud &amp; Uluwatu.
         </h1>
 
         <p class="reveal mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg" style="--d:160ms">
-          Paket perjalanan laut terkurasi dengan itinerary terstruktur, dokumentasi udara, dan pendamping lokal berpengalaman.
+          Paket liburan Bali terkurasi dengan itinerary fleksibel, dokumentasi profesional, dan pemandu lokal berpengalaman.
         </p>
 
         <div class="reveal mt-8 flex flex-wrap gap-3.5" style="--d:240ms">
@@ -123,7 +123,7 @@ const included = [
           </span>
           <div>
             <p class="text-sm font-bold text-white">Dokumentasi Drone</p>
-            <p class="text-xs text-slate-300">Foto &amp; video underwater disertakan</p>
+            <p class="text-xs text-slate-300">Foto &amp; video sinematik disertakan</p>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -132,7 +132,7 @@ const included = [
           </span>
           <div>
             <p class="text-sm font-bold text-white">Pemandu Tersertifikasi</p>
-            <p class="text-xs text-slate-300">Pendamping lokal berpengalaman</p>
+            <p class="text-xs text-slate-300">Pendamping lokal Bali berpengalaman</p>
           </div>
         </div>
       </div>
@@ -149,7 +149,7 @@ const included = [
         </h2>
       </div>
       <p class="max-w-md text-sm text-slate-600">
-        Harga transparan per peserta sudah termasuk akomodasi, transportasi laut, konsumsi, dan dokumentasi.
+        Harga transparan per peserta sudah termasuk akomodasi, transportasi darat &amp; laut, konsumsi, dan dokumentasi.
       </p>
     </div>
 
@@ -260,9 +260,9 @@ const included = [
       <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div class="max-w-xl">
           <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Reservasi Keberangkatan</p>
-          <h2 class="mt-2 text-2xl font-bold sm:text-4xl">Amankan jadwal liburan Anda sekarang.</h2>
+          <h2 class="mt-2 text-2xl font-bold sm:text-4xl">Amankan jadwal liburan Bali Anda sekarang.</h2>
           <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
-            Kuota kapal dan penginapan terbatas setiap akhir pekan. Hubungi admin untuk jadwal open trip maupun penawaran private grup.
+            Kuota fast boat dan villa pilihan terbatas setiap akhir pekan. Hubungi admin untuk jadwal open trip maupun penawaran private grup.
           </p>
         </div>
         <button
@@ -277,6 +277,6 @@ const included = [
   </section>
 
   <footer class="border-t border-slate-200 bg-white px-5 py-8 text-center text-xs text-slate-500">
-    © Borneo Explore Travel · Demo Website Wisata oleh Wirocode
+    © Bali Horizon Travel · Demo Website Wisata oleh Wirocode
   </footer>
 </div>
